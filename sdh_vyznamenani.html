@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vyznamenání SH ČMS – kontrola nároku</title>
+<style>
+:root{--bg:#f4f6f8;--panel:#fff;--ink:#17212b;--muted:#667482;--line:#dce3e9;--blue:#155eef;--green:#067647;--amber:#b54708;--red:#b42318;--soft:#eef3f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:#102a43;color:#fff;padding:22px max(20px,calc((100vw - 1200px)/2));}
+header h1{font-size:23px;margin:0 0 5px}header p{margin:0;color:#d8e4ef;font-size:13px}
+main{max-width:1200px;margin:22px auto;padding:0 18px 48px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 2px 8px #122b4408}
+.upload{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.upload input{max-width:100%}
+button,.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:#fff;font-weight:650;cursor:pointer;font-size:14px}
+button.secondary{background:#e8eef5;color:#23384d}button:disabled{opacity:.45;cursor:not-allowed}
+small,.muted{color:var(--muted)}.notice{padding:11px 13px;border-radius:9px;background:#fff8e6;border:1px solid #f4d28b;color:#71420a;font-size:13px;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{font-size:27px;display:block}.stat span{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:#e8eef5;color:#29435c}.tabs button.active{background:#102a43;color:#fff}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.controls input,.controls select{padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-width:180px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:#526170;background:#f8fafc;position:sticky;top:0}
+.tablewrap{overflow:auto;max-height:620px;border:1px solid var(--line);border-radius:10px}
+.tag{display:inline-block;border-radius:99px;padding:3px 8px;font-size:11px;font-weight:700;white-space:nowrap}.eligible{background:#dcfae6;color:#05603a}.near{background:#fff1d6;color:#93370d}.blocked{background:#fee4e2;color:#912018}.review{background:#e9edf2;color:#475467}
+.reason{color:#5d6875;font-size:12px;margin-top:3px}.section-title{margin:0 0 8px;font-size:17px}.hidden{display:none!important}.foot{font-size:12px;color:var(--muted);margin-top:12px}
+.rulegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rule{border:1px solid var(--line);border-radius:10px;padding:12px}.rule h3{font-size:14px;margin:0 0 5px}.rule p{font-size:12px;color:var(--muted);margin:0}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.rulegrid{grid-template-columns:1fr}header h1{font-size:19px}}
+</style>
+</head>
+<body>
+<header><h1>Vyznamenání SH ČMS</h1><p>Lokální kontrola možného nároku podle Statutu čestných vyznamenání a titulů SH ČMS (I/3–2013, doplněk 2015)</p></header>
+<main>
+<section class="panel">
+ <div class="upload"><div><b>1. Načíst export členů</b><div class="muted" style="font-size:12px">Soubor z evidence SDH (.xls – XML Spreadsheet 2003 nebo .csv). Data zůstávají v tomto prohlížeči.</div></div><input id="file" type="file" accept=".xls,.xml,.csv,.txt"><button id="sampleBtn" class="secondary" type="button">Načíst ukázková data</button></div>
+ <div id="loadMsg" class="notice">Vyberte export členů. Aplikace očekává sloupce jako „Jméno“, „Příjmení“, „Členem od“, „Datum narození“ a sloupce s daty vyznamenání.</div>
+ <div class="foot">Soubor, který jste poskytli, je ve formátu XML Spreadsheet s příponou .xls. Aplikace tento formát čte přímo a nepotřebuje internet ani server. Běžné binární .xlsx zatím nepodporuje.</div>
+</section>
+<div id="workspace" class="hidden">
+ <div class="stats">
+  <div class="stat"><b id="memberCount">0</b><span>Členové v exportu</span></div>
+  <div class="stat"><b id="eligibleCount">0</b><span>Možné nároky nyní</span></div>
+  <div class="stat"><b id="nearCount">0</b><span>Blízko splnění podmínek</span></div>
+  <div class="stat"><b id="reviewCount">0</b><span>Vyžaduje ruční posouzení</span></div>
+ </div>
+ <div class="tabs"><button class="active" data-tab="candidates">Kandidáti</button><button data-tab="members">Členové</button><button data-tab="rules">Pravidla</button><button data-tab="data">Kontrola dat</button></div>
+ <section id="tab-candidates" class="panel">
+  <h2 class="section-title">2. Vyhodnocení vyznamenání</h2>
+  <div class="controls"><select id="awardFilter"></select><select id="statusFilter"><option value="all">Všechny stavy</option><option value="eligible">Možný nárok nyní</option><option value="near">Blízko splnění</option><option value="blocked">Chybí předpoklad</option><option value="review">Ruční posouzení</option><option value="awarded">Již uděleno</option></select><input id="search" placeholder="Hledat člena…"><button id="exportBtn">Exportovat CSV</button></div>
+  <div id="candidateSummary" class="muted" style="font-size:12px;margin-bottom:8px"></div>
+  <div class="tablewrap"><table><thead><tr><th>Člen</th><th>Věk</th><th>Členství</th><th>Stav</th><th>Vyhodnocení / důvody</th></tr></thead><tbody id="candidateRows"></tbody></table></div>
+  <div class="foot">„Možný nárok“ je automatická kontrola zaznamenatelných podmínek, nikoli rozhodnutí o udělení. Návrh, schválení, aktivita, zásluhy a výjimky musí posoudit příslušný orgán SH ČMS.</div>
+ </section>
+ <section id="tab-members" class="panel hidden"><h2 class="section-title">Členové a jejich evidence</h2><div class="controls"><input id="memberSearch" placeholder="Hledat člena…"></div><div class="tablewrap"><table><thead><tr><th>Člen</th><th>Datum narození</th><th>Členem od</th><th>Stav členství</th><th>Zaznamenaná ocenění</th></tr></thead><tbody id="memberRows"></tbody></table></div></section>
+ <section id="tab-rules" class="panel hidden"><h2 class="section-title">Pravidla a předpoklady</h2><p class="muted" style="font-size:13px">Pravidla jsou přepsána z dodaného statutu. Kde statut vyžaduje zásluhy, aktivní práci, mimořádný čin nebo rozhodnutí orgánu, nelze nárok určit pouze z exportu a aplikace označí případ k ručnímu posouzení.</p><div id="rulesList" class="rulegrid"></div></section>
+ <section id="tab-data" class="panel hidden"><h2 class="section-title">Kontrola importovaných údajů</h2><div id="dataReport"></div></section>
+</div>
+</main>
+<script>
+const AWARDS = [
+{id:'cu_sdh',name:'Čestné uznání SDH',cat:'Čestná uznání',col:['Čestné uznání SDH'],rule:'Uděluje se za aktivní činnost. Návrh projednává výbor SDH.',type:'manual',why:'Statut vyžaduje aktivní činnost a posouzení výborem SDH; export neprokazuje kvalitu ani aktivitu.'},
+{id:'cu_okrsek',name:'Čestné uznání okrsku',cat:'Čestná uznání',col:['Čestné uznání okrsku'],rule:'Statut uvádí ČU SDH, OSH–MSH, KSH a SH ČMS; samostatnou podmínku pro ČU okrsku v tomto přehledu neurčuje.',type:'manual',why:'Statut neuvádí samostatný časový nárok pro ČU okrsku.'},
+{id:'cu_osh',name:'Čestné uznání OSH–MSH',cat:'Čestná uznání',col:['Čestné uznání OSH - MSH','Čestné uznání OSH–MSH'],rule:'Předpokládá předchozí ČU SDH; uděluje se za aktivní činnost.',type:'prereq',pre:['cu_sdh'],why:'Chybí předchozí ČU SDH nebo je nutné ověřit aktivní činnost.'},
+{id:'cu_ksh',name:'Čestné uznání KSH',cat:'Čestná uznání',col:['Čestné uznání KSH - MSH','Čestné uznání KSH–MSH'],rule:'Před udělením musí být udělena všechna ocenění na úrovni OSH–MSH.',type:'manualpre',pre:['cu_osh'],why:'Je nutné ověřit všechna ocenění na úrovni OSH–MSH, nejen samotné ČU OSH.'},
+{id:'cu_sh',name:'Čestné uznání SH ČMS',cat:'Čestná uznání',col:['Čestné uznání SHČMS','Čestné uznání SH ČMS'],rule:'Před udělením musí být udělena všechna ocenění na úrovni OSH–MSH a KSH.',type:'manualpre',pre:['cu_osh','cu_ksh'],why:'Je nutné ověřit úplnost ocenění na úrovni OSH–MSH a KSH.'},
+{id:'zpp',name:'Medaile Za příkladnou práci (ZPP)',cat:'Medaile',col:['Medaile Za příkladnou práci'],rule:'Nejdříve po 10 letech nepřetržité aktivní práce; u člena nejdříve po dovršení 28 let. Nutné ČU OSH–MSH a nejméně 5 let od jeho udělení.',type:'zpp',why:'Nutné ověřit nepřetržitou aktivní práci po dobu 10 let.'},
+{id:'zz',name:'Medaile Za zásluhy (ZZ)',cat:'Medaile',col:['Medaile Za zásluhy'],rule:'Nejdříve 5 let po udělení medaile Za příkladnou práci.',type:'wait',pre:['zpp'],years:5,why:'Vyžaduje předchozí ZPP a odstup alespoň 5 let.'},
+{id:'msf',name:'Medaile sv. Floriána (MSF)',cat:'Medaile',col:['Medaile sv. Floriána'],rule:'Nejdříve 5 let po ZZ; nutné ČU KSH a nejméně 1 rok od jeho udělení.',type:'msf',why:'Vyžaduje ZZ po dobu alespoň 5 let a ČU KSH po dobu alespoň 1 roku.'},
+{id:'zmz',name:'Medaile Za mimořádné zásluhy (ZMZ)',cat:'Medaile',col:['Medaile Za mimořádné zásluhy'],rule:'Nejdříve 5 let po MSF; nutné ČU SH ČMS a nejméně 1 rok od jeho udělení.',type:'zmz',why:'Vyžaduje MSF po dobu alespoň 5 let a ČU SH ČMS po dobu alespoň 1 roku.'},
+{id:'loyal10',name:'Medaile Za věrnost (první udělení)',cat:'Medaile',col:['Medaile Za věrnost 10 let'],rule:'Uděluje se členům–hasičům a mladým hasičům nejdříve po dovršení 15 let; zpravidla po deseti letech.',type:'loyal',why:'Kontroluje věk 15+ a obvyklý desetiletý interval; statut používá slovo „zpravidla“.'},
+{id:'loyal20',name:'Stužka Za věrnost – 20 let',cat:'Stužky a prapory',col:['Stužka za věrnost 20 let'],rule:'Další stužky se udělují za 20, 30, 40, 50, 60, 70 a 80 let.',type:'loyalYears',years:20},
+{id:'loyal30',name:'Stužka Za věrnost – 30 let',cat:'Stužky a prapory',col:['Stužka za věrnost 30 let'],rule:'Další stužky se udělují za 20, 30, 40, 50, 60, 70 a 80 let.',type:'loyalYears',years:30},
+{id:'loyal40',name:'Stužka Za věrnost – 40 let',cat:'Stužky a prapory',col:['Stužka za věrnost 40 let'],rule:'Další stužky se udělují za 20, 30, 40, 50, 60, 70 a 80 let.',type:'loyalYears',years:40},
+{id:'loyal50',name:'Stužka Za věrnost – 50 let',cat:'Stužky a prapory',col:['Stužka za věrnost 50 let'],rule:'Další stužky se udělují za 20, 30, 40, 50, 60, 70 a 80 let.',type:'loyalYears',years:50},
+{id:'loyal60',name:'Stužka Za věrnost – 60 let',cat:'Stužky a prapory',col:['Stužka za věrnost 60 let'],rule:'Další stužky se udělují za 20, 30, 40, 50, 60, 70 a 80 let.',type:'loyalYears',years:60},
+{id:'loyal70',name:'Stužka Za věrnost – 70 let',cat:'Stužky a prapory',col:['Stužka za věrnost 70 let'],rule:'Další stužky se udělují za 20, 30, 40, 50, 60, 70 a 80 let.',type:'loyalYears',years:70},
+{id:'loyal80',name:'Stužka Za věrnost – 80 let',cat:'Stužky a prapory',col:['Stužka za věrnost 80 let'],rule:'Další stužky se udělují za 20, 30, 40, 50, 60, 70 a 80 let.',type:'loyalYears',years:80},
+{id:'education',name:'Medaile Za zásluhy o výchovu',cat:'Medaile',col:['Medaile Za zásluhy o výchovu'],rule:'Předchozí ZPP a nejméně 10 let příkladných výsledků ve funkci vedoucího mládeže/dorostu, nebo dlouhodobý zvláštní přínos práci s dětmi a dorostem.',type:'education',why:'Export může ukazovat funkci, ale sám o sobě nedokládá délku ani kvalitu práce s mládeží.'},
+{id:'rescue',name:'Medaile Za záchranu života',cat:'Medaile – mimořádné činy',col:['Medaile Za záchranu života'],rule:'Pro osoby, které zachránily lidský život.',type:'manual',why:'Vyžaduje doložení konkrétního záchranného činu.'},
+{id:'courage',name:'Medaile Za odvahu a statečnost',cat:'Medaile – mimořádné činy',col:['Medaile Za odvahu a statečnost'],rule:'Mimořádná statečnost a odvaha při požáru, výbuchu, havárii či živelní pohromě s nasazením vlastního života.',type:'manual',why:'Vyžaduje doložení mimořádného činu a jeho okolností.'},
+{id:'international3',name:'Medaile Za mezinárodní spolupráci – III. stupeň',cat:'Medaile – mezinárodní',col:['Medaile Za mezinárodní spolupráci III. stupně'],rule:'Pro mimořádný přínos mezinárodní spolupráci; III. stupeň uděluje OSH–MSH.',type:'manual',why:'Vyžaduje doložení mezinárodního přínosu a posouzení příslušným orgánem.'},
+{id:'international2',name:'Medaile Za mezinárodní spolupráci – II. stupeň',cat:'Medaile – mezinárodní',col:['Medaile Za mezinárodní spolupráci II. stupně'],rule:'Pro mimořádný přínos mezinárodní spolupráci; II. stupeň uděluje KSH po vyjádření OSH–MSH.',type:'manual',why:'Vyžaduje doložení mezinárodního přínosu a posouzení KSH.'},
+{id:'international1',name:'Medaile Za mezinárodní spolupráci – I. stupeň',cat:'Medaile – mezinárodní',col:['Medaile Za mezinárodní spolupráci I. stupně'],rule:'Pro mimořádný přínos mezinárodní spolupráci; I. stupeň uděluje VV SH ČMS po vyjádření OSH–MSH a KSH.',type:'manual',why:'Vyžaduje doložení mezinárodního přínosu a posouzení VV SH ČMS.'},
+{id:'florian_order',name:'Řád sv. Floriána',cat:'Řády',col:['Řád sv. Floriána'],rule:'Nejdříve 5 let po ZMZ; všechna předchozí ocenění: ČU OSH, ZPP, ZZ, ČU KSH, MSF, ČU SH ČMS, ZMZ; nejméně 30 let členství a věk 50 let.',type:'florianOrder',why:'Kontroluje uvedené předchozí ocenění, 30 let členství a věk 50+.'},
+{id:'zh',name:'Titul Zasloužilý hasič (ZH)',cat:'Tituly',col:['Titul Zasloužilý hasič'],rule:'Nejdříve 5 let po ZMZ; nejméně 40 let členství a dovršení 65 let věku.',type:'zh',why:'Kontroluje ZMZ, odstup 5 let, 40 let členství a věk 65+.'},
+{id:'honorary_official',name:'Titul Čestný funkcionář',cat:'Tituly',col:['Čestný funkcionář KSH','Čestný funkcionář Okresu','Čestný funkcionář Okrsku','Čestný funkcionář SDH','Čestný funkcionář SHČMS'],rule:'Dlouholetá činnost, zvláštní přínos a nemožnost dále aktivně pracovat v dané funkci.',type:'manual',why:'Vyžaduje posouzení dlouholeté činnosti a ukončení aktivního výkonu funkce.'},
+{id:'honorary_member',name:'Titul Čestný člen SH ČMS',cat:'Tituly',col:['Titul Čestný člen  SH ČMS','Čestný člen SH ČMS'],rule:'Pro osobu, která není, nikdy nebyla nebo nemůže být členem SH ČMS, ale významně podporuje jeho poslání.',type:'manual',why:'Podmínka je určena osobám mimo běžné členství; nutné individuální posouzení.'},
+{id:'merit_order',name:'Záslužný Řád českého hasičstva',cat:'Řády',col:['Záslužný Řád českého hasičstva'],rule:'Nejvyšší ocenění za mimořádné zásluhy o rozvoj dobrovolného hasičstva a záchranářů.',type:'manual',why:'Statut stanoví mimořádné zásluhy a rozhodnutí VV SH ČMS, nikoli automatický časový limit.'},
+{id:'org_medal',name:'Medaile organizačních jednotek SH ČMS',cat:'Ocenění organizačních jednotek',col:['Ostatní vyznamenání'],rule:'Podmínky stanoví vlastní statut schválený rozhodovacími orgány příslušné organizační jednotky.',type:'manual',why:'Je nutné dodat místní statut; centrální PDF neurčuje jednotná kritéria.'},
+{id:'memorial_medal',name:'Pamětní medaile SH ČMS / organizačních jednotek',cat:'Ocenění organizačních jednotek',col:['Pamětní medaile organizačních jednotek SH ČMS'],rule:'Vydávají se k různým příležitostem a výročím.',type:'manual',why:'Závisí na konkrétní příležitosti a rozhodnutí vydávající jednotky.'},
+{id:'memorial_ribbon',name:'Pamětní stuha SH ČMS / organizačních jednotek',cat:'Ocenění organizačních jednotek',col:['Pamětní stuha organizačních jednotek SH ČMS'],rule:'Uděluje se dle rozhodnutí u významných událostí.',type:'manual',why:'Závisí na významné události a rozhodnutí organizační jednotky.'},
+{id:'org_banner',name:'Čestný prapor SH ČMS',cat:'Prapory a stuhy – kolektivní',col:['Čestný prapor SH ČMS'],rule:'Propůjčuje se organizační jednotce nejdříve 10 let po ZMZ.',type:'manual',why:'Ocenění je určeno organizační jednotce, nikoli jednotlivému členovi.'},
+{id:'banner_ribbon3',name:'Stuha k Čestnému praporu – III. stupeň',cat:'Prapory a stuhy – kolektivní',col:['Stuha k čest. prap. SH ČMS III. st.'],rule:'První stuha nejdříve 10 let po udělení Čestného praporu; III. stupeň je první.',type:'manual',why:'Ocenění organizační jednotky; chybí datum udělení praporu jednotce.'},
+{id:'banner_ribbon2',name:'Stuha k Čestnému praporu – II. stupeň',cat:'Prapory a stuhy – kolektivní',col:['Stuha k čest. prap. SH ČMS II. st.'],rule:'Další stupeň nejdříve po 10 letech další aktivní činnosti jednotky.',type:'manual',why:'Ocenění organizační jednotky; nutná historie aktivní činnosti jednotky.'},
+{id:'banner_ribbon1',name:'Stuha k Čestnému praporu – I. stupeň',cat:'Prapory a stuhy – kolektivní',col:['Stuha k čest. prap. SH ČMS I. st.'],rule:'Další stupeň nejdříve po 10 letech další aktivní činnosti jednotky.',type:'manual',why:'Ocenění organizační jednotky; nutná historie aktivní činnosti jednotky.'},
+{id:'historic_ribbon3',name:'Stuha k Historickému praporu – III. stupeň',cat:'Prapory a stuhy – kolektivní',col:['Stuha k hist. praporu SDH III. st'],rule:'Nejdříve 5 let po ZMZ; první je III. stupeň.',type:'manual',why:'Ocenění organizační jednotky; nutná historie ocenění jednotky.'},
+{id:'historic_ribbon2',name:'Stuha k Historickému praporu – II. stupeň',cat:'Prapory a stuhy – kolektivní',col:['Stuha k hist. praporu SDH II. st'],rule:'Další stupeň nejdříve po 10 letech další aktivní činnosti jednotky.',type:'manual',why:'Ocenění organizační jednotky; nutná historie aktivní činnosti jednotky.'},
+{id:'historic_ribbon1',name:'Stuha k Historickému praporu – I. stupeň',cat:'Prapory a stuhy – kolektivní',col:['Stuha k hist. praporu SDH I st.'],rule:'Další stupeň nejdříve po 10 letech další aktivní činnosti jednotky.',type:'manual',why:'Ocenění organizační jednotky; nutná historie aktivní činnosti jednotky.'},
+{id:'florian_badge',name:'Odznak sv. Floriána (historické)',cat:'Odznaky',col:['Odznak sv. Floriána'],rule:'Statut uvádí, že Medaile sv. Floriána nahrazuje Odznak sv. Floriána.',type:'manual',why:'Jde o historické ocenění nahrazené Medailí sv. Floriána.'},
+{id:'honor_badge',name:'Čestné odznaky',cat:'Odznaky',col:['Ostatní vyznamenání'],rule:'SH ČMS a organizační jednotky mohou vydávat vlastní čestné odznaky.',type:'manual',why:'Konkrétní podmínky určuje vydávající organizační jednotka.'},
+{id:'commemorative_badge',name:'Pamětní odznaky',cat:'Odznaky',col:['Ostatní vyznamenání'],rule:'Vydávají se u příležitosti výročí vzniku.',type:'manual',why:'Závisí na konkrétním výročí.'},
+{id:'expertise_badges',name:'Odznaky odborností',cat:'Odznaky',col:[],rule:'Udělují se za stanovených podmínek odbornosti.',type:'manual',why:'Konkrétní podmínky odborností tento statut nerozepisuje.'},
+{id:'external_awards',name:'Vyznamenání od jiné organizace',cat:'Ostatní',col:['Od jiné organizace'],rule:'Evidence ocenění mimo SH ČMS.',type:'manual',why:'Statut SH ČMS nestanoví podmínky cizích ocenění.'},
+{id:'honor_flag',name:'Čestný prapor / historické ocenění SDH',cat:'Prapory a stuhy – kolektivní',col:[],rule:'Ocenění organizační jednotky podle zvláštních podmínek statutu.',type:'manual',why:'Nelze vyhodnotit z individuální evidence člena.'}
+];
+let members=[],headers=[],rawRows=[],sourceName='';
+const $=id=>document.getElementById(id);
+function norm(s){return String(s??'').trim().toLocaleLowerCase('cs').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[–—]/g,'-').replace(/\s+/g,' ')}
+function clean(v){let s=String(v??'').trim();if(!s||s==='-'||/^ne$/i.test(s)||/^n\/a$/i.test(s))return '';return s.replace(/^"(.*)"$/,'$1').trim()}
+function parseDate(v){let s=clean(v);if(!s)return null;let m=s.match(/^(\d{1,2})[./](\d{1,2})[./](\d{4})$/);if(m)return new Date(+m[3],+m[2]-1,+m[1]);m=s.match(/^(\d{4})$/);if(m)return {year:+m[1]};let d=new Date(s);return isNaN(d)?null:d}
+function yearOf(v){let d=parseDate(v);return !d?null:(d.year||d.getFullYear())}
+function parseSpreadsheet(xmlText){
+ const doc=new DOMParser().parseFromString(xmlText,'application/xml');if(doc.querySelector('parsererror'))throw Error('Soubor není platné XML Spreadsheet.');
+ const ns='urn:schemas-microsoft-com:office:spreadsheet';const tables=[...doc.getElementsByTagNameNS(ns,'Table')];if(!tables.length)throw Error('V XML nebyla nalezena tabulka SpreadsheetML.');
+ const table=tables[0],rs=[...table.getElementsByTagNameNS(ns,'Row')];let matrix=[];
+ for(const r of rs){let row=[],next=0;for(const c of [...r.getElementsByTagNameNS(ns,'Cell')]){let ix=c.getAttributeNS(ns,'Index');if(ix)next=+ix-1;const d=c.getElementsByTagNameNS(ns,'Data')[0];row[next]=d?d.textContent:'';next++;}matrix.push(row)}
+ const h=matrix[0]||[];return {headers:h,rows:matrix.slice(1).filter(r=>r.some(x=>clean(x)))};
+}
+function parseCSV(text){let lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(x=>x.trim());const delim=(lines[0].match(/;/g)||[]).length>(lines[0].match(/,/g)||[]).length?';':',';const parseLine=line=>{let a=[],cur='',q=false;for(let i=0;i<line.length;i++){let c=line[i];if(c==='"'&&line[i+1]==='"'&&q){cur+='"';i++}else if(c==='"')q=!q;else if(c===delim&&!q){a.push(cur);cur=''}else cur+=c}a.push(cur);return a};return {headers:parseLine(lines[0]),rows:lines.slice(1).map(parseLine)}}
+function findCol(h,variants){const ns=h.map(norm);for(const v of variants){let i=ns.indexOf(norm(v));if(i>=0)return i}return -1}
+function value(m,variants){for(const v of variants){let k=Object.keys(m).find(x=>norm(x)===norm(v));if(k&&clean(m[k]))return clean(m[k])}return ''}
+function parseMembers(h,rows){
+ return rows.map((r,i)=>{let o={};h.forEach((x,j)=>o[String(x??'').trim()]=r[j]??'');let first=value(o,['Jméno']),last=value(o,['Příjmení']);return {id:i+1,name:(first+' '+last).trim()||value(o,['Jméno včetně titulů'])||'Člen '+(i+1),birth:parseDate(value(o,['Datum narození'])),memberSince:parseDate(value(o,['Členem od'])),shSince:parseDate(value(o,['Členem SHČMS od'])),status:value(o,['Stav členství']),fields:o,awards:{}}})
+}
+function awardYear(m,a){for(const c of a.col||[]){const v=value(m.fields,[c]);const y=yearOf(v);if(y)return y}return null}
+function already(m,a){return awardYear(m,a)!==null}
+function ageAt(m,year=new Date().getFullYear()){if(!m.birth||m.birth.year)return null;let now=new Date(),age=year-m.birth.getFullYear();if(year===now.getFullYear()&&(now.getMonth()<m.birth.getMonth()||(now.getMonth()===m.birth.getMonth()&&now.getDate()<m.birth.getDate())))age--;return age}
+function service(m,year=new Date().getFullYear()){if(!m.memberSince)return null;return year-m.memberSince.getFullYear()}
+function waitAfter(m,preId,years){let a=AWARDS.find(x=>x.id===preId),y=a?awardYear(m,a):null;if(!y)return {ok:false,missing:true,remaining:null};let diff=new Date().getFullYear()-y;return {ok:diff>=years,missing:false,remaining:Math.max(0,years-diff),year:y}}
+function result(m,a){
+ if(already(m,a))return {status:'awarded',label:'Již uděleno',reasons:['V exportu je zaznamenán rok '+awardYear(m,a)+'.']};
+ let age=ageAt(m),yrs=service(m),reasons=[],status='review',future=[],missingCount=0;
+ const pre=(id,label,wait=0)=>{let p=AWARDS.find(x=>x.id===id);if(!p||!already(m,p)){missingCount++;reasons.push('Chybí předpoklad: '+(label||p?.name||id)+'.');return false}if(wait){let w=waitAfter(m,id,wait);if(!w.ok){reasons.push('Od '+p.name+' ('+w.year+') musí uplynout '+wait+' let; podle ročníku zbývá '+w.remaining+' let.');future.push(w.remaining);return false}}return true};
+ const checkAge=n=>{if(age===null){missingCount++;reasons.push('Chybí platné datum narození.');return false}if(age<n){reasons.push('Věk '+n+' let bude dosažen v roce '+(m.birth.getFullYear()+n)+'.');future.push(m.birth.getFullYear()+n-new Date().getFullYear());return false}return true};
+ const checkService=n=>{if(yrs===null){missingCount++;reasons.push('Chybí datum vstupu do členství.');return false}if(yrs<n){reasons.push('Členství '+n+' let bude dosaženo v roce '+(m.memberSince.getFullYear()+n)+'.');future.push(m.memberSince.getFullYear()+n-new Date().getFullYear());return false}return true};
+ switch(a.type){
+ case 'prereq': {let ok=pre(a.pre[0]);status=ok?'review':'blocked';if(ok)reasons.push('Předpoklad doložen; aktivní činnost musí potvrdit SDH/OSH.');break}
+ case 'manualpre': {let ok=a.pre.every(id=>pre(id));status=ok?'review':'blocked';if(ok)reasons.push(a.why);break}
+ case 'zpp': {let p=pre('cu_osh');let ag=checkAge(28);let w=waitAfter(m,'cu_osh',5);if(!w.ok){if(w.missing)reasons.push('Chybí ČU OSH–MSH.');else{reasons.push('Od ČU OSH–MSH ('+w.year+') musí uplynout 5 let; zbývá '+w.remaining+'.');future.push(w.remaining)}}reasons.push('Export neobsahuje ověřitelnou délku nepřetržité aktivní práce 10 let.');status=(p&&ag&&w.ok)?'review':(future.length&&missingCount===0?'near':'blocked');break}
+ case 'wait': {let ok=pre(a.pre[0],null,a.years);status=ok?'review':(future.length&&missingCount===0?'near':'blocked');if(ok)reasons.push('Časový předpoklad splněn; další zásluhy a návrh posuzuje příslušný orgán.');break}
+ case 'msf': {let p=pre('zz',null,5),q=pre('cu_ksh',null,1);status=p&&q?'review':(future.length&&missingCount===0?'near':'blocked');if(p&&q)reasons.push('Časové a evidenční předpoklady splněny; nutné posoudit zásluhy.');break}
+ case 'zmz': {let p=pre('msf',null,5),q=pre('cu_sh',null,1);status=p&&q?'review':(future.length&&missingCount===0?'near':'blocked');if(p&&q)reasons.push('Časové a evidenční předpoklady splněny; nutné posoudit mimořádné zásluhy.');break}
+ case 'loyal': {let ag=checkAge(15);let sv=checkService(10);status=ag&&sv?'eligible':(future.length&&missingCount===0?'near':'blocked');if(ag&&sv)reasons.push('Věk 15+ a obvyklých 10 let členství splněno („zpravidla“).');break}
+ case 'loyalYears': {let sv=checkService(a.years);status=sv?'eligible':(future.length&&missingCount===0?'near':'blocked');if(sv)reasons.push('Dosaženo '+a.years+' let členství.');break}
+ case 'education': {let p=pre('zpp');status=p?'review':'blocked';if(p)reasons.push(a.why);break}
+ case 'florianOrder': {let ids=['cu_osh','zpp','zz','cu_ksh','msf','cu_sh','zmz'];let ps=ids.every(id=>pre(id));let w=waitAfter(m,'zmz',5);if(!w.ok){if(w.missing)reasons.push('Chybí ZMZ.');else{reasons.push('Od ZMZ ('+w.year+') musí uplynout 5 let; zbývá '+w.remaining+'.');future.push(w.remaining)}}let s=checkService(30),ag=checkAge(50);status=ps&&w.ok&&s&&ag?'review':(future.length&&missingCount===0?'near':'blocked');break}
+ case 'zh': {let p=pre('zmz',null,5),s=checkService(40),ag=checkAge(65);status=p&&s&&ag?'review':(future.length&&missingCount===0?'near':'blocked');break}
+ case 'manual': status='review';reasons.push(a.why||'Vyžaduje individuální posouzení.');break;
+ default: status='review';reasons.push('Vyžaduje ruční kontrolu pravidel.')
+ }
+ if(!reasons.length)reasons.push('Podmínky podle dostupných údajů splněny; ověřte návrh a schválení.');
+ return {status,label:{eligible:'Možný nárok',near:'Blízko splnění',blocked:'Chybí předpoklad',review:'Ruční posouzení',awarded:'Již uděleno'}[status],reasons}
+}
+function setMsg(s,err=false){$('loadMsg').textContent=s;$('loadMsg').style.background=err?'#fff0ef':'#effaf3';$('loadMsg').style.color=err?'#912018':'#05603a';$('loadMsg').style.borderColor=err?'#f2b8b5':'#b7ebc6'}
+function load(h,rows,name){headers=h;rawRows=rows;members=parseMembers(h,rows);sourceName=name; if(!members.length)throw Error('V souboru nebyli nalezeni žádní členové.');$('workspace').classList.remove('hidden');$('memberCount').textContent=members.length;const sel=$('awardFilter');sel.innerHTML='';AWARDS.forEach(a=>{let o=document.createElement('option');o.value=a.id;o.textContent=a.name;sel.appendChild(o)});sel.value='zpp';renderAll();setMsg('Načteno '+members.length+' členů ze souboru '+name+'. Výpočty používají ročníky ocenění a aktuální rok v počítači.');}
+$('file').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let t=await f.text();let parsed;if(/^\s*<\?xml|<Workbook/i.test(t))parsed=parseSpreadsheet(t);else parsed=parseCSV(t);load(parsed.headers,parsed.rows,f.name)}catch(err){setMsg('Chyba při načítání: '+err.message,true)}});
+function renderAll(){renderCandidates();renderMembers();renderRules();renderData()}
+function renderCandidates(){let aid=$('awardFilter').value||'zpp',a=AWARDS.find(x=>x.id===aid),st=$('statusFilter').value,q=norm($('search').value);let rows=members.map(m=>({m,r:result(m,a)})).filter(x=>(st==='all'||x.r.status===st)&&norm(x.m.name).includes(q));$('candidateRows').innerHTML=rows.map(({m,r})=>`<tr><td><b>${esc(m.name)}</b><div class="reason">${esc(m.status||'')}</div></td><td>${ageAt(m)??'—'}</td><td>${service(m)===null?'—':service(m)+' let'}</td><td><span class="tag ${r.status}">${esc(r.label)}</span></td><td>${r.reasons.map(x=>`<div class="reason">• ${esc(x)}</div>`).join('')}</td></tr>`).join('')||'<tr><td colspan="5">Žádné záznamy pro zvolený filtr.</td></tr>';$('candidateSummary').textContent=a.name+' · '+rows.length+' členů ve filtru';let all=members.map(m=>result(m,a));$('eligibleCount').textContent=all.filter(x=>x.status==='eligible').length;$('nearCount').textContent=all.filter(x=>x.status==='near').length;$('reviewCount').textContent=all.filter(x=>x.status==='review').length;}
+function renderMembers(){let q=norm($('memberSearch').value);$('memberRows').innerHTML=members.filter(m=>norm(m.name).includes(q)).map(m=>{let n=AWARDS.filter(a=>already(m,a)).length;return `<tr><td><b>${esc(m.name)}</b></td><td>${fmtDate(m.birth)}</td><td>${fmtDate(m.memberSince)}</td><td>${esc(m.status||'—')}</td><td>${n}</td></tr>`}).join('')}
+function renderRules(){$('rulesList').innerHTML=AWARDS.map(a=>`<div class="rule"><h3>${esc(a.name)}</h3><p>${esc(a.rule)}</p><p style="margin-top:6px"><b>Automatizace:</b> ${esc(({manual:'Ruční posouzení',manualpre:'Kontrola předpokladů + ruční posouzení',prereq:'Kontrola předchozího ocenění',zpp:'Čas + věk + kontrola aktivní práce',wait:'Předchozí ocenění + čekací doba',msf:'ZZ + ČU KSH + čekací doby',zmz:'MSF + ČU SH ČMS + čekací doby',loyal:'Věk + délka členství',loyalYears:'Délka členství',education:'ZPP + ruční posouzení',florianOrder:'Všechna uvedená ocenění + věk + členství',zh:'ZMZ + věk + členství'}[a.type]||'Ruční kontrola'))}</p></div>`).join('')}
+function renderData(){let missing=['Jméno','Příjmení','Členem od','Datum narození'].filter(x=>findCol(headers,[x])<0);let awardsCols=AWARDS.flatMap(a=>a.col||[]).filter((x,i,arr)=>arr.indexOf(x)===i);let found=awardsCols.filter(x=>findCol(headers,[x])>=0);let absent=awardsCols.filter(x=>findCol(headers,[x])<0);let dates=members.filter(m=>!m.birth).length,join=members.filter(m=>!m.memberSince).length;$('dataReport').innerHTML=`<p><b>Soubor:</b> ${esc(sourceName)}</p><p><b>Počet členů:</b> ${members.length}</p><p><b>Sloupce:</b> ${headers.length}</p><p><b>Sloupce pro ocenění nalezené v exportu:</b> ${found.length}; neobsažené: ${absent.length}</p><p><b>Chybějící povinné údaje:</b> ${missing.length?missing.map(esc).join(', '):'žádné'}</p><p><b>Členové bez data narození:</b> ${dates}; bez data vstupu do členství: ${join}</p><p><b>Výpočet ročníků:</b> ${new Date().getFullYear()} − rok ocenění. Přesný den a měsíc ocenění se nepředpokládá.</p><p class="notice">Důležité: V exportu jsou osobní údaje (včetně rodných čísel a adres). Aplikace je načítá pouze lokálně; do CSV exportu kandidátů se osobní identifikátory ani adresy nezahrnují.</p>`}
+function fmtDate(d){return !d?'—':d.year?String(d.year):d.toLocaleDateString('cs-CZ')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('awardFilter').addEventListener('change',renderCandidates);$('statusFilter').addEventListener('change',renderCandidates);$('search').addEventListener('input',renderCandidates);$('memberSearch').addEventListener('input',renderMembers);
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));['candidates','members','rules','data'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab))}));
+$('exportBtn').addEventListener('click',()=>{let a=AWARDS.find(x=>x.id===$('awardFilter').value),rows=[['Jméno','Vyznamenání','Stav','Důvody']];members.forEach(m=>{let r=result(m,a);rows.push([m.name,a.name,r.label,r.reasons.join(' | ')])});let csv='\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');let blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='kandidati_'+a.id+'.csv';link.click();URL.revokeObjectURL(url)});
+$('sampleBtn').addEventListener('click',()=>{let h=['Jméno','Příjmení','Členem od','Datum narození','Stav členství','Čestné uznání SDH','Čestné uznání OSH - MSH','Čestné uznání KSH - MSH','Čestné uznání SHČMS','Medaile Za příkladnou práci','Medaile Za zásluhy','Medaile sv. Floriána','Medaile Za mimořádné zásluhy','Řád sv. Floriána','Titul Zasloužilý hasič'];let r=[['Jan','Novák','01.01.1980','01.01.1960','Hasič - řádný člen','1990','2000','2010','2015','2005','2010','2015','2020','',''],['Petr','Svoboda','01.01.2015','01.01.1990','Hasič - řádný člen','2020','','','','','','','','',''],['Karel','Dvořák','01.01.1970','01.01.1950','Hasič - řádný člen','1980','1990','2000','2005','1995','2000','2005','2010','','']];load(h,r,'ukázková data (fiktivní)')});
+</script>
+</body></html>
