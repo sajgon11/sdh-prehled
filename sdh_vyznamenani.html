@@ -391,11 +391,14 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <section id="tab-import" class="panel">
  <div class="upload"><div><b>1. Načíst export členů</b><div class="muted" style="font-size:12px">Soubor z evidence SDH (.xls - XML Spreadsheet 2003 nebo .csv). Data zůstávají v tomto prohlížeči.</div></div><input id="file" type="file" accept=".xls,.xml,.csv,.txt"><button id="sampleBtn" class="secondary" type="button">Načíst ukázková data</button></div>
  <div id="loadMsg" class="notice">Vyberte export členů. Aplikace očekává sloupce jako „Jméno“, „Příjmení“, „Členem od“, „Datum narození“ a sloupce s daty vyznamenání.</div>
- <div id="importStats" class="stats hidden">
-  <div class="stat"><b id="memberCount">0</b><span>Členové v exportu</span></div>
-  <div class="stat"><b id="eligibleCount">0</b><span>Možné nároky na vyznamenání</span></div>
-  <div class="stat"><b id="nearCount">0</b><span>Blízko splnění podmínek</span></div>
-  <div class="stat"><b id="reviewCount">0</b><span>Vyžaduje ruční posouzení</span></div>
+ <div id="importStats" class="panel hidden">
+  <h2 class="section-title">Statistika vyznamenání</h2>
+  <div class="stats">
+   <div class="stat"><b id="memberCount">0</b><span>Členové v exportu</span></div>
+   <div class="stat"><b id="eligibleCount">0</b><span>Možné nároky na vyznamenání</span></div>
+   <div class="stat"><b id="nearCount">0</b><span>Podmínky splnitelné příští rok</span></div>
+   <div class="stat"><b id="reviewCount">0</b><span>Vyžaduje ruční posouzení</span></div>
+  </div>
  </div>
  <div class="foot">Soubor, který jste poskytli, je ve formátu XML Spreadsheet s příponou .xls. Aplikace tento formát čte přímo a nepotřebuje internet ani server. Běžné binární .xlsx zatím nepodporuje.</div>
  <div id="dataReportPanel" class="hidden"><h2 class="section-title">Kontrola importovaných údajů</h2><div id="dataReport"></div></div>
@@ -403,7 +406,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <div id="workspace" class="hidden">
  <section id="tab-candidates" class="panel hidden">
   <h2 class="section-title">2. Vyhodnocení vyznamenání</h2>
-  <div class="controls"><select id="awardFilter"></select><select id="statusFilter"><option value="all">Všechny stavy</option><option value="eligible">Možný nárok nyní</option><option value="near">Blízko splnění</option><option value="blocked">Chybí předpoklad</option><option value="review">Ruční posouzení</option><option value="awarded">Již uděleno</option></select><input id="search" placeholder="Hledat člena…"><button id="exportBtn">Exportovat CSV</button></div>
+  <div class="controls"><select id="awardFilter"></select><select id="statusFilter"><option value="all">Všechny stavy</option><option value="eligible">Možný nárok nyní</option><option value="near">Příští rok</option><option value="blocked">Chybí předpoklad</option><option value="review">Ruční posouzení</option><option value="awarded">Již uděleno</option></select><input id="search" placeholder="Hledat člena…"><button id="exportBtn">Exportovat CSV</button></div>
   <div id="candidateSummary" class="muted" style="font-size:12px;margin-bottom:8px"></div>
   <div class="tablewrap w3-responsive"><table><thead><tr><th>Člen</th><th>Věk</th><th>Členství</th><th>Stav</th><th>Vyhodnocení / důvody</th></tr></thead><tbody id="candidateRows"></tbody></table></div>
   <div class="foot">„Možný nárok“ je automatická kontrola zaznamenatelných podmínek, nikoli rozhodnutí o udělení. Návrh, schválení, aktivita, zásluhy a výjimky musí posoudit příslušný orgán SH ČMS.</div>
@@ -840,13 +843,14 @@ function result(m,a){
   else{unknown=true;reasons.push('Neznámý typ podmínky "'+condition.type+'"; vyžaduje ruční kontrolu pravidel.')}
  }
  if(missingCount>0)status='blocked';
- else if(future.length>0)status='near';
+ else if(future.length>0 && future.every(remaining=>remaining<=1))status='near';
+ else if(future.length>0)status='blocked';
  else if(ctx.manualReview)status='review';
  else if(ctx.eligibleCondition)status='eligible';
  else if(unknown)status='review';
  else status=conditions.length?'review':'review';
  if(!reasons.length)reasons.push('Podmínky podle dostupných údajů splněny; ověřte návrh a schválení.');
- return {status,label:{eligible:'Možný nárok',near:'Blízko splnění',blocked:'Chybí předpoklad',review:'Ruční posouzení',awarded:'Již uděleno'}[status],reasons}
+ return {status,label:{eligible:'Možný nárok',near:'Příští rok',blocked:'Chybí předpoklad',review:'Ruční posouzení',awarded:'Již uděleno'}[status],reasons}
 }
 function setMsg(s,err=false){$('loadMsg').textContent=s;$('loadMsg').style.background=err?'#fff0ef':'#effaf3';$('loadMsg').style.color=err?'#912018':'#05603a';$('loadMsg').style.borderColor=err?'#f2b8b5':'#b7ebc6'}
 function load(h,rows,name){headers=h;rawRows=rows;members=parseMembers(h,rows);sourceName=name; if(!members.length)throw Error('V souboru nebyli nalezeni žádní členové.');$('workspace').classList.remove('hidden');$('importStats').classList.remove('hidden');document.querySelectorAll('[data-requires-data]').forEach(b=>b.disabled=false);$('memberCount').textContent=members.length;const sel=$('awardFilter');sel.innerHTML='';AWARDS.forEach(a=>{let o=document.createElement('option');o.value=a.id;o.textContent=a.name;sel.appendChild(o)});sel.value='zpp';renderAll();$('dataReportPanel').classList.remove('hidden');setMsg('Načteno '+members.length+' členů ze souboru '+name+'. Výpočty používají ročníky ocenění a aktuální rok v počítači.');setActiveTab('import');}
