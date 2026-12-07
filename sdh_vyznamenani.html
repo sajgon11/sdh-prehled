@@ -1139,7 +1139,7 @@ function renderBirthdays(){
   button.closest('th').setAttribute('aria-sort',active?(birthdaySort.direction==='asc'?'ascending':'descending'):'none');
   button.querySelector('span').textContent=active?(birthdaySort.direction==='asc'?'▲':'▼'):'↕';
  });
- $('birthdayRows').innerHTML=rows.map(({m,milestone,age})=>`<tr><td>${memberLink(m,m.evidenceNumber||'—','birthdays')}</td><td>${memberLink(m,m.firstName,'birthdays')}</td><td>${memberLink(m,m.lastName,'birthdays')}</td><td>${esc(fmtDate(m.birth))}</td><td>${age??'—'}</td><td>${milestone?.age??'—'}</td><td>${milestone?esc(fmtDate(milestone.date)):'—'}</td></tr>`).join('')||'<tr><td colspan="7">Žádní členové neodpovídají hledání.</td></tr>';
+ $('birthdayRows').innerHTML=rows.map(({m,milestone,age})=>`<tr><td>${memberLink(m,m.evidenceNumber||'—','birthdays')}</td><td>${esc(m.firstName||'—')}</td><td>${esc(m.lastName||'—')}</td><td>${esc(fmtDate(m.birth))}</td><td>${age??'—'}</td><td>${milestone?.age??'—'}</td><td>${milestone?esc(fmtDate(milestone.date)):'—'}</td></tr>`).join('')||'<tr><td colspan="7">Žádní členové neodpovídají hledání.</td></tr>';
  $('birthdaySummary').textContent=rows.length+' členů ve filtru · vybraná výročí: '+(milestones.length?milestones.sort((a,b)=>a-b).join(', '):'žádná');
 }
 function renderBirthdayMilestoneOptions(){
@@ -1174,7 +1174,7 @@ function renderMembers(){
  });
  $('memberRows').innerHTML=rows.map(({m})=>{
   let age=ageAt(m),years=completedMembershipYears(m);
-  return `<tr><td>${memberLink(m,m.evidenceNumber||'—','members')}</td><td>${memberLink(m,m.lastName,'members')}</td><td>${memberLink(m,m.firstName,'members')}</td><td>${age??'—'}</td><td>${years===null?'—':years+' '+yearWord(years)}</td></tr>`;
+  return `<tr><td>${memberLink(m,m.evidenceNumber||'—','members')}</td><td>${esc(m.lastName||'—')}</td><td>${esc(m.firstName||'—')}</td><td>${age??'—'}</td><td>${years===null?'—':years+' '+yearWord(years)}</td></tr>`;
  }).join('');
 }
 function renderMedals(){
@@ -1198,7 +1198,7 @@ function renderMedals(){
   button.closest('th').setAttribute('aria-sort',active?(medalSort.direction==='asc'?'ascending':'descending'):'none');
   button.querySelector('span').textContent=active?(medalSort.direction==='asc'?'▲':'▼'):'↕';
  });
- $('medalRows').innerHTML=rows.map(({m,counts})=>`<tr><td>${memberLink(m,m.evidenceNumber||'—','medals')}</td><td>${memberLink(m,m.lastName,'medals')}</td><td>${memberLink(m,m.firstName,'medals')}</td><td>${counts.awarded}</td><td>${counts.eligible}</td><td>${counts.near}</td></tr>`).join('')||'<tr><td colspan="6">Žádní členové neodpovídají hledání.</td></tr>';
+ $('medalRows').innerHTML=rows.map(({m,counts})=>`<tr><td>${memberLink(m,m.evidenceNumber||'—','medals')}</td><td>${esc(m.lastName||'—')}</td><td>${esc(m.firstName||'—')}</td><td>${counts.awarded}</td><td>${counts.eligible}</td><td>${counts.near}</td></tr>`).join('')||'<tr><td colspan="6">Žádní členové neodpovídají hledání.</td></tr>';
 }
 function availableAwards(){
  return AWARDS.map(award=>{
@@ -1223,7 +1223,7 @@ function renderAvailableAwards(){
  $('availableAwardRows').innerHTML=visibleGroups.map(({award,members:awardMembers})=>
   `<tr><th colspan="4" scope="rowgroup"><button class="available-award-group-toggle" type="button" data-toggle-award-group="${esc(award.id)}" aria-expanded="${!collapsedAvailableAwardGroups.has(award.id)}"><span aria-hidden="true">${collapsedAvailableAwardGroups.has(award.id)?'▸':'▾'}</span>${esc(award.name)}</button></th></tr>`+
   awardMembers.map(({m,status})=>
-   `<tr class="available-award-member"${collapsedAvailableAwardGroups.has(award.id)?' hidden':''} data-award-group="${esc(award.id)}"><td>${memberLink(m,m.evidenceNumber||'—','available-awards')}</td><td>${memberLink(m,m.firstName,'available-awards')}</td><td>${memberLink(m,m.lastName,'available-awards')}</td><td><span class="tag ${status}">${status==='eligible'?'Letos ('+year+')':'Příští rok ('+(year+1)+')'}</span></td></tr>`
+   `<tr class="available-award-member"${collapsedAvailableAwardGroups.has(award.id)?' hidden':''} data-award-group="${esc(award.id)}"><td>${memberLink(m,m.evidenceNumber||'—','available-awards')}</td><td>${esc(m.firstName||'—')}</td><td>${esc(m.lastName||'—')}</td><td><span class="tag ${status}">${status==='eligible'?'Letos ('+year+')':'Příští rok ('+(year+1)+')'}</span></td></tr>`
   ).join('')
  ).join('')||'<tr><td colspan="4">Žádní členové aktuálně nemají nárok na vyznamenání.</td></tr>';
  const memberCount=visibleGroups.reduce((total,{members:awardMembers})=>total+awardMembers.length,0);
