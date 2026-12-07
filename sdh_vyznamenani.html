@@ -365,6 +365,7 @@ small,.muted{color:var(--muted)}.notice{padding:11px 13px;border-radius:9px;back
 @media(min-width:721px){.tabs{position:fixed;top:116px;left:max(18px,calc(50vw - 582px));width:190px}}
 .controls{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.controls input,.controls select{padding:10px;border:1px solid #cfd9e2;border-radius:5px;background:#fff;color:var(--ink);min-width:180px}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid #e6ebf0;vertical-align:top}th{font-size:12px;color:#526170;background:#f1f5f8;position:sticky;top:0}
+.sort-button{padding:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer;text-align:left;white-space:nowrap}.sort-button:hover,.sort-button:focus-visible{color:var(--blue);text-decoration:underline}.sort-button span{font-size:10px;margin-left:4px}
 .tablewrap{overflow:auto;max-height:none;border:1px solid var(--line);border-radius:6px}
 .tag{display:inline-block;border-radius:4px;padding:3px 8px;font-size:11px;font-weight:700;white-space:nowrap}.eligible{background:#dcfae6;color:#05603a}.near{background:#fff1d6;color:#93370d}.blocked{background:#fee4e2;color:#912018}.review{background:#e9edf2;color:#475467}
 .reason{color:#5d6875;font-size:12px;margin-top:3px}.section-title{margin:0 0 8px;font-size:17px}.hidden{display:none!important}.foot{font-size:12px;color:var(--muted);margin-top:12px}
@@ -420,7 +421,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
   <div class="tablewrap w3-responsive"><table><thead><tr><th>Člen</th><th>Věk</th><th>Členství</th><th>Stav</th><th>Vyhodnocení / důvody</th></tr></thead><tbody id="candidateRows"></tbody></table></div>
   <div class="foot">„Možný nárok“ je automatická kontrola zaznamenatelných podmínek, nikoli rozhodnutí o udělení. Návrh, schválení, aktivita, zásluhy a výjimky musí posoudit příslušný orgán SH ČMS.</div>
  </section>
- <section id="tab-members" class="panel hidden"><h2 class="section-title">Členové a jejich evidence</h2><div class="controls"><input id="memberSearch" placeholder="Hledat člena…"></div><div class="tablewrap w3-responsive"><table><thead><tr><th>Člen</th><th>Datum narození</th><th>Členem od</th><th>Stav členství</th><th>Zaznamenaná ocenění</th></tr></thead><tbody id="memberRows"></tbody></table></div></section>
+ <section id="tab-members" class="panel hidden"><h2 class="section-title">Členové a jejich evidence</h2><div class="controls"><input id="memberSearch" placeholder="Hledat člena…"></div><div class="tablewrap w3-responsive"><table><thead><tr><th aria-sort="none"><button class="sort-button" type="button" data-member-sort="evidenceNumber">Evidenční číslo <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" type="button" data-member-sort="lastName">Příjmení <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" type="button" data-member-sort="firstName">Jméno <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" type="button" data-member-sort="age">Věk <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" type="button" data-member-sort="membershipYears">Členem <span aria-hidden="true">↕</span></button></th></tr></thead><tbody id="memberRows"></tbody></table></div></section>
  <section id="tab-rules" class="panel hidden"><h2 class="section-title">Vyznamenání a předpoklady</h2><p class="muted" style="font-size:13px">Pravidla jsou přepsána z dodaného statutu. Kde statut vyžaduje zásluhy, aktivní práci, mimořádný čin nebo rozhodnutí orgánu. Pokud nelze nárok určit pouze z exportu tak aplikace označí případ k ručnímu posouzení.</p><div id="rulesList" class="rulegrid"></div></section>
 </div>
 </div>
@@ -771,6 +772,7 @@ const AWARD_DEFINITIONS = [
 // Backward-compatible short name used by the page's existing rendering and export code.
 const AWARDS = AWARD_DEFINITIONS;
 let members=[],headers=[],rawRows=[],sourceName='';
+let memberSort={key:null,direction:'asc'};
 const $=id=>document.getElementById(id);
 function norm(s){return String(s??'').trim().toLocaleLowerCase('cs').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-—]/g,'-').replace(/\s+/g,' ')}
 function awardIcon(a){return a.icon;}
@@ -791,12 +793,20 @@ function parseCSV(text){let lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).filt
 function findCol(h,variants){const ns=h.map(norm);for(const v of variants){let i=ns.indexOf(norm(v));if(i>=0)return i}return -1}
 function value(m,variants){for(const v of variants){let k=Object.keys(m).find(x=>norm(x)===norm(v));if(k&&clean(m[k]))return clean(m[k])}return ''}
 function parseMembers(h,rows){
- return rows.map((r,i)=>{let o={};h.forEach((x,j)=>o[String(x??'').trim()]=r[j]??'');let first=value(o,['Jméno']),last=value(o,['Příjmení']);return {id:i+1,name:(first+' '+last).trim()||value(o,['Jméno včetně titulů'])||'Člen '+(i+1),birth:parseDate(value(o,['Datum narození'])),memberSince:parseDate(value(o,['Členem od'])),shSince:parseDate(value(o,['Členem SHČMS od'])),status:value(o,['Stav členství']),fields:o,awards:{}}})
+ return rows.map((r,i)=>{let o={};h.forEach((x,j)=>o[String(x??'').trim()]=r[j]??'');let first=value(o,['Jméno']),last=value(o,['Příjmení']);return {id:i+1,evidenceNumber:value(o,['Evidenční číslo']),firstName:first,lastName:last,name:(first+' '+last).trim()||value(o,['Jméno včetně titulů'])||'Člen '+(i+1),birth:parseDate(value(o,['Datum narození'])),memberSince:parseDate(value(o,['Členem od'])),shSince:parseDate(value(o,['Členem SHČMS od'])),status:value(o,['Stav členství']),fields:o,awards:{}}})
 }
 function awardYear(m,a){for(const c of a.col||[]){const v=value(m.fields,[c]);const y=yearOf(v);if(y)return y}return null}
 function already(m,a){return awardYear(m,a)!==null}
 function ageAt(m,year=new Date().getFullYear()){if(!m.birth||m.birth.year)return null;let now=new Date(),age=year-m.birth.getFullYear();if(year===now.getFullYear()&&(now.getMonth()<m.birth.getMonth()||(now.getMonth()===m.birth.getMonth()&&now.getDate()<m.birth.getDate())))age--;return age}
 function service(m,year=new Date().getFullYear()){if(!m.memberSince)return null;return year-m.memberSince.getFullYear()}
+function completedMembershipYears(m,today=new Date()){
+ if(!m.memberSince)return null;
+ if(m.memberSince.year)return today.getFullYear()-m.memberSince.year;
+ let years=today.getFullYear()-m.memberSince.getFullYear();
+ if(today.getMonth()<m.memberSince.getMonth()||(today.getMonth()===m.memberSince.getMonth()&&today.getDate()<m.memberSince.getDate()))years--;
+ return years;
+}
+function yearWord(years){return years===1?'rok':years>=2&&years<=4?'roky':'let'}
 function waitAfter(m,preId,years){let a=AWARDS.find(x=>x.id===preId),y=a?awardYear(m,a):null;if(!y)return {ok:false,missing:true,remaining:null};let diff=new Date().getFullYear()-y;return {ok:diff>=years,missing:false,remaining:Math.max(0,years-diff),year:y}}
 
 // Atomic condition handlers. Awards combine entries from their "conditions" array.
@@ -866,7 +876,38 @@ function load(h,rows,name){headers=h;rawRows=rows;members=parseMembers(h,rows);s
 $('file').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let t=await f.text();let parsed;if(/^\s*<\?xml|<Workbook/i.test(t))parsed=parseSpreadsheet(t);else parsed=parseCSV(t);load(parsed.headers,parsed.rows,f.name)}catch(err){setMsg('Chyba při načítání: '+err.message,true)}});
 function renderAll(){renderCandidates();renderMembers();renderRules();renderData()}
 function renderCandidates(){let aid=$('awardFilter').value||'zpp',a=AWARDS.find(x=>x.id===aid),st=$('statusFilter').value,q=norm($('search').value);let rows=members.map(m=>({m,r:result(m,a)})).filter(x=>(st==='all'||x.r.status===st)&&norm(x.m.name).includes(q));$('candidateRows').innerHTML=rows.map(({m,r})=>`<tr><td><b>${esc(m.name)}</b><div class="reason">${esc(m.status||'')}</div></td><td>${ageAt(m)??'—'}</td><td>${service(m)===null?'—':service(m)+' let'}</td><td><span class="tag ${r.status}">${esc(r.label)}</span></td><td>${r.reasons.map(x=>`<div class="reason">• ${esc(x)}</div>`).join('')}</td></tr>`).join('')||'<tr><td colspan="5">Žádné záznamy pro zvolený filtr.</td></tr>';$('candidateSummary').textContent=a.name+' · '+rows.length+' členů ve filtru';let all=members.map(m=>result(m,a));$('eligibleCount').textContent=all.filter(x=>x.status==='eligible').length;$('nearCount').textContent=all.filter(x=>x.status==='near').length;$('reviewCount').textContent=all.filter(x=>x.status==='review').length;}
-function renderMembers(){let q=norm($('memberSearch').value);$('memberRows').innerHTML=members.filter(m=>norm(m.name).includes(q)).map(m=>{let n=AWARDS.filter(a=>already(m,a)).length;return `<tr><td><b>${esc(m.name)}</b></td><td>${fmtDate(m.birth)}</td><td>${fmtDate(m.memberSince)}</td><td>${esc(m.status||'—')}</td><td>${n}</td></tr>`}).join('')}
+function renderMembers(){
+ let q=norm($('memberSearch').value);
+ let rows=members.map((m,index)=>({m,index})).filter(({m})=>norm(m.name).includes(q));
+ const getValue=({m},key)=>({
+  evidenceNumber:m.evidenceNumber,
+  lastName:m.lastName,
+  firstName:m.firstName,
+  age:ageAt(m),
+  membershipYears:completedMembershipYears(m)
+ })[key];
+ if(memberSort.key){
+  rows.sort((a,b)=>{
+   let aValue=getValue(a,memberSort.key),bValue=getValue(b,memberSort.key);
+   let aMissing=aValue===null||aValue===undefined||aValue==='';
+   let bMissing=bValue===null||bValue===undefined||bValue==='';
+   if(aMissing||bMissing)return aMissing===bMissing?a.index-b.index:aMissing?1:-1;
+   let comparison=typeof aValue==='number'&&typeof bValue==='number'
+    ?aValue-bValue
+    :String(aValue).localeCompare(String(bValue),'cs',{numeric:true,sensitivity:'base'});
+   return comparison===0?a.index-b.index:memberSort.direction==='asc'?comparison:-comparison;
+  });
+ }
+ document.querySelectorAll('[data-member-sort]').forEach(button=>{
+  let active=button.dataset.memberSort===memberSort.key;
+  button.closest('th').setAttribute('aria-sort',active?(memberSort.direction==='asc'?'ascending':'descending'):'none');
+  button.querySelector('span').textContent=active?(memberSort.direction==='asc'?'▲':'▼'):'↕';
+ });
+ $('memberRows').innerHTML=rows.map(({m})=>{
+  let age=ageAt(m),years=completedMembershipYears(m);
+  return `<tr><td>${esc(m.evidenceNumber||'—')}</td><td>${esc(m.lastName||'—')}</td><td>${esc(m.firstName||'—')}</td><td>${age??'—'}</td><td>${years===null?'—':years+' '+yearWord(years)}</td></tr>`;
+ }).join('');
+}
 function conditionText(c){
  if(c.type==='membershipYears')return 'Členem sboru minimálně '+c.years+' let';
  if(c.type==='age')return 'Věk minimálně '+c.years+' let';
@@ -906,6 +947,11 @@ function renderData(){
 function fmtDate(d){return !d?'—':d.year?String(d.year):d.toLocaleDateString('cs-CZ')}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('awardFilter').addEventListener('change',renderCandidates);$('statusFilter').addEventListener('change',renderCandidates);$('search').addEventListener('input',renderCandidates);$('memberSearch').addEventListener('input',renderMembers);
+document.querySelectorAll('[data-member-sort]').forEach(button=>button.addEventListener('click',()=>{
+ let key=button.dataset.memberSort;
+ memberSort={key,direction:memberSort.key===key&&memberSort.direction==='asc'?'desc':'asc'};
+ renderMembers();
+}));
 function setActiveTab(tab){document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('[id^="tab-"]').forEach(section=>section.classList.toggle('hidden',section.id!=='tab-'+tab));$('workspace').classList.toggle('hidden',tab==='import')}
 function closeMenu(){
  $('primaryMenu').classList.remove('is-open');
