@@ -900,6 +900,33 @@ $('awardFilter').addEventListener('change',renderCandidates);$('statusFilter').a
 function setActiveTab(tab){document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('[id^="tab-"]').forEach(section=>section.classList.toggle('hidden',section.id!=='tab-'+tab));$('workspace').classList.toggle('hidden',tab==='import')}
 document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.addEventListener('click',()=>{if(!b.disabled)setActiveTab(b.dataset.tab)}));
 $('exportBtn').addEventListener('click',()=>{let a=AWARDS.find(x=>x.id===$('awardFilter').value),rows=[['Jméno','Vyznamenání','Stav','Důvody']];members.forEach(m=>{let r=result(m,a);rows.push([m.name,a.name,r.label,r.reasons.join(' | ')])});let csv='\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');let blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='kandidati_'+a.id+'.csv';link.click();URL.revokeObjectURL(url)});
-$('sampleBtn').addEventListener('click',()=>{let h=['Jméno','Příjmení','Členem od','Datum narození','Stav členství','Čestné uznání SDH','Čestné uznání OSH - MSH','Čestné uznání KSH - MSH','Čestné uznání SHČMS','Medaile Za příkladnou práci','Medaile Za zásluhy','Medaile sv. Floriána','Medaile Za mimořádné zásluhy','Řád sv. Floriána','Titul Zasloužilý hasič'];let r=[['Jan','Novák','01.01.1980','01.01.1960','Hasič - řádný člen','1990','2000','2010','2015','2005','2010','2015','2020','',''],['Petr','Svoboda','01.01.2015','01.01.1990','Hasič - řádný člen','2020','','','','','','','','',''],['Karel','Dvořák','01.01.1970','01.01.1950','Hasič - řádný člen','1980','1990','2000','2005','1995','2000','2005','2010','','']];load(h,r,'ukázková data (fiktivní)')});
+$('sampleBtn').addEventListener('click',()=>{
+ const year=new Date().getFullYear();
+ const h=['Jméno','Příjmení','Členem od','Datum narození','Stav členství',...new Set(AWARDS.flatMap(a=>a.col||[]))];
+ const row=(first,last,memberYears,birthYears,awards={},status='Hasič - řádný člen')=>{
+  const fields={
+   'Jméno':first,
+   'Příjmení':last,
+   'Členem od':memberYears===null?'':`01.01.${year-memberYears}`,
+   'Datum narození':birthYears===null?'':`01.01.${year-birthYears}`,
+   'Stav členství':status
+  };
+  AWARDS.forEach(a=>{if(awards[a.id]!==undefined)fields[a.col[0]]=String(year-awards[a.id])});
+  return h.map(column=>fields[column]??'');
+ };
+ const history={cu_sdh:45,cu_osh:40,zpp:35,zz:30,cu_ksh:29,msf:24,cu_sh:23,zmz:18};
+ const near={cu_osh:4,zz:4,cu_ksh:1,msf:4,cu_sh:1};
+ const allAwarded=Object.fromEntries(AWARDS.map(a=>[a.id,1]));
+ const r=[
+  row('Jan','Kompletní',50,70,history),
+  row('Marie','Všechna ocenění',45,68,allAwarded),
+  row('Petr','Na hraně',9,27,near),
+  row('Karel','Nový člen',2,20),
+  row('Eva','Chybí datum narození',30,null,{cu_osh:8}),
+  row('Josef','Chybí datum vstupu',null,40,{cu_osh:8}),
+  row('Anna','Ruční posouzení',35,60,{},'')
+ ];
+ load(h,r,'ukázková data (fiktivní)')
+});
 </script>
 </body></html>
