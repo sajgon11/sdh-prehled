@@ -445,7 +445,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
  </nav>
  <div class="content">
 <section id="tab-import" class="panel">
- <div class="upload"><div><b>1. Načíst export členů</b><div class="muted" style="font-size:12px">Soubor z evidence SDH (.xls - XML Spreadsheet 2003 nebo .csv). Data zůstávají v tomto prohlížeči.</div></div><input id="file" type="file" accept=".xls,.xml,.csv,.txt"><button id="sampleBtn" class="secondary" type="button">Načíst ukázková data</button></div>
+ <div class="upload"><div><b>1. Načíst export členů</b><div class="muted" style="font-size:12px">Soubor z evidence SDH (.xls - XML Spreadsheet 2003 nebo .csv). Data zůstávají v tomto prohlížeči a po načtení se uloží pro další otevření.</div></div><input id="file" type="file" accept=".xls,.xml,.csv,.txt"><button id="sampleBtn" class="secondary" type="button">Načíst ukázková data</button></div>
  <div id="loadMsg" class="notice">Vyberte export členů. Aplikace očekává sloupce jako „Jméno“, „Příjmení“, „Členem od“, „Datum narození“ a sloupce s daty vyznamenání.</div>
  <div id="importStats" class="panel hidden">
   <h2 class="section-title">Statistika vyznamenání</h2>
@@ -852,6 +852,7 @@ const AWARDS = AWARD_DEFINITIONS;
 const BIRTHDAY_MILESTONE_OPTIONS = [40,45,50,55,60,65,70,75,80,85,90,95,100];
 const DEFAULT_BIRTHDAY_MILESTONES = [50,60,70,80,90,100];
 let members=[],headers=[],rawRows=[],sourceName='';
+const MEMBER_STORAGE_KEY='sdh-vyznamenani-member-data';
 let memberSort={key:null,direction:'asc'};
 let medalSort={key:null,direction:'asc'};
 let birthdaySort={key:'anniversaryDate',direction:'asc'};
@@ -993,7 +994,44 @@ function buildMedalData(){
  });
 }
 function setMsg(s,err=false){$('loadMsg').textContent=s;$('loadMsg').style.background=err?'#fff0ef':'#effaf3';$('loadMsg').style.color=err?'#912018':'#05603a';$('loadMsg').style.borderColor=err?'#f2b8b5':'#b7ebc6'}
-function load(h,rows,name){headers=h;rawRows=rows;members=parseMembers(h,rows);sourceName=name; if(!members.length)throw Error('V souboru nebyli nalezeni žádní členové.');medalData=buildMedalData();$('workspace').classList.remove('hidden');$('importStats').classList.remove('hidden');document.querySelectorAll('[data-requires-data]').forEach(b=>b.disabled=false);$('memberCount').textContent=members.length;renderAll();$('dataReportPanel').classList.remove('hidden');setMsg('Načteno '+members.length+' členů ze souboru '+name+'. Výpočty používají ročníky ocenění a aktuální rok v počítači.');setActiveTab('import');}
+function load(h,rows,name,saveToStorage=true){
+ const parsedMembers=parseMembers(h,rows);
+ if(!parsedMembers.length)throw Error('V souboru nebyli nalezeni žádní členové.');
+ let storageError=null;
+ if(saveToStorage){
+  try{localStorage.setItem(MEMBER_STORAGE_KEY,JSON.stringify({headers:h,rows,name}))}
+  catch(err){storageError=err}
+ }
+ headers=h;rawRows=rows;members=parsedMembers;sourceName=name;medalData=buildMedalData();
+ $('workspace').classList.remove('hidden');$('importStats').classList.remove('hidden');document.querySelectorAll('[data-requires-data]').forEach(b=>b.disabled=false);$('memberCount').textContent=members.length;renderAll();$('dataReportPanel').classList.remove('hidden');
+ setMsg(storageError
+  ?'Načteno '+members.length+' členů ze souboru '+name+', ale data se nepodařilo uložit do Local Storage: '+storageError.message
+  :'Načteno '+members.length+' členů ze souboru '+name+'. Výpočty používají ročníky ocenění a aktuální rok v počítači.',
+  !!storageError);
+ setActiveTab('import');
+}
+function loadSavedData(){
+ let saved;
+ try{
+  const stored=localStorage.getItem(MEMBER_STORAGE_KEY);
+  if(stored===null)return;
+  saved=JSON.parse(stored);
+ }catch(err){
+  setMsg('Chyba při načítání uložených dat: '+err.message,true);
+  return;
+ }
+ if(!saved||!Array.isArray(saved.headers)||!saved.headers.every(header=>typeof header==='string')||
+  !Array.isArray(saved.rows)||!saved.rows.every(row=>Array.isArray(row))||typeof saved.name!=='string'){
+  setMsg('Uložená data mají neplatný formát.',true);
+  return;
+ }
+ try{
+  load(saved.headers,saved.rows,saved.name,false);
+  setMsg('Načteno '+members.length+' členů z Local Storage. Výpočty používají ročníky ocenění a aktuální rok v počítači.');
+ }catch(err){
+  setMsg('Chyba při načítání uložených dat: '+err.message,true);
+ }
+}
 $('file').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let t=await f.text();let parsed;if(/^\s*<\?xml|<Workbook/i.test(t))parsed=parseSpreadsheet(t);else parsed=parseCSV(t);load(parsed.headers,parsed.rows,f.name)}catch(err){setMsg('Chyba při načítání: '+err.message,true)}});
 function renderAll(){renderMembers();renderMedals();renderBirthdays();renderRules();renderData()}
 function renderBirthdays(){
@@ -1470,7 +1508,8 @@ $('sampleBtn').addEventListener('click',()=>{
   row('Josef','Chybí datum vstupu',null,40,{cu_osh:8}),
   row('Anna','Ruční posouzení',35,60,{},'')
  ];
- load(h,r,'ukázková data (fiktivní)')
+ load(h,r,'ukázková data (fiktivní)',false)
 });
+loadSavedData();
 </script>
 </body></html>
