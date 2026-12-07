@@ -543,7 +543,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
  *
  * Podmínky lze libovolně kombinovat. Při chybě předpokladu je stav blocked,
  * při budoucím splnění near, při samostatném ručním posouzení review a při
- * čistě automatických podmínkách loyal/membership eligible.
+ * splnění všech automatických podmínek eligible.
  */
 const AWARD_DEFINITIONS = [
   {
@@ -911,7 +911,14 @@ function nextBirthdayMilestone(m,milestones,today=new Date()){
  const day=Math.min(m.birth.getDate(),new Date(year,m.birth.getMonth()+1,0).getDate());
  return {age:targetAge,date:new Date(year,m.birth.getMonth(),day)};
 }
-function service(m,year=new Date().getFullYear()){if(!m.memberSince)return null;return year-m.memberSince.getFullYear()}
+function service(m,year=new Date().getFullYear()){
+ if(!m.memberSince)return null;
+ if(m.memberSince.year)return year-m.memberSince.year;
+ let today=new Date();
+ let years=year-m.memberSince.getFullYear();
+ if(year===today.getFullYear()&&(today.getMonth()<m.memberSince.getMonth()||(today.getMonth()===m.memberSince.getMonth()&&today.getDate()<m.memberSince.getDate())))years--;
+ return years;
+}
 function completedMembershipYears(m,today=new Date()){
  if(!m.memberSince)return null;
  if(m.memberSince.year)return today.getFullYear()-m.memberSince.year;
@@ -945,17 +952,13 @@ const AWARD_CONDITION_TYPES = {
  age: {
   label: 'Minimální věk',
   evaluate(m, c, ctx){
-   const met=ctx.checkAge(c.years);
-   if(met)ctx.eligibleCondition=true;
-   return met;
+   return ctx.checkAge(c.years);
   }
  },
  membershipYears: {
   label: 'Minimální délka členství',
   evaluate(m, c, ctx){
-   const met=ctx.checkService(c.years);
-   if(met)ctx.eligibleCondition=true;
-   return met;
+   return ctx.checkService(c.years);
   }
  }
 };
@@ -969,19 +972,21 @@ function result(m,a,includeConditions=false){
  const checkService=n=>{if(yrs===null){missingCount++;reasons.push('Chybí datum vstupu do členství.');return false}if(yrs<n){reasons.push('Členství '+n+' let bude dosaženo v roce '+(m.memberSince.getFullYear()+n)+'.');future.push(m.memberSince.getFullYear()+n-new Date().getFullYear());return false}return true};
  const ctx={
   award:a,reasons,future,pre,checkAge,checkService,
-  manualReview:false,eligibleCondition:false,
+  manualReview:false,
   get missingCount(){return missingCount},
   set missingCount(v){missingCount=v}
  };
  const conditions=a.conditions||[];
- let unknown=false,conditionResults=includeConditions?[]:null;
+ let unknown=false,allConditionsMet=conditions.length>0,conditionResults=includeConditions?[]:null;
  for(const condition of conditions){
   const handler=AWARD_CONDITION_TYPES[condition.type];
   if(handler){
    const met=handler.evaluate(m,condition,ctx);
+   if(met!==true)allConditionsMet=false;
    if(includeConditions)conditionResults.push({condition,met});
   }else{
    unknown=true;
+   allConditionsMet=false;
    if(includeConditions)conditionResults.push({condition,met:null});
    reasons.push('Neznámý typ podmínky "'+condition.type+'"; vyžaduje ruční kontrolu pravidel.')
   }
@@ -990,7 +995,7 @@ function result(m,a,includeConditions=false){
  else if(future.length>0 && future.every(remaining=>remaining<=1))status='near';
  else if(future.length>0)status='blocked';
  else if(ctx.manualReview)status='review';
- else if(ctx.eligibleCondition)status='eligible';
+ else if(allConditionsMet)status='eligible';
  else if(unknown)status='review';
  else status=conditions.length?'review':'review';
  if(!reasons.length)reasons.push('Podmínky podle dostupných údajů splněny; ověřte návrh a schválení.');
