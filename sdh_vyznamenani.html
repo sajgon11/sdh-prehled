@@ -394,9 +394,9 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <main class="app-layout">
  <nav id="primaryMenu" class="tabs" aria-label="Hlavní menu">
   <button type="button" data-tab="members" data-requires-data disabled>Členové</button>
-  <button type="button" data-tab="medals" data-requires-data disabled>Medaile</button>
+  <button type="button" data-tab="medals" data-requires-data disabled>Vyznamenání</button>
   <button type="button" data-tab="candidates" data-requires-data disabled>Kandidáti</button>
-  <button type="button" data-tab="rules">Vyznamenání</button>
+  <button type="button" data-tab="rules">Seznam vyznamenání</button>
   <button class="active" type="button" data-tab="import">Import</button>
  </nav>
  <div class="content">
@@ -425,7 +425,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
  </section>
  <section id="tab-members" class="panel hidden"><h2 class="section-title">Členové a jejich evidence</h2><div class="controls"><input id="memberSearch" placeholder="Hledat člena…"></div><div class="tablewrap w3-responsive"><table><thead><tr><th aria-sort="none"><button class="sort-button" type="button" data-member-sort="evidenceNumber">Evidenční číslo <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" type="button" data-member-sort="lastName">Příjmení <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" type="button" data-member-sort="firstName">Jméno <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" type="button" data-member-sort="age">Věk <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" type="button" data-member-sort="membershipYears">Členem <span aria-hidden="true">↕</span></button></th></tr></thead><tbody id="memberRows"></tbody></table></div></section>
  <section id="tab-medals" class="panel hidden">
-  <h2 class="section-title">Vyznamenání</h2>
+  <h2 class="section-title">Členové a jejich vyznamenání</h2>
   <div class="controls"><input id="medalSearch" type="search" placeholder="Hledat podle evidenčního čísla nebo jména…" aria-label="Hledat člena podle evidenčního čísla nebo jména"></div>
   <div class="tablewrap w3-responsive medal-tablewrap"><table class="medal-table"><thead><tr>
    <th aria-sort="none"><button class="sort-button" type="button" data-medal-sort="evidenceNumber">Evidenční číslo <span aria-hidden="true">↕</span></button></th>
