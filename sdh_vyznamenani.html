@@ -66,7 +66,7 @@ body.w3-dark-mode{min-height:100vh}
 .w3-dark-mode ::placeholder{color:#bbb;opacity:1;}
 html,body{font-family:var(--w3-font-family);font-size:var(--w3-font-size);line-height:var(--w3-line-height)}
 html{color:var(--w3-text-color)}
-html{overflow-x:hidden}
+html{overflow-x:auto}
 h1{font-size:36px}h2{font-size:30px}h3{font-size:24px}h4{font-size:20px}h5{font-size:18px}h6{font-size:16px}
 .w3-serif{font-family:serif}.w3-sans-serif{font-family:sans-serif}.w3-cursive{font-family:cursive}.w3-monospace{font-family:monospace}
 h1,h2,h3,h4,h5,h6{font-family:var(--w3-heading-font-family);font-weight:400;margin:10px 0}.w3-wide{letter-spacing:4px}
@@ -395,6 +395,25 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 .condition-check{display:inline-grid;width:17px;height:17px;place-items:center;margin-right:5px;border-radius:50%;font-weight:800;font-size:12px;line-height:1}
 .condition-check.is-met{background:#dcfae6;color:#05603a}.condition-check.is-unmet{background:#fee4e2;color:#912018}.condition-check.is-unknown{background:#fff1d6;color:#93370d}
 .member-award-empty{margin:0;color:var(--muted);font-size:13px}
+.award-tree-intro{margin:0 0 12px;font-size:13px;color:var(--muted)}
+.award-tree-viewport{width:max-content;min-width:100%;overflow:visible;border:1px solid var(--line);border-radius:8px;background:#fff}
+#awardTree{display:block;width:100%;max-width:940px;min-width:800px;height:auto}
+#awardTree .award-tree-node[role="button"]{cursor:pointer}
+#awardTree .award-tree-node rect{fill:#fff;stroke:#718096;stroke-width:1.2}
+#awardTree .award-tree-node:hover rect,#awardTree .award-tree-node:focus rect{stroke:#1671b8;stroke-width:2.5}
+#awardTree .award-tree-node:focus{outline:none}
+#awardTree .award-tree-label{font:700 11px Verdana,Arial,sans-serif;fill:#253746}
+#awardTree .award-tree-tier{font:700 18px "Segoe UI",Arial,sans-serif;fill:#593d32}
+#awardTree .award-tree-edge{fill:none;stroke:#273746;stroke-width:2;marker-end:url(#award-tree-arrow)}
+#awardTree .award-tree-edge-label{font:11px Verdana,Arial,sans-serif;fill:#34495e}
+.award-tree-detail{box-sizing:border-box;width:230px;height:100%;overflow:visible;padding:10px;border:2px solid #1671b8;border-radius:9px;background:#fff;color:#253746;font:11px/1.35 Verdana,Arial,sans-serif;box-shadow:0 3px 8px #081c2c33}
+.award-tree-detail-header{display:flex;align-items:flex-start;gap:7px;margin-bottom:8px}
+.award-tree-detail-header img{flex:none;width:38px;height:24px;object-fit:contain}
+.award-tree-detail-header strong{flex:1;min-width:0;font-size:11px;line-height:1.25}
+.award-tree-detail-close{flex:none;padding:1px 6px;border:1px solid #cbd5df;border-radius:4px;background:#f1f5f8;color:#23384d;font-size:16px;line-height:1.2}
+#awardTree .award-tree-detail p{margin:0 0 7px;color:#465564;font-size:11px;line-height:1.35}
+#awardTree .award-tree-detail .condition-list{margin:0;padding-left:16px;font-size:11px;line-height:1.35}
+#awardTree .award-tree-detail .condition-list li{margin:3px 0}
 @media(max-width:720px){body{padding-top:56px}.mobile-topbar{position:fixed;inset:0 0 auto;z-index:1001;min-height:56px;display:flex;align-items:center;gap:10px;padding:6px 12px;background:#102a43;color:#fff;box-shadow:0 2px 6px #081c2c33}.mobile-logo{flex:none;width:40px;height:40px;object-fit:contain;padding:2px;background:#fff;border-radius:4px}.mobile-topbar-title{flex:1;min-width:0;font-size:11px;line-height:1.2}.menu-toggle{flex:none;width:40px;height:40px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0;border:1px solid #ffffff66;border-radius:5px;background:transparent;color:#fff}.menu-toggle span{display:block;width:19px;height:2px;background:currentColor}header{display:none}.app-layout{grid-template-columns:1fr;gap:12px}.tabs{display:none;position:fixed;top:56px;left:0;right:0;z-index:1000;flex-direction:column;flex-wrap:nowrap;gap:4px;border-radius:0 0 8px 8px}.tabs.is-open{display:flex}.content{grid-column:1}.tabs button{width:100%;flex:none;text-align:left;padding:11px 12px}.stats{grid-template-columns:repeat(2,1fr)}.data-check-lists{grid-template-columns:1fr}.rulegrid{grid-template-columns:1fr}}
 @media(max-width:600px){.member-detail-overlay{padding:8px}.member-detail-dialog{grid-template-columns:34px minmax(0,1fr) 34px;gap:4px}.member-detail-main{max-height:calc(100vh - 16px);padding:14px}.member-detail-nav{width:34px;height:50px;font-size:25px}.member-detail-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:721px){header{position:sticky;top:0;z-index:1001}}
@@ -421,6 +440,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
   <button type="button" data-tab="medals" data-requires-data disabled>Vyznamenání</button>
   <button type="button" data-tab="birthdays" data-requires-data disabled>Narozeniny</button>
   <button type="button" data-tab="rules">Seznam vyznamenání</button>
+  <button type="button" data-tab="award-tree">Strom vyznamenání</button>
   <button class="active" type="button" data-tab="import">Import</button>
  </nav>
  <div class="content">
@@ -469,6 +489,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
   </tr></thead><tbody id="birthdayRows"></tbody></table></div>
  </section>
  <section id="tab-rules" class="panel hidden"><h2 class="section-title">Vyznamenání a předpoklady</h2><p class="muted" style="font-size:13px">Pravidla jsou přepsána z dodaného statutu. Kde statut vyžaduje zásluhy, aktivní práci, mimořádný čin nebo rozhodnutí orgánu. Pokud nelze nárok určit pouze z exportu tak aplikace označí případ k ručnímu posouzení.</p><div id="rulesList" class="rulegrid"></div></section>
+ <section id="tab-award-tree" class="panel hidden"><h2 class="section-title">Strom vyznamenání</h2><p class="award-tree-intro">Vyznamenání jsou zařazena podle úrovně udělování. Kliknutím na položku rozbalíte její popis a podmínky přímo ve stromu.</p><div class="award-tree-viewport"><svg id="awardTree" viewBox="0 0 940 1346" role="group" aria-label="Strom vyznamenání podle úrovně udělování"></svg></div></section>
 </div>
 </div>
  <div id="memberDetailOverlay" class="member-detail-overlay hidden">
@@ -1170,8 +1191,8 @@ document.addEventListener('keydown',event=>{
  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
 });
 function conditionText(c){
- if(c.type==='membershipYears')return 'Členem sboru minimálně '+c.years+' let';
- if(c.type==='age')return 'Věk minimálně '+c.years+' let';
+ if(c.type==='membershipYears')return 'Členem sboru minimálně '+c.years+' '+yearWord(c.years);
+ if(c.type==='age')return 'Věk minimálně '+c.years+' '+yearWord(c.years);
  if(c.type==='manualReview')return c.reason||'Ruční posouzení podmínek příslušným orgánem';
  return AWARD_CONDITION_TYPES[c.type]?.label||'Ruční kontrola';
 }
@@ -1179,17 +1200,196 @@ function conditionHtml(c,linkAwards=true){
  if(c.type==='prerequisite'||c.type==='waitingPeriod'){
   const previous=AWARDS.find(x=>x.id===c.awardId);
   const linkedAward=previous?(linkAwards?`<a class="award-link" href="#award-${esc(previous.id)}"><img class="condition-award-icon" src="${esc(awardIcon(previous))}" alt="">${esc(previous.name)}</a>`:esc(previous.name)):esc(c.awardId);
-  return c.type==='prerequisite'?'Předchozí ocenění: '+linkedAward:'Po ocenění '+linkedAward+' čekací lhůta minimálně '+esc(c.years)+' let';
+  return c.type==='prerequisite'?'Předchozí ocenění: '+linkedAward:'Po ocenění '+linkedAward+' čekací lhůta minimálně '+esc(c.years)+' '+yearWord(c.years);
  }
  return esc(conditionText(c));
 }
-function renderRules(){$('rulesList').innerHTML=AWARDS.map(a=>{
+function awardRuleContentMarkup(a){
  const conditions=a.conditions||[];
- const iconLabel=awardIconLabel(a);
  const conditionItems=conditions.length?conditions.map(c=>`<li>${conditionHtml(c)}</li>`).join(''):`<li>Ruční posouzení podmínek</li>`;
- return `<div class="rule" id="award-${esc(a.id)}"><div class="award-icon-holder"><img class="award-icon" src="${esc(awardIcon(a))}" alt="" loading="lazy" decoding="async">${iconLabel?`<span class="award-icon-label">${esc(iconLabel)}</span>`:''}</div><h3>${esc(a.name)}</h3><p>${esc(a.rule)}</p><ul class="condition-list">${conditionItems}</ul></div>`;
+ return `<p>${esc(a.rule)}</p><ul class="condition-list">${conditionItems}</ul>`;
+}
+function renderRules(){$('rulesList').innerHTML=AWARDS.map(a=>{
+ const iconLabel=awardIconLabel(a);
+ return `<div class="rule" id="award-${esc(a.id)}"><div class="award-icon-holder"><img class="award-icon" src="${esc(awardIcon(a))}" alt="" loading="lazy" decoding="async">${iconLabel?`<span class="award-icon-label">${esc(iconLabel)}</span>`:''}</div><h3>${esc(a.name)}</h3>${awardRuleContentMarkup(a)}</div>`;
 }).join('')}
 renderRules();
+const AWARD_TREE_NODE_HEIGHT=56;
+const AWARD_TREE_ARROW_TIP_INSET=8;
+const AWARD_TREE_MIN_ARROW_LENGTH=30;
+const AWARD_TREE_KSH_START=755;
+const AWARD_TREE_CU_KSH_Y=810;
+function nextAwardTreeArrowNodeY(y){
+ return y+AWARD_TREE_NODE_HEIGHT+AWARD_TREE_ARROW_TIP_INSET+AWARD_TREE_MIN_ARROW_LENGTH;
+}
+const AWARD_TREE_MSF_Y=nextAwardTreeArrowNodeY(AWARD_TREE_CU_KSH_Y);
+const AWARD_TREE_SH_START=AWARD_TREE_MSF_Y+AWARD_TREE_NODE_HEIGHT;
+const AWARD_TREE_CU_SH_Y=AWARD_TREE_SH_START+45;
+const AWARD_TREE_ZMZ_Y=nextAwardTreeArrowNodeY(AWARD_TREE_CU_SH_Y);
+const AWARD_TREE_FLORIAN_Y=nextAwardTreeArrowNodeY(AWARD_TREE_ZMZ_Y);
+const AWARD_TREE_LAST_ROW_Y=AWARD_TREE_FLORIAN_Y+97;
+const AWARD_TREE_HEIGHT=AWARD_TREE_LAST_ROW_Y+AWARD_TREE_NODE_HEIGHT;
+function awardTreeTierIndex(y){
+ return y<180?0:y<AWARD_TREE_KSH_START?1:y<AWARD_TREE_SH_START?2:3;
+}
+const AWARD_TREE_NODES=[
+ {id:'cu_sdh',x:40,y:65},
+ {id:'cu_okrsek',x:355,y:65},
+ {id:'cu_osh',x:40,y:225},
+ {id:'zpp',x:40,y:320},
+ {id:'zz',x:40,y:415},
+ {id:'loyal10',x:355,y:225},
+ {id:'loyal20',x:355,y:290},
+ {id:'loyal30',x:355,y:355},
+ {id:'loyal40',x:355,y:420},
+ {id:'loyal50',x:355,y:485},
+ {id:'loyal60',x:355,y:550},
+ {id:'loyal70',x:355,y:615},
+ {id:'loyal80',x:355,y:680},
+ {id:'international3',x:670,y:225},
+ {id:'cu_ksh',x:40,y:AWARD_TREE_CU_KSH_Y},
+ {id:'msf',x:40,y:AWARD_TREE_MSF_Y},
+ {id:'international2',x:670,y:AWARD_TREE_CU_KSH_Y},
+ {id:'cu_sh',x:40,y:AWARD_TREE_CU_SH_Y},
+ {id:'zmz',x:40,y:AWARD_TREE_ZMZ_Y},
+ {id:'florian_order',x:40,y:AWARD_TREE_FLORIAN_Y},
+ {id:'zh',x:355,y:AWARD_TREE_FLORIAN_Y},
+ {id:'merit_order',x:670,y:AWARD_TREE_FLORIAN_Y},
+ {id:'education',x:355,y:AWARD_TREE_CU_SH_Y},
+ {id:'honorary_official',x:355,y:AWARD_TREE_ZMZ_Y},
+ {id:'honorary_member',x:355,y:AWARD_TREE_LAST_ROW_Y},
+ {id:'international1',x:670,y:AWARD_TREE_CU_SH_Y},
+ {id:'rescue',x:670,y:AWARD_TREE_ZMZ_Y},
+ {id:'courage',x:670,y:AWARD_TREE_LAST_ROW_Y}
+];
+const AWARD_TREE_EDGES=[
+ {from:'cu_sdh',to:'cu_osh'},
+ {from:'cu_osh',to:'zpp'},
+ {from:'zpp',to:'zz'},
+ {from:'zz',to:'cu_ksh'},
+ {from:'cu_ksh',to:'msf'},
+ {from:'zz',to:'msf',side:'outer'},
+ {from:'msf',to:'cu_sh'},
+ {from:'cu_sh',to:'zmz'},
+ {from:'zpp',to:'education',side:'gap'},
+ {from:'zmz',to:'florian_order'},
+ {from:'zmz',to:'zh',side:'gap'}
+];
+function awardTreeNameLines(name){
+ const lines=[];
+ let line='';
+ name.split(/\s+/).forEach(word=>{
+  if(line&&line.length+word.length+1>27){lines.push(line);line=word}
+  else line+=(line?' ':'')+word;
+ });
+ if(line)lines.push(line);
+ return lines;
+}
+function awardTreeLineCount(text,maxChars=28){
+ let count=0,line='';
+ String(text).split(/\s+/).forEach(word=>{
+  if(line&&line.length+word.length+1>maxChars){count++;line=word}
+  else line+=(line?' ':'')+word;
+ });
+ return count+(line?1:0);
+}
+function awardTreeDetailsHeight(award){
+ const conditions=award.conditions||[];
+ const conditionLines=conditions.reduce((sum,condition)=>{
+  const text=conditionHtml(condition,false).replace(/<[^>]*>/g,'');
+  return sum+awardTreeLineCount(text,27);
+ },0);
+ return Math.max(140,72+awardTreeNameLines(award.name).length*16+awardTreeLineCount(award.rule)*16+conditionLines*15+conditions.length*8);
+}
+let expandedAwardId=null;
+function renderAwardTree(){
+ const awardById=Object.fromEntries(AWARDS.map(award=>[award.id,award]));
+ const expandedNode=AWARD_TREE_NODES.find(node=>node.id===expandedAwardId);
+ const expandedAward=awardById[expandedAwardId];
+ const expandedHeight=expandedAward?awardTreeDetailsHeight(expandedAward):56;
+ const extraHeight=expandedAward?expandedHeight-56:0;
+ const expandedTier=expandedNode?awardTreeTierIndex(expandedNode.y):-1;
+ const positionedNodes=AWARD_TREE_NODES.map(node=>{
+  const tier=awardTreeTierIndex(node.y);
+  const followsExpandedNode=expandedNode&&(tier>expandedTier||(tier===expandedTier&&node.y>expandedNode.y));
+  return {...node,y:node.y+(followsExpandedNode?extraHeight:0),height:node.id===expandedAwardId?expandedHeight:56};
+ });
+ const nodeById=Object.fromEntries(positionedNodes.map(node=>[node.id,node]));
+ const edgeMarkup=AWARD_TREE_EDGES.map(edge=>{
+  const from=nodeById[edge.from],to=nodeById[edge.to];
+  if(!from||!to)return '';
+  const sourceX=edge.side?from.x+230:from.x+115,sourceY=from.y+from.height/2;
+  const targetX=edge.side?(edge.side==='outer'?to.x+230:to.x):to.x+115,targetY=to.y+to.height/2;
+  const routeX=edge.side==='outer'?300:(sourceX+targetX)/2;
+  const edgeStartY=from.y+from.height,edgeEndY=to.y-AWARD_TREE_ARROW_TIP_INSET;
+  const arrowLength=edgeEndY-edgeStartY;
+  if(!edge.side&&arrowLength<AWARD_TREE_MIN_ARROW_LENGTH)throw new Error(`Šipka ${edge.from} → ${edge.to} je kratší než ${AWARD_TREE_MIN_ARROW_LENGTH} jednotek.`);
+  const d=edge.side
+   ?`M${sourceX} ${sourceY}H${routeX}V${targetY}H${targetX}`
+   :`M${sourceX} ${edgeStartY}V${edgeEndY}`;
+  const award=awardById[edge.to];
+  const wait=award.conditions?.find(condition=>condition.type==='waitingPeriod'&&condition.awardId===edge.from);
+  const label=wait?`${wait.years} ${yearWord(wait.years)}`:'';
+  const labelX=edge.side?routeX+4:sourceX+8;
+  const labelY=edge.side?(sourceY+targetY)/2-4:edgeEndY-3;
+  return `<path class="award-tree-edge" d="${d}"/>${label?`<text class="award-tree-edge-label" x="${labelX}" y="${labelY}">${esc(label)}</text>`:''}`;
+ }).join('');
+ const bandMarkup=[
+  {y:0,h:180,fill:'#fff8b8',label:'SDH'},
+  {y:180,h:575,fill:'#ffc98f',label:'OSH - MSH'},
+  {y:AWARD_TREE_KSH_START,h:AWARD_TREE_SH_START-AWARD_TREE_KSH_START,fill:'#ff9c62',label:'KSH'},
+  {y:AWARD_TREE_SH_START,h:AWARD_TREE_HEIGHT-AWARD_TREE_SH_START,fill:'#ff6339',label:'SH ČMS'}
+ ].map((band,index)=>{
+  const shifted=expandedAward&&index>expandedTier?extraHeight:0;
+  const extended=expandedAward&&index===expandedTier?extraHeight:0;
+  return `<rect x="0" y="${band.y+shifted}" width="940" height="${band.h+extended}" fill="${band.fill}" stroke="#c7d0d8" stroke-width="2"/><text class="award-tree-tier" x="14" y="${band.y+shifted+27}">${band.label}</text>`;
+ }).join('');
+ const nodeMarkup=positionedNodes.map(node=>{
+  const award=awardById[node.id];
+  if(!award)return '';
+  if(award.id===expandedAwardId){
+   return `<g class="award-tree-node is-expanded" data-award-id="${esc(award.id)}" role="group" aria-label="${esc(award.name)} – popis a podmínky"><title>${esc(award.name)}</title><foreignObject x="${node.x}" y="${node.y}" width="230" height="${node.height}"><div xmlns="http://www.w3.org/1999/xhtml" class="award-tree-detail"><div class="award-tree-detail-header"><img src="${esc(awardIcon(award))}" alt=""><strong>${esc(award.name)}</strong><button class="award-tree-detail-close" type="button" data-collapse-award="${esc(award.id)}" aria-label="Sbalit ${esc(award.name)}">×</button></div>${awardRuleContentMarkup(award)}</div></foreignObject></g>`;
+  }
+  const lines=awardTreeNameLines(award.name);
+  const firstLineY=node.y+28-(lines.length-1)*6.5;
+  const label=lines.map((line,index)=>`<tspan x="${node.x+60}" dy="${index?13:0}">${esc(line)}</tspan>`).join('');
+  return `<g class="award-tree-node" data-award-id="${esc(award.id)}" role="button" tabindex="0" aria-expanded="false" aria-label="${esc(award.name)}: rozbalit popis a podmínky"><title>${esc(award.name)}</title><rect x="${node.x}" y="${node.y}" width="230" height="56" rx="9"/><image x="${node.x+9}" y="${node.y+17}" width="42" height="22" href="${esc(awardIcon(award))}" preserveAspectRatio="xMidYMid meet"/><text class="award-tree-label" x="${node.x+60}" y="${firstLineY}">${label}</text></g>`;
+ }).join('');
+ const svg=$('awardTree');
+ svg.setAttribute('viewBox',`0 0 940 ${AWARD_TREE_HEIGHT+extraHeight}`);
+ svg.innerHTML=`<defs><marker id="award-tree-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L8 4L0 8Z" fill="#273746"/></marker></defs>${bandMarkup}<g aria-hidden="true">${edgeMarkup}</g>${nodeMarkup}`;
+}
+renderAwardTree();
+function setExpandedAward(awardId,focusId){
+ expandedAwardId=awardId;
+ renderAwardTree();
+ const target=expandedAwardId
+  ?$('awardTree').querySelector('[data-collapse-award]')
+  :focusId?$('awardTree').querySelector(`[data-award-id="${focusId}"][role="button"]`):null;
+ target?.focus();
+}
+document.addEventListener('click',event=>{
+ const conditionAward=event.target.closest('#awardTree .award-tree-detail .award-link[href^="#award-"]');
+ if(conditionAward){
+  event.preventDefault();
+  setExpandedAward(conditionAward.getAttribute('href').slice('#award-'.length));
+  return;
+ }
+ const collapse=event.target.closest('#awardTree [data-collapse-award]');
+ if(collapse){
+  setExpandedAward(null,collapse.dataset.collapseAward);
+  return;
+ }
+ const trigger=event.target.closest('#awardTree .award-tree-node[role="button"]');
+ if(trigger)setExpandedAward(trigger.dataset.awardId===expandedAwardId?null:trigger.dataset.awardId,trigger.dataset.awardId);
+});
+ $('awardTree').addEventListener('keydown',event=>{
+ const trigger=event.target.closest('.award-tree-node[role="button"]');
+ if(trigger&&(event.key==='Enter'||event.key===' ')){
+  event.preventDefault();
+  setExpandedAward(trigger.dataset.awardId===expandedAwardId?null:trigger.dataset.awardId,trigger.dataset.awardId);
+ }
+});
 function renderData(){
  const required=['Jméno','Příjmení','Členem od','Datum narození'];
  const present=required.filter(x=>findCol(headers,[x])>=0);
