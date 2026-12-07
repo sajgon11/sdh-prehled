@@ -374,7 +374,29 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 .reason{color:#5d6875;font-size:12px;margin-top:3px}.section-title{margin:0 0 8px;font-size:17px}.hidden{display:none!important}.foot{font-size:12px;color:var(--muted);margin-top:12px}
 .data-check{border:1px solid var(--line);border-radius:6px;margin:8px 0;padding:9px 12px}.data-check summary{cursor:pointer}.data-check-lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}.data-check-list ul{margin:4px 0;padding-left:20px}.data-good{color:var(--green)}.data-missing{color:var(--red)}
 .rulegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rule{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 10px;border:1px solid var(--line);border-radius:10px;padding:12px}.rule h3,.rule p,.rule ul{grid-column:2}.rule h3{font-size:14px;margin:0 0 5px}.rule p{font-size:12px;color:var(--muted);margin:0}.condition-list{margin:6px 0 0;padding-left:18px;font-size:12px;color:var(--muted)}.condition-list li{margin:3px 0}.award-link{display:inline-flex;align-items:center;gap:5px;color:var(--blue);text-decoration:underline;text-underline-offset:2px}.award-link:hover{color:#102a43}.condition-award-icon{width:20px;height:20px;object-fit:contain;vertical-align:middle}.award-icon-holder{grid-column:1;grid-row:1 / span 4;position:relative;width:52px;height:52px}.award-icon{display:block;width:100%;height:100%;object-fit:contain;border-radius:8px}.award-icon-label{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);max-width:48px;padding:1px 2px;border-radius:2px;background:#fff;color:#7c3aed;font-size:7px;line-height:1.05;font-weight:700;text-align:center;white-space:nowrap}
+.member-link{padding:0;border:0;border-radius:0;background:transparent;color:var(--blue);font:inherit;font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:2px}.member-link:hover{background:transparent;color:#102a43}
+.member-detail-overlay{position:fixed;inset:0;z-index:1100;display:grid;place-items:center;padding:20px;background:#102a4380}
+.member-detail-overlay.hidden{display:none!important}.member-detail-dialog{position:relative;width:min(100%,1120px);display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:12px;align-items:center}
+.member-detail-main{max-height:calc(100vh - 40px);overflow:auto;padding:20px;background:var(--panel);border-radius:10px;box-shadow:0 12px 40px #081c2c55}
+.member-detail-nav{display:grid;place-items:center;width:42px;height:58px;padding:0;border-radius:8px;background:#e8eef5;color:#23384d;font-size:30px;line-height:1}
+.member-detail-nav:disabled{opacity:.35}
+.member-detail-close{position:sticky;top:0;z-index:1;float:right;margin:-10px -10px 0 12px;padding:7px 12px;background:#e8eef5;color:#23384d;font-size:20px;line-height:1}
+.member-detail-title{margin:0 48px 12px 0;font-size:22px}
+.member-detail-section{clear:both;margin:10px 0;border:1px solid var(--line);border-radius:7px;background:var(--panel)}
+.member-detail-section summary{padding:11px 13px;font-weight:700;cursor:pointer;background:#f1f5f8;border-radius:7px}
+.member-detail-section[open] summary{border-bottom:1px solid var(--line);border-radius:7px 7px 0 0}
+.member-detail-body{padding:12px}
+.member-detail-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px;margin:0}
+.member-detail-fields div{min-width:0}.member-detail-fields dt{font-size:12px;color:var(--muted)}.member-detail-fields dd{margin:2px 0 0;overflow-wrap:anywhere}
+.member-awards{display:grid;gap:9px}
+.member-award{display:grid;grid-template-columns:42px minmax(0,1fr);gap:0 10px;padding:10px;border:1px solid var(--line);border-radius:7px}
+.member-award .award-icon-holder{grid-row:1 / span 3;width:42px;height:42px}.member-award h4{margin:0;font-size:14px}.member-award .condition-list{grid-column:2;margin:5px 0 0;padding:0;list-style:none}
+.member-award-date{grid-column:2;margin:5px 0 0;font-size:12px;color:var(--muted)}
+.condition-check{display:inline-grid;width:17px;height:17px;place-items:center;margin-right:5px;border-radius:50%;font-weight:800;font-size:12px;line-height:1}
+.condition-check.is-met{background:#dcfae6;color:#05603a}.condition-check.is-unmet{background:#fee4e2;color:#912018}.condition-check.is-unknown{background:#fff1d6;color:#93370d}
+.member-award-empty{margin:0;color:var(--muted);font-size:13px}
 @media(max-width:720px){body{padding-top:56px}.mobile-topbar{position:fixed;inset:0 0 auto;z-index:1001;min-height:56px;display:flex;align-items:center;gap:10px;padding:6px 12px;background:#102a43;color:#fff;box-shadow:0 2px 6px #081c2c33}.mobile-logo{flex:none;width:40px;height:40px;object-fit:contain;padding:2px;background:#fff;border-radius:4px}.mobile-topbar-title{flex:1;min-width:0;font-size:11px;line-height:1.2}.menu-toggle{flex:none;width:40px;height:40px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0;border:1px solid #ffffff66;border-radius:5px;background:transparent;color:#fff}.menu-toggle span{display:block;width:19px;height:2px;background:currentColor}header{display:none}.app-layout{grid-template-columns:1fr;gap:12px}.tabs{display:none;position:fixed;top:56px;left:0;right:0;z-index:1000;flex-direction:column;flex-wrap:nowrap;gap:4px;border-radius:0 0 8px 8px}.tabs.is-open{display:flex}.content{grid-column:1}.tabs button{width:100%;flex:none;text-align:left;padding:11px 12px}.stats{grid-template-columns:repeat(2,1fr)}.data-check-lists{grid-template-columns:1fr}.rulegrid{grid-template-columns:1fr}}
+@media(max-width:600px){.member-detail-overlay{padding:8px}.member-detail-dialog{grid-template-columns:34px minmax(0,1fr) 34px;gap:4px}.member-detail-main{max-height:calc(100vh - 16px);padding:14px}.member-detail-nav{width:34px;height:50px;font-size:25px}.member-detail-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:721px){header{position:sticky;top:0;z-index:1001}}
 </style>
 </head>
@@ -449,6 +471,17 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
  <section id="tab-rules" class="panel hidden"><h2 class="section-title">Vyznamenání a předpoklady</h2><p class="muted" style="font-size:13px">Pravidla jsou přepsána z dodaného statutu. Kde statut vyžaduje zásluhy, aktivní práci, mimořádný čin nebo rozhodnutí orgánu. Pokud nelze nárok určit pouze z exportu tak aplikace označí případ k ručnímu posouzení.</p><div id="rulesList" class="rulegrid"></div></section>
 </div>
 </div>
+ <div id="memberDetailOverlay" class="member-detail-overlay hidden">
+  <section id="memberDetailDialog" class="member-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="memberDetailTitle" tabindex="-1">
+   <button id="memberDetailPrevious" class="member-detail-nav" type="button" aria-label="Předchozí člen" title="Předchozí člen">‹</button>
+   <div class="member-detail-main">
+    <button id="memberDetailClose" class="member-detail-close" type="button" aria-label="Zavřít detail člena">×</button>
+    <h2 id="memberDetailTitle" class="member-detail-title">Detail člena</h2>
+    <div id="memberDetailContent"></div>
+   </div>
+   <button id="memberDetailNext" class="member-detail-nav" type="button" aria-label="Další člen" title="Další člen">›</button>
+  </section>
+ </div>
 </main>
 <script>
 /*
@@ -822,9 +855,10 @@ function parseCSV(text){let lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).filt
 function findCol(h,variants){const ns=h.map(norm);for(const v of variants){let i=ns.indexOf(norm(v));if(i>=0)return i}return -1}
 function value(m,variants){for(const v of variants){let k=Object.keys(m).find(x=>norm(x)===norm(v));if(k&&clean(m[k]))return clean(m[k])}return ''}
 function parseMembers(h,rows){
- return rows.map((r,i)=>{let o={};h.forEach((x,j)=>o[String(x??'').trim()]=r[j]??'');let first=value(o,['Jméno']),last=value(o,['Příjmení']);return {id:i+1,evidenceNumber:value(o,['Evidenční číslo']),firstName:first,lastName:last,name:(first+' '+last).trim()||value(o,['Jméno včetně titulů'])||'Člen '+(i+1),birth:parseDate(value(o,['Datum narození'])),memberSince:parseDate(value(o,['Členem od'])),shSince:parseDate(value(o,['Členem SHČMS od'])),status:value(o,['Stav členství']),fields:o,awards:{}}})
+ return rows.map((r,i)=>{let o={};h.forEach((x,j)=>o[String(x??'').trim()]=r[j]??'');let first=value(o,['Jméno']),last=value(o,['Příjmení']);let address=value(o,['Adresa','Adresa trvalého bydliště','Ulice a číslo popisné','Ulice']),postalCode=value(o,['PSČ','Poštovní směrovací číslo']),city=value(o,['Město','Obec']);return {id:i+1,evidenceNumber:value(o,['Evidenční číslo']),firstName:first,lastName:last,name:(first+' '+last).trim()||value(o,['Jméno včetně titulů'])||'Člen '+(i+1),birth:parseDate(value(o,['Datum narození'])),memberSince:parseDate(value(o,['Členem od'])),shSince:parseDate(value(o,['Členem SHČMS od'])),status:value(o,['Stav členství']),address:[address,[postalCode,city].filter(Boolean).join(' ')].filter(Boolean).join(', '),fields:o,awards:{}}})
 }
 function awardYear(m,a){for(const c of a.col||[]){const v=value(m.fields,[c]);const y=yearOf(v);if(y)return y}return null}
+function awardDate(m,a){for(const c of a.col||[]){const date=parseDate(value(m.fields,[c]));if(date)return fmtDate(date)}return '—'}
 function already(m,a){return awardYear(m,a)!==null}
 function ageAt(m,year=new Date().getFullYear()){if(!m.birth||m.birth.year)return null;let now=new Date(),age=year-m.birth.getFullYear();if(year===now.getFullYear()&&(now.getMonth()<m.birth.getMonth()||(now.getMonth()===m.birth.getMonth()&&now.getDate()<m.birth.getDate())))age--;return age}
 function nextBirthdayMilestone(m,milestones,today=new Date()){
@@ -852,11 +886,11 @@ function waitAfter(m,preId,years){let a=AWARDS.find(x=>x.id===preId),y=a?awardYe
 const AWARD_CONDITION_TYPES = {
  manualReview: {
   label: 'Ruční posouzení',
-  evaluate(m, c, ctx){ctx.manualReview=true;ctx.reasons.push(c.reason||'Vyžaduje individuální posouzení.')}
+  evaluate(m, c, ctx){ctx.manualReview=true;ctx.reasons.push(c.reason||'Vyžaduje individuální posouzení.');return null}
  },
  prerequisite: {
   label: 'Předchozí ocenění',
-  evaluate(m, c, ctx){ctx.pre(c.awardId)}
+  evaluate(m, c, ctx){return ctx.pre(c.awardId)}
  },
  waitingPeriod: {
   label: 'Předchozí ocenění + čekací doba',
@@ -865,24 +899,30 @@ const AWARD_CONDITION_TYPES = {
    let w=waitAfter(m,c.awardId,c.years);
    if(w.missing){ctx.missingCount++;ctx.reasons.push('Chybí předpoklad: '+(p?.name||c.awardId)+'.')}
    else if(!w.ok){ctx.reasons.push('Od '+p.name+' ('+w.year+') musí uplynout '+c.years+' let; podle ročníku zbývá '+w.remaining+' let.');ctx.future.push(w.remaining)}
+   return w.missing?false:w.ok;
   }
  },
  age: {
   label: 'Minimální věk',
   evaluate(m, c, ctx){
-   if(ctx.checkAge(c.years))ctx.eligibleCondition=true;
+   const met=ctx.checkAge(c.years);
+   if(met)ctx.eligibleCondition=true;
+   return met;
   }
  },
  membershipYears: {
   label: 'Minimální délka členství',
   evaluate(m, c, ctx){
-   if(ctx.checkService(c.years))ctx.eligibleCondition=true;
+   const met=ctx.checkService(c.years);
+   if(met)ctx.eligibleCondition=true;
+   return met;
   }
  }
 };
 
-function result(m,a){
- if(already(m,a))return {status:'awarded',label:'Již uděleno',reasons:['V exportu je zaznamenán rok '+awardYear(m,a)+'.']};
+function result(m,a,includeConditions=false){
+ const awarded=already(m,a),awardedYear=awardYear(m,a);
+ if(awarded&&!includeConditions)return {status:'awarded',label:'Již uděleno',reasons:['V exportu je zaznamenán rok '+awardedYear+'.']};
  let age=ageAt(m),yrs=service(m),reasons=[],status='review',future=[],missingCount=0;
  const pre=(id,label,wait=0)=>{let p=AWARDS.find(x=>x.id===id);if(!p||!already(m,p)){missingCount++;reasons.push('Chybí předpoklad: '+(label||p?.name||id)+'.');return false}if(wait){let w=waitAfter(m,id,wait);if(!w.ok){reasons.push('Od '+p.name+' ('+w.year+') musí uplynout '+wait+' let; podle ročníku zbývá '+w.remaining+' let.');future.push(w.remaining);return false}}return true};
  const checkAge=n=>{if(age===null){missingCount++;reasons.push('Chybí platné datum narození.');return false}if(age<n){reasons.push('Věk '+n+' let bude dosažen v roce '+(m.birth.getFullYear()+n)+'.');future.push(m.birth.getFullYear()+n-new Date().getFullYear());return false}return true};
@@ -894,11 +934,17 @@ function result(m,a){
   set missingCount(v){missingCount=v}
  };
  const conditions=a.conditions||[];
- let unknown=false;
+ let unknown=false,conditionResults=includeConditions?[]:null;
  for(const condition of conditions){
   const handler=AWARD_CONDITION_TYPES[condition.type];
-  if(handler)handler.evaluate(m,condition,ctx);
-  else{unknown=true;reasons.push('Neznámý typ podmínky "'+condition.type+'"; vyžaduje ruční kontrolu pravidel.')}
+  if(handler){
+   const met=handler.evaluate(m,condition,ctx);
+   if(includeConditions)conditionResults.push({condition,met});
+  }else{
+   unknown=true;
+   if(includeConditions)conditionResults.push({condition,met:null});
+   reasons.push('Neznámý typ podmínky "'+condition.type+'"; vyžaduje ruční kontrolu pravidel.')
+  }
  }
  if(missingCount>0)status='blocked';
  else if(future.length>0 && future.every(remaining=>remaining<=1))status='near';
@@ -908,7 +954,8 @@ function result(m,a){
  else if(unknown)status='review';
  else status=conditions.length?'review':'review';
  if(!reasons.length)reasons.push('Podmínky podle dostupných údajů splněny; ověřte návrh a schválení.');
- return {status,label:{eligible:'Možný nárok',near:'Příští rok',blocked:'Chybí předpoklad',review:'Ruční posouzení',awarded:'Již uděleno'}[status],reasons}
+ if(awarded)return {status:'awarded',label:'Již uděleno',reasons:['V exportu je zaznamenán rok '+awardedYear+'.'],conditions:conditionResults};
+ return {status,label:{eligible:'Možný nárok',near:'Příští rok',blocked:'Chybí předpoklad',review:'Ruční posouzení',awarded:'Již uděleno'}[status],reasons,...(includeConditions?{conditions:conditionResults}:{})}
 }
 function buildMedalData(){
  return members.map((m,index)=>{
@@ -965,7 +1012,7 @@ function renderBirthdays(){
   button.closest('th').setAttribute('aria-sort',active?(birthdaySort.direction==='asc'?'ascending':'descending'):'none');
   button.querySelector('span').textContent=active?(birthdaySort.direction==='asc'?'▲':'▼'):'↕';
  });
- $('birthdayRows').innerHTML=rows.map(({m,milestone,age})=>`<tr><td>${esc(m.evidenceNumber||'—')}</td><td>${esc(m.firstName||'—')}</td><td>${esc(m.lastName||'—')}</td><td>${esc(fmtDate(m.birth))}</td><td>${age??'—'}</td><td>${milestone?.age??'—'}</td><td>${milestone?esc(fmtDate(milestone.date)):'—'}</td></tr>`).join('')||'<tr><td colspan="7">Žádní členové neodpovídají hledání.</td></tr>';
+ $('birthdayRows').innerHTML=rows.map(({m,milestone,age})=>`<tr><td>${memberLink(m,m.evidenceNumber||'—','birthdays')}</td><td>${memberLink(m,m.firstName,'birthdays')}</td><td>${memberLink(m,m.lastName,'birthdays')}</td><td>${esc(fmtDate(m.birth))}</td><td>${age??'—'}</td><td>${milestone?.age??'—'}</td><td>${milestone?esc(fmtDate(milestone.date)):'—'}</td></tr>`).join('')||'<tr><td colspan="7">Žádní členové neodpovídají hledání.</td></tr>';
  $('birthdaySummary').textContent=rows.length+' členů ve filtru · vybraná výročí: '+(milestones.length?milestones.sort((a,b)=>a-b).join(', '):'žádná');
 }
 function renderBirthdayMilestoneOptions(){
@@ -1000,7 +1047,7 @@ function renderMembers(){
  });
  $('memberRows').innerHTML=rows.map(({m})=>{
   let age=ageAt(m),years=completedMembershipYears(m);
-  return `<tr><td>${esc(m.evidenceNumber||'—')}</td><td>${esc(m.lastName||'—')}</td><td>${esc(m.firstName||'—')}</td><td>${age??'—'}</td><td>${years===null?'—':years+' '+yearWord(years)}</td></tr>`;
+  return `<tr><td>${memberLink(m,m.evidenceNumber||'—','members')}</td><td>${memberLink(m,m.lastName,'members')}</td><td>${memberLink(m,m.firstName,'members')}</td><td>${age??'—'}</td><td>${years===null?'—':years+' '+yearWord(years)}</td></tr>`;
  }).join('');
 }
 function renderMedals(){
@@ -1024,18 +1071,114 @@ function renderMedals(){
   button.closest('th').setAttribute('aria-sort',active?(medalSort.direction==='asc'?'ascending':'descending'):'none');
   button.querySelector('span').textContent=active?(medalSort.direction==='asc'?'▲':'▼'):'↕';
  });
- $('medalRows').innerHTML=rows.map(({m,counts})=>`<tr><td>${esc(m.evidenceNumber||'—')}</td><td>${esc(m.lastName||'—')}</td><td>${esc(m.firstName||'—')}</td><td>${counts.awarded}</td><td>${counts.eligible}</td><td>${counts.near}</td></tr>`).join('')||'<tr><td colspan="6">Žádní členové neodpovídají hledání.</td></tr>';
+ $('medalRows').innerHTML=rows.map(({m,counts})=>`<tr><td>${memberLink(m,m.evidenceNumber||'—','medals')}</td><td>${memberLink(m,m.lastName,'medals')}</td><td>${memberLink(m,m.firstName,'medals')}</td><td>${counts.awarded}</td><td>${counts.eligible}</td><td>${counts.near}</td></tr>`).join('')||'<tr><td colspan="6">Žádní členové neodpovídají hledání.</td></tr>';
 }
+function memberLink(m,label,table){
+ const text=label||'—';
+ return label?`<button class="member-link" type="button" data-member-id="${m.id}" data-member-table="${table}" aria-label="Otevřít detail člena ${esc(m.name)}">${esc(text)}</button>`:esc(text);
+}
+function memberConditionList(m,a){
+ const evaluation=result(m,a,true),conditions=evaluation.conditions||[];
+ if(!conditions.length)return '<p class="member-award-empty">Pro toto vyznamenání nejsou evidovány jednotlivé podmínky.</p>';
+ return `<ul class="condition-list">${conditions.map(({condition,met})=>{
+  const state=met===true?'is-met':met===false?'is-unmet':'is-unknown';
+  const icon=met===true?'✓':met===false?'×':'?';
+  const label=met===true?'Podmínka je splněna':met===false?'Podmínka není splněna':'Podmínku nelze automaticky ověřit';
+  return `<li><span class="condition-check ${state}" role="img" aria-label="${label}" title="${label}">${icon}</span>${conditionHtml(condition,false)}</li>`;
+ }).join('')}</ul>`;
+}
+function memberAwardCard(m,a){
+ const iconLabel=awardIconLabel(a);
+ const details=already(m,a)?`<p class="member-award-date">Datum získání: ${esc(awardDate(m,a))}</p>`:memberConditionList(m,a);
+ return `<article class="member-award"><div class="award-icon-holder"><img class="award-icon" src="${esc(awardIcon(a))}" alt="" loading="lazy" decoding="async">${iconLabel?`<span class="award-icon-label">${esc(iconLabel)}</span>`:''}</div><h4>${esc(a.name)}</h4>${details}</article>`;
+}
+function renderMemberDetails(m){
+ const groups=[
+  {id:'awarded',title:'Udělená vyznamenání',awards:AWARDS.filter(a=>already(m,a))},
+  {id:'eligible',title:'Dostupná vyznamenání',awards:AWARDS.filter(a=>!already(m,a)&&result(m,a).status==='eligible')},
+  {id:'near',title:'Vyznamenání dostupná příští rok',awards:AWARDS.filter(a=>!already(m,a)&&result(m,a).status==='near')},
+  {id:'unavailable',title:'Nedostupná vyznamenání',awards:AWARDS.filter(a=>!already(m,a)&&['blocked','review'].includes(result(m,a).status))}
+ ];
+ const field=(label,value)=>`<div><dt>${label}</dt><dd>${esc(value||'—')}</dd></div>`;
+ $('memberDetailTitle').textContent=m.name;
+ $('memberDetailContent').innerHTML=
+  `<details class="member-detail-section" open><summary>Údaje o členovi</summary><div class="member-detail-body"><dl class="member-detail-fields">${field('Evidenční číslo',m.evidenceNumber)}${field('Příjmení',m.lastName)}${field('Jméno',m.firstName)}${field('Adresa',m.address)}${field('Datum narození',fmtDate(m.birth))}${field('Členem od',fmtDate(m.memberSince))}${field('Členem SH ČMS od',fmtDate(m.shSince))}${field('Stav členství',m.status)}${field('Věk',ageAt(m)===null?'—':String(ageAt(m)))}${field('Délka členství',completedMembershipYears(m)===null?'—':completedMembershipYears(m)+' '+yearWord(completedMembershipYears(m)))}</dl></div></details>`+
+  groups.map(group=>`<details class="member-detail-section" open><summary>${group.title} (${group.awards.length})</summary><div class="member-detail-body"><div class="member-awards">${group.awards.length?group.awards.map(a=>memberAwardCard(m,a)).join(''):'<p class="member-award-empty">Žádná vyznamenání v této skupině.</p>'}</div></div></details>`).join('');
+}
+let memberDetailReturnFocus=null,memberDetailTable=null;
+const MEMBER_TABLE_BODY_IDS={members:'memberRows',medals:'medalRows',birthdays:'birthdayRows'};
+function memberDetailTableRows(){
+ const bodyId=MEMBER_TABLE_BODY_IDS[memberDetailTable];
+ if(!bodyId)return [];
+ return [...$(bodyId).querySelectorAll('tr')].map(row=>{
+  const trigger=row.querySelector(`button[data-member-id][data-member-table="${memberDetailTable}"]`);
+  return trigger?{id:trigger.dataset.memberId,trigger}:null;
+ }).filter(Boolean);
+}
+function updateMemberDetailNavigation(memberId){
+ const rows=memberDetailTableRows(),index=rows.findIndex(row=>row.id===String(memberId));
+ $('memberDetailPrevious').disabled=index<=0;
+ $('memberDetailNext').disabled=index<0||index>=rows.length-1;
+}
+function navigateMemberDetail(direction){
+ const rows=memberDetailTableRows(),currentId=$('memberDetailDialog').dataset.currentMemberId;
+ const index=rows.findIndex(row=>row.id===currentId),target=rows[index+direction];
+ if(target)openMemberDetail(target.id,target.trigger);
+}
+function openMemberDetail(memberId,trigger){
+ const m=members.find(member=>String(member.id)===String(memberId));
+ if(!m)return;
+ const isOpen=!$('memberDetailOverlay').classList.contains('hidden');
+ memberDetailReturnFocus=trigger;
+ memberDetailTable=trigger?.dataset.memberTable||memberDetailTable;
+ renderMemberDetails(m);
+ $('memberDetailDialog').dataset.currentMemberId=String(m.id);
+ updateMemberDetailNavigation(m.id);
+ $('memberDetailOverlay').classList.remove('hidden');
+ document.body.style.overflow='hidden';
+ if(!isOpen)$('memberDetailClose').focus();
+}
+function closeMemberDetail(){
+ if($('memberDetailOverlay').classList.contains('hidden'))return;
+ $('memberDetailOverlay').classList.add('hidden');
+ document.body.style.overflow='';
+ memberDetailReturnFocus?.focus();
+ memberDetailReturnFocus=null;
+ memberDetailTable=null;
+}
+document.addEventListener('click',event=>{
+ const trigger=event.target.closest('[data-member-id]');
+ if(trigger)openMemberDetail(trigger.dataset.memberId,trigger);
+});
+$('memberDetailClose').addEventListener('click',closeMemberDetail);
+$('memberDetailPrevious').addEventListener('click',()=>navigateMemberDetail(-1));
+$('memberDetailNext').addEventListener('click',()=>navigateMemberDetail(1));
+$('memberDetailOverlay').addEventListener('click',event=>{
+ if(event.target===$('memberDetailOverlay'))closeMemberDetail();
+});
+document.addEventListener('keydown',event=>{
+ if($('memberDetailOverlay').classList.contains('hidden'))return;
+ if(event.key==='Escape'){
+  event.preventDefault();
+  closeMemberDetail();
+  return;
+ }
+ if(event.key!=='Tab')return;
+ const focusable=[...$('memberDetailDialog').querySelectorAll('button:not(:disabled),a[href],summary,[tabindex]:not([tabindex="-1"])')];
+ const first=focusable[0],last=focusable[focusable.length-1];
+ if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+ else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+});
 function conditionText(c){
  if(c.type==='membershipYears')return 'Členem sboru minimálně '+c.years+' let';
  if(c.type==='age')return 'Věk minimálně '+c.years+' let';
  if(c.type==='manualReview')return c.reason||'Ruční posouzení podmínek příslušným orgánem';
  return AWARD_CONDITION_TYPES[c.type]?.label||'Ruční kontrola';
 }
-function conditionHtml(c){
+function conditionHtml(c,linkAwards=true){
  if(c.type==='prerequisite'||c.type==='waitingPeriod'){
   const previous=AWARDS.find(x=>x.id===c.awardId);
-  const linkedAward=previous?`<a class="award-link" href="#award-${esc(previous.id)}"><img class="condition-award-icon" src="${esc(awardIcon(previous))}" alt="">${esc(previous.name)}</a>`:esc(c.awardId);
+  const linkedAward=previous?(linkAwards?`<a class="award-link" href="#award-${esc(previous.id)}"><img class="condition-award-icon" src="${esc(awardIcon(previous))}" alt="">${esc(previous.name)}</a>`:esc(previous.name)):esc(c.awardId);
   return c.type==='prerequisite'?'Předchozí ocenění: '+linkedAward:'Po ocenění '+linkedAward+' čekací lhůta minimálně '+esc(c.years)+' let';
  }
  return esc(conditionText(c));
