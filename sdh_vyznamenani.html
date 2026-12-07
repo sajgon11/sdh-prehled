@@ -451,6 +451,9 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
   <h2 class="section-title">Statistika vyznamenání</h2>
   <div class="stats">
    <div class="stat"><b id="memberCount">0</b><span>Členové v exportu</span></div>
+   <div class="stat"><b id="awardedMemberCount">0</b><span>Členové s vyznamenáním</span></div>
+   <div class="stat"><b id="eligibleMemberCount">0</b><span>Členové s nárokem na vyznamenání</span></div>
+   <div class="stat"><b id="nearMemberCount">0</b><span>Členové s nárokem na vyznamenání příští rok</span></div>
   </div>
  </div>
  <div class="foot">Soubor, který jste poskytli, je ve formátu XML Spreadsheet s příponou .xls. Aplikace tento formát čte přímo a nepotřebuje internet ani server. Běžné binární .xlsx zatím nepodporuje.</div>
@@ -1003,7 +1006,11 @@ function load(h,rows,name,saveToStorage=true){
   catch(err){storageError=err}
  }
  headers=h;rawRows=rows;members=parsedMembers;sourceName=name;medalData=buildMedalData();
- $('workspace').classList.remove('hidden');$('importStats').classList.remove('hidden');document.querySelectorAll('[data-requires-data]').forEach(b=>b.disabled=false);$('memberCount').textContent=members.length;renderAll();$('dataReportPanel').classList.remove('hidden');
+ $('workspace').classList.remove('hidden');$('importStats').classList.remove('hidden');document.querySelectorAll('[data-requires-data]').forEach(b=>b.disabled=false);$('memberCount').textContent=members.length;
+ $('awardedMemberCount').textContent=medalData.filter(({counts})=>counts.awarded>0).length;
+ $('eligibleMemberCount').textContent=medalData.filter(({counts})=>counts.eligible>0).length;
+ $('nearMemberCount').textContent=medalData.filter(({counts})=>counts.near>0).length;
+ renderAll();$('dataReportPanel').classList.remove('hidden');
  setMsg(storageError
   ?'Načteno '+members.length+' členů ze souboru '+name+', ale data se nepodařilo uložit do Local Storage: '+storageError.message
   :'Načteno '+members.length+' členů ze souboru '+name+'. Výpočty používají ročníky ocenění a aktuální rok v počítači.',
