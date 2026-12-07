@@ -398,7 +398,6 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
   <button type="button" data-tab="members" data-requires-data disabled>Členové</button>
   <button type="button" data-tab="medals" data-requires-data disabled>Vyznamenání</button>
   <button type="button" data-tab="birthdays" data-requires-data disabled>Narozeniny</button>
-  <button type="button" data-tab="candidates" data-requires-data disabled>Kandidáti</button>
   <button type="button" data-tab="rules">Seznam vyznamenání</button>
   <button class="active" type="button" data-tab="import">Import</button>
  </nav>
@@ -410,22 +409,12 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
   <h2 class="section-title">Statistika vyznamenání</h2>
   <div class="stats">
    <div class="stat"><b id="memberCount">0</b><span>Členové v exportu</span></div>
-   <div class="stat"><b id="eligibleCount">0</b><span>Možné nároky na vyznamenání</span></div>
-   <div class="stat"><b id="nearCount">0</b><span>Podmínky splnitelné příští rok</span></div>
-   <div class="stat"><b id="reviewCount">0</b><span>Vyžaduje ruční posouzení</span></div>
   </div>
  </div>
  <div class="foot">Soubor, který jste poskytli, je ve formátu XML Spreadsheet s příponou .xls. Aplikace tento formát čte přímo a nepotřebuje internet ani server. Běžné binární .xlsx zatím nepodporuje.</div>
  <div id="dataReportPanel" class="hidden"><h2 class="section-title">Kontrola importovaných údajů</h2><div id="dataReport"></div></div>
 </section>
 <div id="workspace" class="hidden">
- <section id="tab-candidates" class="panel hidden">
-  <h2 class="section-title">2. Vyhodnocení vyznamenání</h2>
-  <div class="controls"><select id="awardFilter"></select><select id="statusFilter"><option value="all">Všechny stavy</option><option value="eligible">Možný nárok nyní</option><option value="near">Příští rok</option><option value="blocked">Chybí předpoklad</option><option value="review">Ruční posouzení</option><option value="awarded">Již uděleno</option></select><input id="search" placeholder="Hledat člena…"><button id="exportBtn">Exportovat CSV</button></div>
-  <div id="candidateSummary" class="muted" style="font-size:12px;margin-bottom:8px"></div>
-  <div class="tablewrap w3-responsive"><table><thead><tr><th>Člen</th><th>Věk</th><th>Členství</th><th>Stav</th><th>Vyhodnocení / důvody</th></tr></thead><tbody id="candidateRows"></tbody></table></div>
-  <div class="foot">„Možný nárok“ je automatická kontrola zaznamenatelných podmínek, nikoli rozhodnutí o udělení. Návrh, schválení, aktivita, zásluhy a výjimky musí posoudit příslušný orgán SH ČMS.</div>
- </section>
  <section id="tab-members" class="panel hidden"><h2 class="section-title">Členové a jejich evidence</h2><div class="controls"><input id="memberSearch" placeholder="Hledat člena…"></div><div class="tablewrap w3-responsive"><table><thead><tr><th aria-sort="none"><button class="sort-button" type="button" data-member-sort="evidenceNumber">Evidenční číslo <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" type="button" data-member-sort="lastName">Příjmení <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" type="button" data-member-sort="firstName">Jméno <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" type="button" data-member-sort="age">Věk <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" type="button" data-member-sort="membershipYears">Členem <span aria-hidden="true">↕</span></button></th></tr></thead><tbody id="memberRows"></tbody></table></div></section>
  <section id="tab-medals" class="panel hidden">
   <h2 class="section-title">Členové a jejich vyznamenání</h2>
@@ -936,9 +925,9 @@ function buildMedalData(){
  });
 }
 function setMsg(s,err=false){$('loadMsg').textContent=s;$('loadMsg').style.background=err?'#fff0ef':'#effaf3';$('loadMsg').style.color=err?'#912018':'#05603a';$('loadMsg').style.borderColor=err?'#f2b8b5':'#b7ebc6'}
-function load(h,rows,name){headers=h;rawRows=rows;members=parseMembers(h,rows);sourceName=name; if(!members.length)throw Error('V souboru nebyli nalezeni žádní členové.');medalData=buildMedalData();$('workspace').classList.remove('hidden');$('importStats').classList.remove('hidden');document.querySelectorAll('[data-requires-data]').forEach(b=>b.disabled=false);$('memberCount').textContent=members.length;const sel=$('awardFilter');sel.innerHTML='';AWARDS.forEach(a=>{let o=document.createElement('option');o.value=a.id;o.textContent=a.name;sel.appendChild(o)});sel.value='zpp';renderAll();$('dataReportPanel').classList.remove('hidden');setMsg('Načteno '+members.length+' členů ze souboru '+name+'. Výpočty používají ročníky ocenění a aktuální rok v počítači.');setActiveTab('import');}
+function load(h,rows,name){headers=h;rawRows=rows;members=parseMembers(h,rows);sourceName=name; if(!members.length)throw Error('V souboru nebyli nalezeni žádní členové.');medalData=buildMedalData();$('workspace').classList.remove('hidden');$('importStats').classList.remove('hidden');document.querySelectorAll('[data-requires-data]').forEach(b=>b.disabled=false);$('memberCount').textContent=members.length;renderAll();$('dataReportPanel').classList.remove('hidden');setMsg('Načteno '+members.length+' členů ze souboru '+name+'. Výpočty používají ročníky ocenění a aktuální rok v počítači.');setActiveTab('import');}
 $('file').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let t=await f.text();let parsed;if(/^\s*<\?xml|<Workbook/i.test(t))parsed=parseSpreadsheet(t);else parsed=parseCSV(t);load(parsed.headers,parsed.rows,f.name)}catch(err){setMsg('Chyba při načítání: '+err.message,true)}});
-function renderAll(){renderCandidates();renderMembers();renderMedals();renderBirthdays();renderRules();renderData()}
+function renderAll(){renderMembers();renderMedals();renderBirthdays();renderRules();renderData()}
 function renderBirthdays(){
  const milestones=[...document.querySelectorAll('#birthdayMilestones input:checked')].map(input=>Number(input.value));
  const q=norm($('birthdaySearch').value);
@@ -982,7 +971,6 @@ function renderBirthdays(){
 function renderBirthdayMilestoneOptions(){
  $('birthdayMilestones').innerHTML=BIRTHDAY_MILESTONE_OPTIONS.map(years=>`<label><input type="checkbox" value="${years}"${DEFAULT_BIRTHDAY_MILESTONES.includes(years)?' checked':''}> ${years} let</label>`).join('');
 }
-function renderCandidates(){let aid=$('awardFilter').value||'zpp',a=AWARDS.find(x=>x.id===aid),st=$('statusFilter').value,q=norm($('search').value);let rows=members.map(m=>({m,r:result(m,a)})).filter(x=>(st==='all'||x.r.status===st)&&norm(x.m.name).includes(q));$('candidateRows').innerHTML=rows.map(({m,r})=>`<tr><td><b>${esc(m.name)}</b><div class="reason">${esc(m.status||'')}</div></td><td>${ageAt(m)??'—'}</td><td>${service(m)===null?'—':service(m)+' let'}</td><td><span class="tag ${r.status}">${esc(r.label)}</span></td><td>${r.reasons.map(x=>`<div class="reason">• ${esc(x)}</div>`).join('')}</td></tr>`).join('')||'<tr><td colspan="5">Žádné záznamy pro zvolený filtr.</td></tr>';$('candidateSummary').textContent=a.name+' · '+rows.length+' členů ve filtru';let all=members.map(m=>result(m,a));$('eligibleCount').textContent=all.filter(x=>x.status==='eligible').length;$('nearCount').textContent=all.filter(x=>x.status==='near').length;$('reviewCount').textContent=all.filter(x=>x.status==='review').length;}
 function renderMembers(){
  let q=norm($('memberSearch').value);
  let rows=members.map((m,index)=>({m,index})).filter(({m})=>norm([m.evidenceNumber,m.name].join(' ')).includes(q));
@@ -1072,11 +1060,11 @@ function renderData(){
  const missingJoinDate=members.filter(m=>!m.memberSince);
  const listHtml=(label,items,className)=>`<div class="data-check-list"><b class="${className}">${esc(label)} (${items.length})</b>${items.length?`<ul>${items.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>`:'<p class="muted">Žádné</p>'}</div>`;
  const checkHtml=(label,good,bad,goodLabel,badLabel)=>`<details class="data-check"><summary><b>${esc(label)}:</b> ${good.length} ${esc(goodLabel)} · ${bad.length} ${esc(badLabel)}</summary><div class="data-check-lists">${listHtml(goodLabel,good,'data-good')}${listHtml(badLabel,bad,'data-missing')}</div></details>`;
- $('dataReport').innerHTML=`<p><b>Soubor:</b> ${esc(sourceName)}</p><p><b>Počet členů:</b> ${members.length}</p><p><b>Sloupce:</b> ${headers.length}</p>${checkHtml('Povinné údaje',present,missing,'nalezeno','chybí')}${checkHtml('Sloupce pro ocenění',foundAwards,absentAwards,'ocenění pokryto','ocenění bez sloupce')}${checkHtml('Datum narození',hasBirth.map(m=>m.name),missingBirth.map(m=>m.name),'vyplněno','chybí')}${checkHtml('Členem od',hasJoinDate.map(m=>m.name),missingJoinDate.map(m=>m.name),'vyplněno','chybí')}<p><b>Výpočet ročníků:</b> ${new Date().getFullYear()} − rok ocenění. Přesný den a měsíc ocenění se nepředpokládá.</p><p class="notice">Důležité: V exportu jsou osobní údaje (včetně rodných čísel a adres). Aplikace je načítá pouze lokálně; do CSV exportu kandidátů se osobní identifikátory ani adresy nezahrnují.</p>`;
+ $('dataReport').innerHTML=`<p><b>Soubor:</b> ${esc(sourceName)}</p><p><b>Počet členů:</b> ${members.length}</p><p><b>Sloupce:</b> ${headers.length}</p>${checkHtml('Povinné údaje',present,missing,'nalezeno','chybí')}${checkHtml('Sloupce pro ocenění',foundAwards,absentAwards,'ocenění pokryto','ocenění bez sloupce')}${checkHtml('Datum narození',hasBirth.map(m=>m.name),missingBirth.map(m=>m.name),'vyplněno','chybí')}${checkHtml('Členem od',hasJoinDate.map(m=>m.name),missingJoinDate.map(m=>m.name),'vyplněno','chybí')}<p><b>Výpočet ročníků:</b> ${new Date().getFullYear()} − rok ocenění. Přesný den a měsíc ocenění se nepředpokládá.</p><p class="notice">Důležité: V exportu jsou osobní údaje (včetně rodných čísel a adres). Aplikace je načítá pouze lokálně.</p>`;
 }
 function fmtDate(d){return !d?'—':d.year?String(d.year):d.toLocaleDateString('cs-CZ')}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('awardFilter').addEventListener('change',renderCandidates);$('statusFilter').addEventListener('change',renderCandidates);$('search').addEventListener('input',renderCandidates);$('memberSearch').addEventListener('input',renderMembers);$('medalSearch').addEventListener('input',renderMedals);
+$('memberSearch').addEventListener('input',renderMembers);$('medalSearch').addEventListener('input',renderMedals);
 renderBirthdayMilestoneOptions();
 $('birthdaySearch').addEventListener('input',renderBirthdays);
 $('birthdayMilestones').addEventListener('change',renderBirthdays);
@@ -1113,7 +1101,6 @@ document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.addEventListener('cli
  if(!b.disabled)setActiveTab(b.dataset.tab);
  closeMenu();
 }));
-$('exportBtn').addEventListener('click',()=>{let a=AWARDS.find(x=>x.id===$('awardFilter').value),rows=[['Jméno','Vyznamenání','Stav','Důvody']];members.forEach(m=>{let r=result(m,a);rows.push([m.name,a.name,r.label,r.reasons.join(' | ')])});let csv='\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');let blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='kandidati_'+a.id+'.csv';link.click();URL.revokeObjectURL(url)});
 $('sampleBtn').addEventListener('click',()=>{
  const year=new Date().getFullYear();
  const h=['Jméno','Příjmení','Členem od','Datum narození','Stav členství',...new Set(AWARDS.flatMap(a=>a.col||[]))];
