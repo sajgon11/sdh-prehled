@@ -368,6 +368,10 @@ small,.muted{color:var(--muted)}.notice{padding:11px 13px;border-radius:9px;back
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid #e6ebf0;vertical-align:top}th{font-size:12px;color:#526170;background:#f1f5f8;position:sticky;top:0}
 .sort-button{padding:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer;text-align:left;white-space:nowrap}.sort-button:hover,.sort-button:focus-visible{color:var(--blue);text-decoration:underline}.sort-button span{font-size:10px;margin-left:4px}
 .tablewrap{overflow:auto;max-height:none;border:1px solid var(--line);border-radius:6px}
+.available-award-group-toggle{display:flex;align-items:center;gap:8px;width:100%;padding:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;text-align:left}
+.available-award-group-toggle:hover{background:transparent;color:var(--blue)}
+.available-award-group-toggle span{width:1em;flex:none;color:var(--muted);text-align:center}
+.available-award-member[hidden]{display:none}
 .tablewrap.medal-tablewrap{overflow-x:hidden}.medal-table{table-layout:fixed}.medal-table th,.medal-table td{overflow-wrap:anywhere;padding:8px 5px}.medal-table .sort-button{width:100%;white-space:normal;overflow-wrap:anywhere}
 .tablewrap.birthday-tablewrap{overflow-x:hidden}.birthday-table{table-layout:fixed}.birthday-table th,.birthday-table td{overflow-wrap:anywhere;padding:8px 4px}.birthday-table th:nth-child(1){width:10%}.birthday-table th:nth-child(2){width:12%}.birthday-table th:nth-child(3){width:15%}.birthday-table th:nth-child(4){width:15%}.birthday-table th:nth-child(5){width:8%}.birthday-table th:nth-child(6){width:19%}.birthday-table th:nth-child(7){width:21%}.birthday-table .sort-button{width:100%;white-space:normal;overflow-wrap:anywhere}
 .tag{display:inline-block;border-radius:4px;padding:3px 8px;font-size:11px;font-weight:700;white-space:nowrap}.eligible{background:#dcfae6;color:#05603a}.near{background:#fff1d6;color:#93370d}.blocked{background:#fee4e2;color:#912018}.review{background:#e9edf2;color:#475467}
@@ -451,6 +455,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
   <button type="button" data-tab="members" data-requires-data disabled>Členové</button>
   <button type="button" data-tab="medals" data-requires-data disabled>Vyznamenání</button>
   <button type="button" data-tab="birthdays" data-requires-data disabled>Narozeniny</button>
+  <button type="button" data-tab="available-awards" data-requires-data disabled>Dostupné vyznamenání</button>
   <button type="button" data-tab="rules">Seznam vyznamenání</button>
   <button type="button" data-tab="award-tree">Strom vyznamenání</button>
   <button class="active" type="button" data-tab="import">Import</button>
@@ -502,6 +507,17 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
    <th aria-sort="none"><button class="sort-button" type="button" data-birthday-sort="anniversaryAge">Věk příštího výročí <span aria-hidden="true">↕</span></button></th>
    <th aria-sort="none"><button class="sort-button" type="button" data-birthday-sort="anniversaryDate">Datum příštího výročí <span aria-hidden="true">↕</span></button></th>
   </tr></thead><tbody id="birthdayRows"></tbody></table></div>
+ </section>
+ <section id="tab-available-awards" class="panel hidden">
+  <h2 class="section-title">Dostupné vyznamenání</h2>
+  <div class="controls">
+   <label for="availableAwardFilter">Filtrovat podle vyznamenání</label>
+   <select id="availableAwardFilter" aria-label="Filtrovat podle vyznamenání"></select>
+  </div>
+  <div id="availableAwardSummary" class="muted" style="font-size:12px;margin-bottom:8px"></div>
+  <div class="tablewrap w3-responsive"><table><thead><tr>
+   <th>Evidenční číslo</th><th>Jméno</th><th>Příjmení</th><th>Nárok</th>
+  </tr></thead><tbody id="availableAwardRows"></tbody></table></div>
  </section>
  <section id="tab-rules" class="panel hidden"><h2 class="section-title">Vyznamenání a předpoklady</h2><p class="muted" style="font-size:13px">Pravidla jsou přepsána z dodaného statutu. Kde statut vyžaduje zásluhy, aktivní práci, mimořádný čin nebo rozhodnutí orgánu. Pokud nelze nárok určit pouze z exportu tak aplikace označí případ k ručnímu posouzení.</p><div id="rulesList" class="rulegrid"></div></section>
  <section id="tab-award-tree" class="panel hidden"><h2 class="section-title">Strom vyznamenání</h2><p class="award-tree-intro">Vyznamenání jsou zařazena podle úrovně udělování. Kliknutím na položku rozbalíte její popis a podmínky přímo ve stromu.</p><div class="award-tree-viewport"><svg id="awardTree" viewBox="0 0 940 1346" role="group" aria-label="Strom vyznamenání podle úrovně udělování"></svg></div></section>
@@ -874,6 +890,8 @@ const MEMBER_STORAGE_KEY='sdh-vyznamenani-member-data';
 let memberSort={key:null,direction:'asc'};
 let medalSort={key:null,direction:'asc'};
 let birthdaySort={key:'anniversaryDate',direction:'asc'};
+let availableAwardFilter='';
+const collapsedAvailableAwardGroups=new Set();
 let medalData=[];
 const $=id=>document.getElementById(id);
 function norm(s){return String(s??'').trim().toLocaleLowerCase('cs').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-—]/g,'-').replace(/\s+/g,' ')}
@@ -1061,7 +1079,7 @@ function loadSavedData(){
  }
 }
 $('file').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let t=await f.text();let parsed;if(/^\s*<\?xml|<Workbook/i.test(t))parsed=parseSpreadsheet(t);else parsed=parseCSV(t);load(parsed.headers,parsed.rows,f.name)}catch(err){setMsg('Chyba při načítání: '+err.message,true)}});
-function renderAll(){renderMembers();renderMedals();renderBirthdays();renderRules();renderData();renderSummaryFooter()}
+function renderAll(){renderMembers();renderMedals();renderBirthdays();renderAvailableAwards();renderRules();renderData();renderSummaryFooter()}
 function renderSummaryFooter(){
  const year=new Date().getFullYear();
  const membersEligible=medalData.filter(({counts})=>counts.eligible>0).length;
@@ -1182,6 +1200,35 @@ function renderMedals(){
  });
  $('medalRows').innerHTML=rows.map(({m,counts})=>`<tr><td>${memberLink(m,m.evidenceNumber||'—','medals')}</td><td>${memberLink(m,m.lastName,'medals')}</td><td>${memberLink(m,m.firstName,'medals')}</td><td>${counts.awarded}</td><td>${counts.eligible}</td><td>${counts.near}</td></tr>`).join('')||'<tr><td colspan="6">Žádní členové neodpovídají hledání.</td></tr>';
 }
+function availableAwards(){
+ return AWARDS.map(award=>{
+  const membersWithEntitlement=members.flatMap((m,index)=>{
+   if(already(m,award))return [];
+   const status=result(m,award).status;
+   return status==='eligible'||status==='near'?[{m,index,status}]:[];
+  });
+  return {award,members:membersWithEntitlement};
+ }).filter(({members:awardMembers})=>awardMembers.length>0);
+}
+function renderAvailableAwards(){
+ const groups=availableAwards();
+ if(availableAwardFilter&&!groups.some(({award})=>award.id===availableAwardFilter))availableAwardFilter='';
+ $('availableAwardFilter').innerHTML=
+  '<option value="">Všechna dostupná vyznamenání</option>'+
+  groups.map(({award})=>`<option value="${esc(award.id)}"${availableAwardFilter===award.id?' selected':''}>${esc(award.name)}</option>`).join('');
+ const visibleGroups=availableAwardFilter
+  ?groups.filter(({award})=>award.id===availableAwardFilter)
+  :groups;
+ const year=new Date().getFullYear();
+ $('availableAwardRows').innerHTML=visibleGroups.map(({award,members:awardMembers})=>
+  `<tr><th colspan="4" scope="rowgroup"><button class="available-award-group-toggle" type="button" data-toggle-award-group="${esc(award.id)}" aria-expanded="${!collapsedAvailableAwardGroups.has(award.id)}"><span aria-hidden="true">${collapsedAvailableAwardGroups.has(award.id)?'▸':'▾'}</span>${esc(award.name)}</button></th></tr>`+
+  awardMembers.map(({m,status})=>
+   `<tr class="available-award-member"${collapsedAvailableAwardGroups.has(award.id)?' hidden':''} data-award-group="${esc(award.id)}"><td>${memberLink(m,m.evidenceNumber||'—','available-awards')}</td><td>${memberLink(m,m.firstName,'available-awards')}</td><td>${memberLink(m,m.lastName,'available-awards')}</td><td><span class="tag ${status}">${status==='eligible'?'Letos ('+year+')':'Příští rok ('+(year+1)+')'}</span></td></tr>`
+  ).join('')
+ ).join('')||'<tr><td colspan="4">Žádní členové aktuálně nemají nárok na vyznamenání.</td></tr>';
+ const memberCount=visibleGroups.reduce((total,{members:awardMembers})=>total+awardMembers.length,0);
+ $('availableAwardSummary').textContent=memberCount+' nároků ve '+visibleGroups.length+' dostupných vyznamenáních';
+}
 function memberLink(m,label,table){
  const text=label||'—';
  return label?`<button class="member-link" type="button" data-member-id="${m.id}" data-member-table="${table}" aria-label="Otevřít detail člena ${esc(m.name)}">${esc(text)}</button>`:esc(text);
@@ -1215,7 +1262,7 @@ function renderMemberDetails(m){
   groups.map(group=>`<details class="member-detail-section" open><summary>${group.title} (${group.awards.length})</summary><div class="member-detail-body"><div class="member-awards">${group.awards.length?group.awards.map(a=>memberAwardCard(m,a)).join(''):'<p class="member-award-empty">Žádná vyznamenání v této skupině.</p>'}</div></div></details>`).join('');
 }
 let memberDetailReturnFocus=null,memberDetailTable=null;
-const MEMBER_TABLE_BODY_IDS={members:'memberRows',medals:'medalRows',birthdays:'birthdayRows'};
+const MEMBER_TABLE_BODY_IDS={members:'memberRows',medals:'medalRows',birthdays:'birthdayRows','available-awards':'availableAwardRows'};
 function memberDetailTableRows(){
  const bodyId=MEMBER_TABLE_BODY_IDS[memberDetailTable];
  if(!bodyId)return [];
@@ -1499,6 +1546,23 @@ $('memberSearch').addEventListener('input',renderMembers);$('medalSearch').addEv
 renderBirthdayMilestoneOptions();
 $('birthdaySearch').addEventListener('input',renderBirthdays);
 $('birthdayMilestones').addEventListener('change',renderBirthdays);
+$('availableAwardFilter').addEventListener('change',()=>{
+ availableAwardFilter=$('availableAwardFilter').value;
+ renderAvailableAwards();
+});
+$('availableAwardRows').addEventListener('click',event=>{
+ const toggle=event.target.closest('[data-toggle-award-group]');
+ if(!toggle)return;
+ const groupId=toggle.dataset.toggleAwardGroup;
+ const collapsed=!collapsedAvailableAwardGroups.has(groupId);
+ if(collapsed)collapsedAvailableAwardGroups.add(groupId);
+ else collapsedAvailableAwardGroups.delete(groupId);
+ toggle.setAttribute('aria-expanded',String(!collapsed));
+ toggle.querySelector('span').textContent=collapsed?'▸':'▾';
+ $('availableAwardRows').querySelectorAll('.available-award-member').forEach(row=>{
+  if(row.dataset.awardGroup===groupId)row.hidden=collapsed;
+ });
+});
 document.querySelectorAll('[data-birthday-sort]').forEach(button=>button.addEventListener('click',()=>{
  const key=button.dataset.birthdaySort;
  birthdaySort={key,direction:birthdaySort.key===key&&birthdaySort.direction==='asc'?'desc':'asc'};
