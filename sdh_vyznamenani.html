@@ -1049,6 +1049,7 @@ function loadSavedData(){
  }
  try{
   load(saved.headers,saved.rows,saved.name,false);
+  setActiveTab('members');
   setMsg('Načteno '+members.length+' členů z Local Storage. Výpočty používají ročníky ocenění a aktuální rok v počítači.');
  }catch(err){
   setMsg('Chyba při načítání uložených dat: '+err.message,true);
