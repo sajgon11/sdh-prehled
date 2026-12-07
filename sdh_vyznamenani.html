@@ -426,7 +426,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
  <section id="tab-members" class="panel hidden"><h2 class="section-title">Členové a jejich evidence</h2><div class="controls"><input id="memberSearch" placeholder="Hledat člena…"></div><div class="tablewrap w3-responsive"><table><thead><tr><th aria-sort="none"><button class="sort-button" type="button" data-member-sort="evidenceNumber">Evidenční číslo <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" type="button" data-member-sort="lastName">Příjmení <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" type="button" data-member-sort="firstName">Jméno <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" type="button" data-member-sort="age">Věk <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button class="sort-button" type="button" data-member-sort="membershipYears">Členem <span aria-hidden="true">↕</span></button></th></tr></thead><tbody id="memberRows"></tbody></table></div></section>
  <section id="tab-medals" class="panel hidden">
   <h2 class="section-title">Členové a jejich vyznamenání</h2>
-  <div class="controls"><input id="medalSearch" type="search" placeholder="Hledat podle evidenčního čísla nebo jména…" aria-label="Hledat člena podle evidenčního čísla nebo jména"></div>
+  <div class="controls"><input id="medalSearch" type="search" placeholder="Hledat člena…" aria-label="Hledat člena podle evidenčního čísla nebo jména"></div>
   <div class="tablewrap w3-responsive medal-tablewrap"><table class="medal-table"><thead><tr>
    <th aria-sort="none"><button class="sort-button" type="button" data-medal-sort="evidenceNumber">Evidenční číslo <span aria-hidden="true">↕</span></button></th>
    <th aria-sort="none"><button class="sort-button" type="button" data-medal-sort="lastName">Příjmení <span aria-hidden="true">↕</span></button></th>
@@ -908,7 +908,7 @@ function renderAll(){renderCandidates();renderMembers();renderMedals();renderRul
 function renderCandidates(){let aid=$('awardFilter').value||'zpp',a=AWARDS.find(x=>x.id===aid),st=$('statusFilter').value,q=norm($('search').value);let rows=members.map(m=>({m,r:result(m,a)})).filter(x=>(st==='all'||x.r.status===st)&&norm(x.m.name).includes(q));$('candidateRows').innerHTML=rows.map(({m,r})=>`<tr><td><b>${esc(m.name)}</b><div class="reason">${esc(m.status||'')}</div></td><td>${ageAt(m)??'—'}</td><td>${service(m)===null?'—':service(m)+' let'}</td><td><span class="tag ${r.status}">${esc(r.label)}</span></td><td>${r.reasons.map(x=>`<div class="reason">• ${esc(x)}</div>`).join('')}</td></tr>`).join('')||'<tr><td colspan="5">Žádné záznamy pro zvolený filtr.</td></tr>';$('candidateSummary').textContent=a.name+' · '+rows.length+' členů ve filtru';let all=members.map(m=>result(m,a));$('eligibleCount').textContent=all.filter(x=>x.status==='eligible').length;$('nearCount').textContent=all.filter(x=>x.status==='near').length;$('reviewCount').textContent=all.filter(x=>x.status==='review').length;}
 function renderMembers(){
  let q=norm($('memberSearch').value);
- let rows=members.map((m,index)=>({m,index})).filter(({m})=>norm(m.name).includes(q));
+ let rows=members.map((m,index)=>({m,index})).filter(({m})=>norm([m.evidenceNumber,m.name].join(' ')).includes(q));
  const getValue=({m},key)=>({
   evidenceNumber:m.evidenceNumber,
   lastName:m.lastName,
