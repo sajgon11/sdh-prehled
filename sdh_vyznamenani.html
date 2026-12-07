@@ -364,10 +364,12 @@ small,.muted{color:var(--muted)}.notice{padding:11px 13px;border-radius:9px;back
 .tabs{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;box-shadow:0 2px 6px #122b440b}.tabs button{width:100%;text-align:left;background:transparent;color:#31485c;padding:11px 12px}.tabs button:hover{background:#e8eef5;color:#23384d}.tabs button.active{background:#102a43;color:#fff}.tabs button:disabled{opacity:.55;cursor:not-allowed}
 @media(min-width:721px){.tabs{position:fixed;top:116px;left:max(18px,calc(50vw - 582px));width:190px}}
 .controls{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.controls input,.controls select{padding:10px;border:1px solid #cfd9e2;border-radius:5px;background:#fff;color:var(--ink);min-width:180px}
+.milestone-options{display:flex;flex-wrap:wrap;gap:6px 12px}.milestone-options label{display:flex;align-items:center;gap:5px;font-size:13px}.milestone-options input{accent-color:var(--blue)}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid #e6ebf0;vertical-align:top}th{font-size:12px;color:#526170;background:#f1f5f8;position:sticky;top:0}
 .sort-button{padding:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer;text-align:left;white-space:nowrap}.sort-button:hover,.sort-button:focus-visible{color:var(--blue);text-decoration:underline}.sort-button span{font-size:10px;margin-left:4px}
 .tablewrap{overflow:auto;max-height:none;border:1px solid var(--line);border-radius:6px}
 .tablewrap.medal-tablewrap{overflow-x:hidden}.medal-table{table-layout:fixed}.medal-table th,.medal-table td{overflow-wrap:anywhere;padding:8px 5px}.medal-table .sort-button{width:100%;white-space:normal;overflow-wrap:anywhere}
+.tablewrap.birthday-tablewrap{overflow-x:hidden}.birthday-table{table-layout:fixed}.birthday-table th,.birthday-table td{overflow-wrap:anywhere;padding:8px 4px}.birthday-table th:nth-child(1){width:10%}.birthday-table th:nth-child(2){width:12%}.birthday-table th:nth-child(3){width:15%}.birthday-table th:nth-child(4){width:15%}.birthday-table th:nth-child(5){width:8%}.birthday-table th:nth-child(6){width:19%}.birthday-table th:nth-child(7){width:21%}.birthday-table .sort-button{width:100%;white-space:normal;overflow-wrap:anywhere}
 .tag{display:inline-block;border-radius:4px;padding:3px 8px;font-size:11px;font-weight:700;white-space:nowrap}.eligible{background:#dcfae6;color:#05603a}.near{background:#fff1d6;color:#93370d}.blocked{background:#fee4e2;color:#912018}.review{background:#e9edf2;color:#475467}
 .reason{color:#5d6875;font-size:12px;margin-top:3px}.section-title{margin:0 0 8px;font-size:17px}.hidden{display:none!important}.foot{font-size:12px;color:var(--muted);margin-top:12px}
 .data-check{border:1px solid var(--line);border-radius:6px;margin:8px 0;padding:9px 12px}.data-check summary{cursor:pointer}.data-check-lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}.data-check-list ul{margin:4px 0;padding-left:20px}.data-good{color:var(--green)}.data-missing{color:var(--red)}
@@ -395,6 +397,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
  <nav id="primaryMenu" class="tabs" aria-label="Hlavní menu">
   <button type="button" data-tab="members" data-requires-data disabled>Členové</button>
   <button type="button" data-tab="medals" data-requires-data disabled>Vyznamenání</button>
+  <button type="button" data-tab="birthdays" data-requires-data disabled>Narozeniny</button>
   <button type="button" data-tab="candidates" data-requires-data disabled>Kandidáti</button>
   <button type="button" data-tab="rules">Seznam vyznamenání</button>
   <button class="active" type="button" data-tab="import">Import</button>
@@ -435,6 +438,24 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
    <th aria-sort="none"><button class="sort-button" type="button" data-medal-sort="eligible">Nárok <span aria-hidden="true">↕</span></button></th>
    <th aria-sort="none"><button class="sort-button" type="button" data-medal-sort="near">Příští rok <span aria-hidden="true">↕</span></button></th>
   </tr></thead><tbody id="medalRows"></tbody></table></div>
+ </section>
+ <section id="tab-birthdays" class="panel hidden">
+  <h2 class="section-title">Narozeniny</h2>
+  <div class="controls"><input id="birthdaySearch" type="search" placeholder="Hledat člena…" aria-label="Hledat podle čísla, jména, příjmení nebo data narození"></div>
+  <div class="panel" style="padding:12px;margin-bottom:12px">
+   <b>Věková výročí</b>
+   <div id="birthdayMilestones" class="milestone-options" aria-label="Nastavit věková výročí"></div>
+  </div>
+  <div id="birthdaySummary" class="muted" style="font-size:12px;margin-bottom:8px"></div>
+  <div class="tablewrap w3-responsive birthday-tablewrap"><table class="birthday-table"><thead><tr>
+   <th aria-sort="none"><button class="sort-button" type="button" data-birthday-sort="evidenceNumber">Číslo <span aria-hidden="true">↕</span></button></th>
+   <th aria-sort="none"><button class="sort-button" type="button" data-birthday-sort="firstName">Jméno <span aria-hidden="true">↕</span></button></th>
+   <th aria-sort="none"><button class="sort-button" type="button" data-birthday-sort="lastName">Příjmení <span aria-hidden="true">↕</span></button></th>
+   <th aria-sort="none"><button class="sort-button" type="button" data-birthday-sort="birthDate">Datum narození <span aria-hidden="true">↕</span></button></th>
+   <th aria-sort="none"><button class="sort-button" type="button" data-birthday-sort="age">Věk <span aria-hidden="true">↕</span></button></th>
+   <th aria-sort="none"><button class="sort-button" type="button" data-birthday-sort="anniversaryAge">Věk příštího výročí <span aria-hidden="true">↕</span></button></th>
+   <th aria-sort="none"><button class="sort-button" type="button" data-birthday-sort="anniversaryDate">Datum příštího výročí <span aria-hidden="true">↕</span></button></th>
+  </tr></thead><tbody id="birthdayRows"></tbody></table></div>
  </section>
  <section id="tab-rules" class="panel hidden"><h2 class="section-title">Vyznamenání a předpoklady</h2><p class="muted" style="font-size:13px">Pravidla jsou přepsána z dodaného statutu. Kde statut vyžaduje zásluhy, aktivní práci, mimořádný čin nebo rozhodnutí orgánu. Pokud nelze nárok určit pouze z exportu tak aplikace označí případ k ručnímu posouzení.</p><div id="rulesList" class="rulegrid"></div></section>
 </div>
@@ -785,9 +806,12 @@ const AWARD_DEFINITIONS = [
 
 // Backward-compatible short name used by the page's existing rendering and export code.
 const AWARDS = AWARD_DEFINITIONS;
+const BIRTHDAY_MILESTONE_OPTIONS = [40,45,50,55,60,65,70,75,80,85,90,95,100];
+const DEFAULT_BIRTHDAY_MILESTONES = [50,60,70,80,90,100];
 let members=[],headers=[],rawRows=[],sourceName='';
 let memberSort={key:null,direction:'asc'};
 let medalSort={key:null,direction:'asc'};
+let birthdaySort={key:'anniversaryDate',direction:'asc'};
 let medalData=[];
 const $=id=>document.getElementById(id);
 function norm(s){return String(s??'').trim().toLocaleLowerCase('cs').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-—]/g,'-').replace(/\s+/g,' ')}
@@ -814,6 +838,16 @@ function parseMembers(h,rows){
 function awardYear(m,a){for(const c of a.col||[]){const v=value(m.fields,[c]);const y=yearOf(v);if(y)return y}return null}
 function already(m,a){return awardYear(m,a)!==null}
 function ageAt(m,year=new Date().getFullYear()){if(!m.birth||m.birth.year)return null;let now=new Date(),age=year-m.birth.getFullYear();if(year===now.getFullYear()&&(now.getMonth()<m.birth.getMonth()||(now.getMonth()===m.birth.getMonth()&&now.getDate()<m.birth.getDate())))age--;return age}
+function nextBirthdayMilestone(m,milestones,today=new Date()){
+ if(!m.birth||m.birth.year)return null;
+ const age=ageAt(m,today.getFullYear());
+ if(age===null)return null;
+ const targetAge=milestones.filter(years=>years>age).sort((a,b)=>a-b)[0];
+ if(targetAge===undefined)return null;
+ const year=m.birth.getFullYear()+targetAge;
+ const day=Math.min(m.birth.getDate(),new Date(year,m.birth.getMonth()+1,0).getDate());
+ return {age:targetAge,date:new Date(year,m.birth.getMonth(),day)};
+}
 function service(m,year=new Date().getFullYear()){if(!m.memberSince)return null;return year-m.memberSince.getFullYear()}
 function completedMembershipYears(m,today=new Date()){
  if(!m.memberSince)return null;
@@ -904,7 +938,50 @@ function buildMedalData(){
 function setMsg(s,err=false){$('loadMsg').textContent=s;$('loadMsg').style.background=err?'#fff0ef':'#effaf3';$('loadMsg').style.color=err?'#912018':'#05603a';$('loadMsg').style.borderColor=err?'#f2b8b5':'#b7ebc6'}
 function load(h,rows,name){headers=h;rawRows=rows;members=parseMembers(h,rows);sourceName=name; if(!members.length)throw Error('V souboru nebyli nalezeni žádní členové.');medalData=buildMedalData();$('workspace').classList.remove('hidden');$('importStats').classList.remove('hidden');document.querySelectorAll('[data-requires-data]').forEach(b=>b.disabled=false);$('memberCount').textContent=members.length;const sel=$('awardFilter');sel.innerHTML='';AWARDS.forEach(a=>{let o=document.createElement('option');o.value=a.id;o.textContent=a.name;sel.appendChild(o)});sel.value='zpp';renderAll();$('dataReportPanel').classList.remove('hidden');setMsg('Načteno '+members.length+' členů ze souboru '+name+'. Výpočty používají ročníky ocenění a aktuální rok v počítači.');setActiveTab('import');}
 $('file').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let t=await f.text();let parsed;if(/^\s*<\?xml|<Workbook/i.test(t))parsed=parseSpreadsheet(t);else parsed=parseCSV(t);load(parsed.headers,parsed.rows,f.name)}catch(err){setMsg('Chyba při načítání: '+err.message,true)}});
-function renderAll(){renderCandidates();renderMembers();renderMedals();renderRules();renderData()}
+function renderAll(){renderCandidates();renderMembers();renderMedals();renderBirthdays();renderRules();renderData()}
+function renderBirthdays(){
+ const milestones=[...document.querySelectorAll('#birthdayMilestones input:checked')].map(input=>Number(input.value));
+ const q=norm($('birthdaySearch').value);
+ let rows=members.map((m,index)=>{
+  const milestone=nextBirthdayMilestone(m,milestones);
+  const age=ageAt(m);
+  return {m,index,milestone,age};
+ }).filter(({m,milestone,age})=>norm([
+  m.evidenceNumber,m.firstName,m.lastName,fmtDate(m.birth),age,
+  milestone?.age,fmtDate(milestone?.date)
+ ].join(' ')).includes(q));
+ const getValue=({m,milestone,age},key)=>({
+  evidenceNumber:m.evidenceNumber,
+  firstName:m.firstName,
+  lastName:m.lastName,
+  birthDate:m.birth?(m.birth.year?new Date(m.birth.year,0,1):m.birth):null,
+  age,
+  anniversaryAge:milestone?.age??null,
+  anniversaryDate:milestone?.date??null
+ })[key];
+ rows.sort((a,b)=>{
+  const aValue=getValue(a,birthdaySort.key),bValue=getValue(b,birthdaySort.key);
+  const aMissing=aValue===null||aValue===undefined||aValue==='';
+  const bMissing=bValue===null||bValue===undefined||bValue==='';
+  if(aMissing||bMissing)return aMissing===bMissing?a.index-b.index:aMissing?1:-1;
+  const comparable=value=>value instanceof Date?value.getTime():value;
+  const left=comparable(aValue),right=comparable(bValue);
+  const comparison=typeof left==='number'&&typeof right==='number'
+   ?left-right
+   :String(left).localeCompare(String(right),'cs',{numeric:true,sensitivity:'base'});
+  return comparison===0?a.index-b.index:birthdaySort.direction==='asc'?comparison:-comparison;
+ });
+ document.querySelectorAll('[data-birthday-sort]').forEach(button=>{
+  const active=button.dataset.birthdaySort===birthdaySort.key;
+  button.closest('th').setAttribute('aria-sort',active?(birthdaySort.direction==='asc'?'ascending':'descending'):'none');
+  button.querySelector('span').textContent=active?(birthdaySort.direction==='asc'?'▲':'▼'):'↕';
+ });
+ $('birthdayRows').innerHTML=rows.map(({m,milestone,age})=>`<tr><td>${esc(m.evidenceNumber||'—')}</td><td>${esc(m.firstName||'—')}</td><td>${esc(m.lastName||'—')}</td><td>${esc(fmtDate(m.birth))}</td><td>${age??'—'}</td><td>${milestone?.age??'—'}</td><td>${milestone?esc(fmtDate(milestone.date)):'—'}</td></tr>`).join('')||'<tr><td colspan="7">Žádní členové neodpovídají hledání.</td></tr>';
+ $('birthdaySummary').textContent=rows.length+' členů ve filtru · vybraná výročí: '+(milestones.length?milestones.sort((a,b)=>a-b).join(', '):'žádná');
+}
+function renderBirthdayMilestoneOptions(){
+ $('birthdayMilestones').innerHTML=BIRTHDAY_MILESTONE_OPTIONS.map(years=>`<label><input type="checkbox" value="${years}"${DEFAULT_BIRTHDAY_MILESTONES.includes(years)?' checked':''}> ${years} let</label>`).join('');
+}
 function renderCandidates(){let aid=$('awardFilter').value||'zpp',a=AWARDS.find(x=>x.id===aid),st=$('statusFilter').value,q=norm($('search').value);let rows=members.map(m=>({m,r:result(m,a)})).filter(x=>(st==='all'||x.r.status===st)&&norm(x.m.name).includes(q));$('candidateRows').innerHTML=rows.map(({m,r})=>`<tr><td><b>${esc(m.name)}</b><div class="reason">${esc(m.status||'')}</div></td><td>${ageAt(m)??'—'}</td><td>${service(m)===null?'—':service(m)+' let'}</td><td><span class="tag ${r.status}">${esc(r.label)}</span></td><td>${r.reasons.map(x=>`<div class="reason">• ${esc(x)}</div>`).join('')}</td></tr>`).join('')||'<tr><td colspan="5">Žádné záznamy pro zvolený filtr.</td></tr>';$('candidateSummary').textContent=a.name+' · '+rows.length+' členů ve filtru';let all=members.map(m=>result(m,a));$('eligibleCount').textContent=all.filter(x=>x.status==='eligible').length;$('nearCount').textContent=all.filter(x=>x.status==='near').length;$('reviewCount').textContent=all.filter(x=>x.status==='review').length;}
 function renderMembers(){
  let q=norm($('memberSearch').value);
@@ -1000,6 +1077,14 @@ function renderData(){
 function fmtDate(d){return !d?'—':d.year?String(d.year):d.toLocaleDateString('cs-CZ')}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('awardFilter').addEventListener('change',renderCandidates);$('statusFilter').addEventListener('change',renderCandidates);$('search').addEventListener('input',renderCandidates);$('memberSearch').addEventListener('input',renderMembers);$('medalSearch').addEventListener('input',renderMedals);
+renderBirthdayMilestoneOptions();
+$('birthdaySearch').addEventListener('input',renderBirthdays);
+$('birthdayMilestones').addEventListener('change',renderBirthdays);
+document.querySelectorAll('[data-birthday-sort]').forEach(button=>button.addEventListener('click',()=>{
+ const key=button.dataset.birthdaySort;
+ birthdaySort={key,direction:birthdaySort.key===key&&birthdaySort.direction==='asc'?'desc':'asc'};
+ renderBirthdays();
+}));
 document.querySelectorAll('[data-member-sort]').forEach(button=>button.addEventListener('click',()=>{
  let key=button.dataset.memberSort;
  memberSort={key,direction:memberSort.key===key&&memberSort.direction==='asc'?'desc':'asc'};
