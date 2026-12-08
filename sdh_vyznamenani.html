@@ -472,6 +472,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
   <button type="button" data-tab="rules">Seznam vyznamenání</button>
   <button type="button" data-tab="award-tree">Strom vyznamenání</button>
   <button class="active" type="button" data-tab="import">Import</button>
+  <button type="button" data-tab="clear-data" disabled>Vymazat údaje</button>
   <button type="button" data-tab="help">Nápověda</button>
  </nav>
  <div class="content">
@@ -591,6 +592,12 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
  <p>Export může obsahovat citlivé osobní údaje. Používejte pouze soubory, k jejichž zpracování máte oprávnění. Na sdíleném nebo veřejném počítači data nenačítejte; lidé s přístupem k vašemu profilu prohlížeče mohou mít přístup i k uloženým údajům. Při smazání dat webu v prohlížeči se uložený export odstraní.</p>
  <h3>Funguje i offline</h3>
  <p>Aplikace nepotřebuje internetové připojení ani server. Pokud máte staženou aplikaci a soubor s exportem členů, můžete ji používat i bez připojení k internetu.</p>
+</section>
+<section id="tab-clear-data" class="panel hidden">
+ <h2 class="section-title">Vymazat údaje</h2>
+ <p>Importované údaje jsou uložené v Local Storage tohoto prohlížeče, aby byly dostupné i při příštím otevření aplikace. Jejich smazáním se odstraní uložený export z tohoto zařízení a aplikace ho přestane zobrazovat. Původní soubor exportu se nemění; pro další práci bude potřeba ho znovu importovat.</p>
+ <p class="notice">Smazání se týká pouze údajů této aplikace v tomto prohlížeči. Ostatní uložená data prohlížeče zůstanou beze změny.</p>
+ <button id="clearDataBtn" class="secondary" type="button" disabled>Smazat uložené údaje</button>
 </section>
 </div>
 </div>
@@ -1106,6 +1113,13 @@ function buildMedalData(){
  });
 }
 function setMsg(s,err=false){$('loadMsg').textContent=s;$('loadMsg').style.background=err?'#fff0ef':'#effaf3';$('loadMsg').style.color=err?'#912018':'#05603a';$('loadMsg').style.borderColor=err?'#f2b8b5':'#b7ebc6'}
+function updateClearDataAvailability(){
+ let hasSavedData=false;
+ try{hasSavedData=localStorage.getItem(MEMBER_STORAGE_KEY)!==null}
+ catch(err){setMsg('Nepodařilo se ověřit uložené údaje: '+err.message,true)}
+ document.querySelector('[data-tab="clear-data"]').disabled=!hasSavedData;
+ $('clearDataBtn').disabled=!hasSavedData;
+}
 function load(h,rows,name,saveToStorage=true){
  const parsedMembers=parseMembers(h,rows);
  if(!parsedMembers.length)throw Error('V souboru nebyli nalezeni žádní členové.');
@@ -1124,6 +1138,7 @@ function load(h,rows,name,saveToStorage=true){
   ?'Načteno '+members.length+' členů ze souboru '+name+', ale data se nepodařilo uložit do Local Storage: '+storageError.message
   :'Načteno '+members.length+' členů ze souboru '+name+'. Výpočty používají ročníky ocenění a aktuální rok v počítači.',
   !!storageError);
+ updateClearDataAvailability();
  setActiveTab('import');
 }
 function loadSavedData(){
@@ -1692,6 +1707,11 @@ document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.addEventListener('cli
  if(!b.disabled)setActiveTab(b.dataset.tab);
  closeMenu();
 }));
+$('clearDataBtn').addEventListener('click',()=>{
+ try{localStorage.removeItem(MEMBER_STORAGE_KEY)}
+ catch(err){setMsg('Uložené údaje se nepodařilo smazat: '+err.message,true);return}
+ window.location.reload();
+});
 $('sampleBtn').addEventListener('click',()=>{
  const year=new Date().getFullYear();
  const h=['Evidenční číslo','Jméno','Příjmení','Členem od','Datum narození','Stav členství',...new Set(AWARDS.flatMap(a=>a.col||[]))];
@@ -1740,6 +1760,7 @@ $('sampleBtn').addEventListener('click',()=>{
  load(h,r,'ukázková data (fiktivní)',false)
 });
 renderSummaryFooter();
+updateClearDataAvailability();
 loadSavedData();
 </script>
 </body></html>
