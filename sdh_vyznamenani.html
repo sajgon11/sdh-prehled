@@ -446,10 +446,10 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 </head>
 <body>
 <div class="mobile-topbar">
- <span class="mobile-topbar-title">Vizualizace dat centrální evidence SH ČMS</span>
  <button id="menuToggle" class="menu-toggle" type="button" aria-label="Otevřít menu" aria-expanded="false" aria-controls="primaryMenu">
   <span></span><span></span><span></span>
  </button>
+ <span class="mobile-topbar-title">Vizualizace dat centrální evidence SH ČMS</span>
 </div>
 <header>
     <div class="brand">
@@ -1634,7 +1634,8 @@ function closeMenu(){
 }
 const mobileLogo=document.querySelector('.brand-logo').cloneNode();
 mobileLogo.className='mobile-logo';
-document.querySelector('.mobile-topbar').prepend(mobileLogo);
+const mobileTopbar=document.querySelector('.mobile-topbar');
+mobileTopbar.insertBefore(mobileLogo,mobileTopbar.querySelector('.mobile-topbar-title'));
 $('menuToggle').addEventListener('click',()=>{
  const isOpen=$('primaryMenu').classList.toggle('is-open');
  $('menuToggle').setAttribute('aria-expanded',String(isOpen));
