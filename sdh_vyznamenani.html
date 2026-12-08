@@ -1435,6 +1435,22 @@ function renderRules(){$('rulesList').innerHTML=AWARDS.map(a=>{
  return `<div class="rule" id="award-${esc(a.id)}"><div class="award-icon-holder"><img class="award-icon" src="${esc(awardIcon(a))}" alt="" loading="lazy" decoding="async">${iconLabel?`<span class="award-icon-label">${esc(iconLabel)}</span>`:''}</div><h3>${esc(a.name)}</h3>${awardRuleContentMarkup(a)}</div>`;
 }).join('')}
 renderRules();
+function navigateToAward(awardId){
+ setActiveTab('rules');
+ closeMenu();
+ const target=$('award-'+awardId);
+ if(target){
+  target.scrollIntoView({behavior:'smooth',block:'center'});
+  target.classList.add('is-linked-highlight');
+  window.setTimeout(()=>target.classList.remove('is-linked-highlight'),1600);
+ }
+}
+$('rulesList').addEventListener('click',event=>{
+ const link=event.target.closest('.award-link[href^="#award-"]');
+ if(!link)return;
+ event.preventDefault();
+ navigateToAward(link.getAttribute('href').slice('#award-'.length));
+});
 function renderManualAwardIcons(){
  document.querySelectorAll('.manual-award-name[data-award-id]').forEach(name=>{
   const award=AWARDS.find(a=>a.id===name.dataset.awardId);
@@ -1447,14 +1463,7 @@ function renderManualAwardIcons(){
   name.prepend(icon);
   name.addEventListener('click',event=>{
    event.preventDefault();
-   setActiveTab('rules');
-   closeMenu();
-   const target=$('award-'+award.id);
-   if(target){
-    target.scrollIntoView({behavior:'smooth',block:'center'});
-    target.classList.add('is-linked-highlight');
-    window.setTimeout(()=>target.classList.remove('is-linked-highlight'),1600);
-   }
+   navigateToAward(award.id);
   });
  });
 }
