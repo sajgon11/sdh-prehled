@@ -1647,9 +1647,12 @@ document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.addEventListener('cli
 }));
 $('sampleBtn').addEventListener('click',()=>{
  const year=new Date().getFullYear();
- const h=['Jméno','Příjmení','Členem od','Datum narození','Stav členství',...new Set(AWARDS.flatMap(a=>a.col||[]))];
+ const h=['Evidenční číslo','Jméno','Příjmení','Členem od','Datum narození','Stav členství',...new Set(AWARDS.flatMap(a=>a.col||[]))];
+ let sampleSequence=0;
  const row=(first,last,memberYears,birthYears,awards={},status='Hasič - řádný člen')=>{
+  sampleSequence++;
   const fields={
+   'Evidenční číslo':`100${String(sampleSequence).padStart(3,'0')}`,
    'Jméno':first,
    'Příjmení':last,
    'Členem od':memberYears===null?'':`01.01.${year-memberYears}`,
@@ -1669,7 +1672,23 @@ $('sampleBtn').addEventListener('click',()=>{
   row('Karel','Nový člen',2,20),
   row('Eva','Chybí datum narození',30,null,{cu_osh:8}),
   row('Josef','Chybí datum vstupu',null,40,{cu_osh:8}),
-  row('Anna','Ruční posouzení',35,60,{},'')
+  row('Anna','Ruční posouzení',35,60,{},''),
+  row('Lucie','Věrná hasička',32,55,{loyal10:22,loyal20:12,cu_sdh:28,cu_osh:20}),
+  row('Tomáš','Za záchranu života',18,43,{cu_sdh:15,cu_osh:10,rescue:3,courage:1}),
+  row('Tereza','Výchovná pracovnice',24,46,{cu_sdh:21,zpp:16,education:6}),
+  row('Adam','Mezinárodní spolupráce',28,50,{cu_sdh:25,cu_osh:18,cu_ksh:12,international3:9,international2:4}),
+  row('Alena','Stříbro za věrnost',21,38,{loyal10:11,loyal20:1}),
+  row('Martin','Dlouholetý člen',62,81,{cu_sdh:55,cu_osh:48,zpp:43,zz:38,loyal10:52,loyal20:42,loyal30:32,loyal40:22,loyal50:12}),
+  row('Jana','Senior aktivistka',47,69,{cu_sdh:44,cu_osh:36,zpp:31,zz:26,msf:20,loyal10:37,loyal20:27,loyal30:17}),
+  row('David','Čestný řád',55,78,{cu_sdh:52,cu_osh:44,cu_ksh:38,cu_sh:32,zpp:40,zz:35,msf:29,zmz:23,florian_order:18}),
+  row('Monika','Nové vyznamenání',13,36,{cu_sdh:10,cu_osh:5,loyal10:3}),
+  row('Radek','Mladý hasičský vynikající',16,29,{loyal10:6,courage:2,cu_sdh:12}),
+  row('Simona','Kádr SDH',26,48,{cu_sdh:23,cu_okrsek:17,cu_osh:11,loyal10:16,loyal20:6}),
+  row('Ondřej','Průzkumný člen',7,24),
+  row('Petra','Dvě čekací lhůty',20,42,{cu_sdh:17,cu_osh:12,zpp:7}),
+  row('Filip','Mezinárodní jednotka',31,53,{cu_sdh:28,cu_osh:21,cu_ksh:15,international3:12,international2:7,international1:2}),
+  row('Zuzana','Honorární členka',36,58,{cu_sdh:33,cu_osh:27,cu_ksh:20,cu_sh:14,honorary_member:5}),
+  row('Vojtěch','Cti hodný člen',29,51,{cu_sdh:26,cu_osh:19,cu_ksh:13,merit_order:8,honorary_official:4})
  ];
  load(h,r,'ukázková data (fiktivní)',false)
 });
