@@ -1,11 +1,19 @@
-# sdh-prehled
-Webová stránka v jednom souboru pro vizualizaci dat z centrální evidence SH ČMS a kontrolu offline kopii evidence a kontrolu dostupnosti vyznamenání pro členy sboru SDH
+# SDH Přehled
+
+## Přístup
+[Webová verze aplikace](https://sajgon11.github.io/sdh-prehled/sdh-prehled.html)
+
+Pro použití offline je nutné stránku uložit v počítači nebo telefonu. V počítači přes CTRL+s nebo přes menu "Uložit stránku", "Uložit stránku jako" apod.
+
+## Popis
+Aplikace ve formě webové stránky v jednom souboru pro vizualizaci dat z centrální evidence SH ČMS a kontrolu offline kopii evidence a kontrolu dostupnosti vyznamenání pro členy sboru SDH.
 
 Obsahuje také přehled narozenin členů s vyhledáváním, řazením a nastavitelnými věkovými výročími.
 
 Kliknutím na jméno v přehledech členů, vyznamenání nebo narozenin se otevře detail člena s udělenými, dostupnými, příští rok dostupnými a nedostupnými vyznamenáními včetně vyhodnocení jejich podmínek.
 
-V menu „Strom vyznamenání“ je dostupný interaktivní přehled vyznamenání podle úrovně udělování; kliknutím na položku se zobrazí její popis a podmínky.
+Obsahuje také všechny udělované vyznamenání zobrazené jako seznam nebo strom. U každého vyznamenání je jeho popis, kdo vyznamenání uděluje a podmínky pro označení automatického nároku na vyznamenání.
+Strom vyznamenání je interaktivní přehled vyznamenání podle úrovně udělování. Obsahuje stejné detaily jako seznam jen je lépe znázorněna posloupnost vyznamenání
 
 ## Demo aplikace na telefonu
 ![Application preview](images/demo_phone.gif)
