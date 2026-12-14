@@ -3,19 +3,17 @@
 ## Přístup
 [Webová verze aplikace](https://sajgon11.github.io/sdh-prehled/sdh-prehled.html)
 
-Pro použití offline je nutné stránku uložit v počítači nebo telefonu. V počítači přes CTRL+s nebo přes menu "Uložit stránku", "Uložit stránku jako" apod.
+Pro použití offline je nutné stránku uložit přes CTRL+s nebo přes menu "Uložit stránku", "Uložit stránku jako" apod. Případně nainstaloval jako aplikaci.
 
-## Instalace
+## Instalace aplikace
 
-### Instalace pro PC: uložení stránky
+### Instalace pro PC jako aplikace
 
-1. Na počítači otevřete aplikaci v prohlížeči a stiskněte **Ctrl+S**, případně otevřete nabídku **⋮** a vyberte **Uložit stránku jako**.
+1. Na počítači otevřete aplikaci v prohlížeči a stiskněte tlačítko instalace.
 
    ![Otevření nabídky Uložit stránku jako](images/install_pc_1.png)
 
-2. Uložte stránku jako soubor HTML na místo, kde ji snadno najdete. Potom ji můžete otevřít přímo z uloženého souboru i bez internetu.
-
-   ![Volba Uložit stránku jako v nabídce prohlížeče](images/install_pc_2.png)
+2. Dokončete instalaci přes tlačítko **Další** a **Instalovat**.
 
 ### Instalace do telefonu jako aplikace
 
