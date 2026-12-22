@@ -80,6 +80,8 @@ Aplikace hodnotí jen formální podmínky pro udělení vyznamenání. Nezohled
 
 Některé vyznamenání jako např. Medaile Za záchranu života, Medaile Za odvahu a statečnost, Medaile Za mezinárodní spolupráci atd. mají nastavenou ruční podmínku udělení, protože neexistuje způsob jak by aplikace automaticky mohla zkontrolovat nárok na dané vyznamenání. To znamená, že dané vyznamenání nebudou nikdy zobrazena jako vyznamenání na než má nějaký člen nárok.
 
+U ocenění za věrnost se po zaznamenání vyššího ocenění nižší stupně již nezobrazují jako dostupný nárok, i když nebyly uděleny všechny předchozí stupně. Pokud má člen současně nárok na více stupňů ocenění za věrnost, včetně medaile za 10 let, mezi dostupnými oceněními se zobrazí pouze nejvyšší stupeň.
+
 #### Podmínky vyznamenání rozdílné od oficiální dokumentace
 Podmínky pro udělení jednotlivých vyznamenání jsou převzané z dokumentu: [Soubor předpisů SH ČMS - I/3 - 2013, STATUT ČESTNÝCH VYZNAMENÁNÍ A TITULŮ SH ČMS](https://www.dh.cz/images/Dokumenty/Vnitroorganizacni/statut-vyznamenani.pdf)
 
