@@ -366,6 +366,7 @@ main{max-width:1200px;margin:22px auto;padding:0 18px 48px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:16px;box-shadow:0 2px 6px #122b440b}
 .upload{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.upload input{max-width:100%}
 .upload-description{font-size:12px}
+.save-import-option{display:flex;align-items:center;gap:7px;font-size:13px}.save-import-option input{width:16px;height:16px}
 .birthday-settings{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;margin-bottom:12px}
 .birthday-settings-dialog{width:min(640px,calc(100% - 24px));max-height:calc(100vh - 32px);padding:20px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);box-shadow:0 12px 40px #081c2c55}
 .birthday-settings-dialog::backdrop{background:#102a4380}
@@ -505,7 +506,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
  </nav>
  <div class="content">
 <section id="tab-import" class="panel">
- <div class="upload"><div><b>1. Načíst export členů</b><div class="muted upload-description">Soubor z evidence SDH (.xls - XML Spreadsheet 2003 nebo .csv). Data zůstávají v tomto prohlížeči a po načtení se uloží pro další otevření.</div></div><input id="file" type="file" accept=".xls,.xml,.csv,.txt"><button id="sampleBtn" class="secondary" type="button">Načíst ukázková data</button></div>
+ <div class="upload"><div><b>1. Načíst export členů</b><div class="muted upload-description">Soubor z evidence SDH (.xls - XML Spreadsheet 2003 nebo .csv). Údaje zůstávají ve vašem zařízení; ukládání pro další otevření můžete vypnout.</div></div><input id="file" type="file" accept=".xls,.xml,.csv,.txt"><label class="save-import-option"><input id="saveImportToStorage" type="checkbox" checked> Uložit importované údaje do tohoto prohlížeče</label><button id="sampleBtn" class="secondary" type="button">Načíst ukázková data</button></div>
  <div id="loadMsg" class="notice">Vyberte export členů. Aplikace očekává sloupce jako „Jméno“, „Příjmení“, „Členem od“, „Datum narození“ a sloupce s daty vyznamenání.</div>
  <div id="importStats" class="panel hidden">
   <h2 class="section-title">Statistika vyznamenání</h2>
@@ -626,7 +627,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
     </li>
   </ul>
  <h3>Ochrana osobních údajů</h3>
- <p><b>Údaje zůstávají v tomto prohlížeči.</b> Aplikace je zpracovává přímo na vašem zařízení a neodesílá importovaný soubor na server. Po načtení se data ukládají do úložiště prohlížeče (Local Storage), aby byla dostupná i při příštím otevření na stejném zařízení a ve stejném profilu prohlížeče.</p>
+ <p><b>Údaje zůstávají v tomto prohlížeči.</b> Aplikace je zpracovává přímo na vašem zařízení a neodesílá importovaný soubor na server. Volba „Uložit importované údaje do tohoto prohlížeče“ určuje, zda se import uloží do úložiště prohlížeče (Local Storage) a bude dostupný i při příštím otevření. Volba je při načtení stránky standardně zapnutá.</p>
  <p>Export může obsahovat citlivé osobní údaje. Používejte pouze soubory, k jejichž zpracování máte oprávnění. Na sdíleném nebo veřejném počítači data nenačítejte; lidé s přístupem k vašemu profilu prohlížeče mohou mít přístup i k uloženým údajům. Při smazání dat webu v prohlížeči se uložený export odstraní.</p>
  <h3>Funguje i offline</h3>
  <p>Aplikace nepotřebuje internetové připojení ani server. Pokud máte staženou aplikaci a soubor s exportem členů, můžete ji používat i bez připojení k internetu.</p>
@@ -644,7 +645,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 </section>
 <section id="tab-clear-data" class="panel hidden">
  <h2 class="section-title">Vymazat údaje</h2>
- <p>Importované údaje jsou uložené v Local Storage tohoto prohlížeče, aby byly dostupné i při příštím otevření aplikace. Jejich smazáním se odstraní uložený export z tohoto zařízení a aplikace ho přestane zobrazovat. Původní soubor exportu se nemění; pro další práci bude potřeba ho znovu importovat.</p>
+ <p>Pokud při importu ponecháte zapnutou volbu ukládání, importované údaje se uloží v Local Storage tohoto prohlížeče, aby byly dostupné i při příštím otevření aplikace. Jejich smazáním se odstraní uložený export z tohoto zařízení a aplikace ho přestane zobrazovat. Původní soubor exportu se nemění; pro další práci bude potřeba ho znovu importovat.</p>
  <p class="notice">Smazání se týká pouze údajů této aplikace v tomto prohlížeči. Ostatní uložená data prohlížeče zůstanou beze změny.</p>
  <button id="clearDataBtn" class="secondary" type="button" disabled>Smazat uložené údaje</button>
 </section>
@@ -1357,7 +1358,9 @@ function load(h,rows,name,saveToStorage=true){
  renderAll();$('dataReportPanel').classList.remove('hidden');
  setMsg(storageError
   ?'Načteno '+members.length+' členů ze souboru '+name+', ale data se nepodařilo uložit do Local Storage: '+storageError.message
-  :'Načteno '+members.length+' členů ze souboru '+name+'. Výpočty používají ročníky ocenění a aktuální rok v počítači.',
+  :!saveToStorage
+   ?'Načteno '+members.length+' členů ze souboru '+name+'. Data nebyla uložena do Local Storage; po zavření stránky nebudou dostupná. Výpočty používají ročníky ocenění a aktuální rok v počítači.'
+   :'Načteno '+members.length+' členů ze souboru '+name+'. Výpočty používají ročníky ocenění a aktuální rok v počítači.',
   !!storageError);
  updateClearDataAvailability();
  setActiveTab('import');
@@ -1385,7 +1388,7 @@ function loadSavedData(){
   setMsg('Chyba při načítání uložených dat: '+err.message,true);
  }
 }
-$('file').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let t=await f.text();let parsed;if(/^\s*<\?xml|<Workbook/i.test(t))parsed=parseSpreadsheet(t);else parsed=parseCSV(t);load(parsed.headers,parsed.rows,f.name)}catch(err){setMsg('Chyba při načítání: '+err.message,true)}});
+$('file').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let t=await f.text();let parsed;if(/^\s*<\?xml|<Workbook/i.test(t))parsed=parseSpreadsheet(t);else parsed=parseCSV(t);load(parsed.headers,parsed.rows,f.name,$('saveImportToStorage').checked)}catch(err){setMsg('Chyba při načítání: '+err.message,true)}});
 function renderAll(){renderMembers();renderMedals();renderBirthdays();renderAvailableAwards();renderRules();renderData();renderSummaryFooter()}
 function renderSummaryFooter(){
  const year=new Date().getFullYear();
