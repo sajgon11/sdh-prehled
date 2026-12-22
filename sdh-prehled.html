@@ -366,7 +366,17 @@ main{max-width:1200px;margin:22px auto;padding:0 18px 48px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:16px;box-shadow:0 2px 6px #122b440b}
 .upload{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.upload input{max-width:100%}
 .upload-description{font-size:12px}
-.birthday-settings{padding:12px;margin-bottom:12px}
+.save-import-option{display:flex;align-items:center;gap:7px;font-size:13px}.save-import-option input{width:16px;height:16px}
+.birthday-settings{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;margin-bottom:12px}
+.birthday-settings-dialog{width:min(640px,calc(100% - 24px));max-height:calc(100vh - 32px);padding:20px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);box-shadow:0 12px 40px #081c2c55}
+.birthday-settings-dialog::backdrop{background:#102a4380}
+.birthday-settings-dialog h3{margin:0 0 6px;font-size:18px}
+.birthday-settings-dialog p{margin:0 0 14px;color:var(--muted);font-size:13px}
+.milestone-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;max-height:min(52vh,420px);overflow:auto;padding:2px}
+.milestone-options label{display:flex;align-items:center;gap:6px;padding:5px;border-radius:4px;font-size:13px;white-space:nowrap}.milestone-options input{accent-color:var(--blue)}
+.birthday-settings-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}
+.birthday-settings-actions>div{display:flex;gap:8px}
+.birthday-settings-error{margin-top:10px!important;color:var(--red)!important}
 .birthday-summary,.available-award-summary{font-size:12px;margin-bottom:8px}
 .rules-introduction{font-size:13px}
 .help-instruction-image{display:block;max-width:100%;height:auto;margin:8px 0}
@@ -375,11 +385,21 @@ button,.btn{border:0;border-radius:5px;padding:10px 14px;background:var(--blue);
 button.secondary{background:#e8eef5;color:#23384d;border:1px solid #d5e0e9}button:disabled{opacity:.45;cursor:not-allowed}
 small,.muted{color:var(--muted)}.notice{padding:11px 13px;border-radius:9px;background:#fff8e6;border:1px solid #f4d28b;color:#71420a;font-size:13px;margin-top:12px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.stats.statistics-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.statistics-tabs{display:flex;gap:6px;margin:14px 0 12px;border-bottom:1px solid var(--line)}
+.statistics-tab{border:1px solid transparent;border-bottom:0;border-radius:6px 6px 0 0;background:transparent!important;color:#31485c!important}
+.statistics-tab.active{border-color:var(--line);background:#fff!important;color:#102a43!important}
+.statistics-tab-panel.hidden{display:none!important}
+.histogram{display:flex;align-items:flex-end;gap:8px;min-height:250px;padding:18px 12px 0;border:1px solid var(--line);border-radius:8px;background:#fff;overflow-x:auto}
+.histogram-column{flex:1;min-width:42px;height:210px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center}
+.histogram-bar{width:min(54px,70%);min-height:2px;border-radius:5px 5px 0 0;background:var(--blue);transition:height .2s ease}
+.histogram-count{margin-bottom:5px;font-size:12px;font-weight:700;color:#23384d}
+.histogram-label{width:100%;min-height:36px;padding-top:7px;border-top:1px solid #cfd9e2;font-size:11px;color:var(--muted);line-height:1.25}
+.histogram-empty{align-self:center;margin:auto;color:var(--muted)}
 .stat{background:#fff;border:1px solid var(--line);border-top:3px solid #102a43;border-radius:8px;padding:13px 15px;box-shadow:0 2px 6px #122b440b}.stat:nth-child(2){border-top-color:var(--green)}.stat:nth-child(3){border-top-color:var(--amber)}.stat:nth-child(4){border-top-color:#667482}.stat b{font-size:27px;display:block}.stat span{font-size:12px;color:var(--muted)}
 .tabs{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;box-shadow:0 2px 6px #122b440b}.tabs button{width:100%;text-align:left;background:transparent;color:#31485c;padding:11px 12px}.tabs button:hover{background:#e8eef5;color:#23384d}.tabs button.active{background:#102a43;color:#fff}.tabs button:disabled{opacity:.55;cursor:not-allowed}
 @media(min-width:721px){.tabs{position:fixed;top:116px;left:max(18px,calc(50vw - 582px));width:190px}}
 .controls{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.controls input,.controls select{padding:10px;border:1px solid #cfd9e2;border-radius:5px;background:#fff;color:var(--ink);min-width:180px}
-.milestone-options{display:flex;flex-wrap:wrap;gap:6px 12px}.milestone-options label{display:flex;align-items:center;gap:5px;font-size:13px}.milestone-options input{accent-color:var(--blue)}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid #e6ebf0;vertical-align:top}th{font-size:12px;color:#526170;background:#f1f5f8;position:sticky;top:0}
 .sort-button{padding:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer;text-align:left;white-space:nowrap}.sort-button:hover,.sort-button:focus-visible{color:var(--blue);text-decoration:underline}.sort-button span{font-size:10px;margin-left:4px}
 .tablewrap{overflow:auto;max-height:none;border:1px solid var(--line);border-radius:6px}
@@ -451,9 +471,10 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 .footer-birthday svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .footer-birthday-age{font-size:10px;color:#d8e4ef}
 .footer-birthday b{font-size:13px}
-@media(max-width:720px){body{padding-top:56px}.mobile-topbar{position:fixed;inset:0 0 auto;z-index:1001;min-height:56px;display:flex;align-items:center;gap:10px;padding:6px 12px;background:#102a43;color:#fff;box-shadow:0 2px 6px #081c2c33}.mobile-logo{flex:none;width:40px;height:40px;object-fit:contain;border-radius:4px}.mobile-topbar-title{flex:1;min-width:0;font-size:11px;line-height:1.2}.menu-toggle{flex:none;width:40px;height:40px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0;border:1px solid #ffffff66;border-radius:5px;background:transparent;color:#fff}.menu-toggle span{display:block;width:19px;height:2px;background:currentColor}header{display:none}.app-layout{grid-template-columns:1fr;gap:12px}.tabs{display:none;position:fixed;top:56px;left:0;right:0;z-index:1000;flex-direction:column;flex-wrap:nowrap;gap:4px;border-radius:0 0 8px 8px}.tabs.is-open{display:flex}.content{grid-column:1}.tabs button{width:100%;flex:none;text-align:left;padding:11px 12px}.stats{grid-template-columns:repeat(2,1fr)}.data-check-lists{grid-template-columns:1fr}.rulegrid{grid-template-columns:1fr}}
+@media(max-width:720px){body{padding-top:56px}.mobile-topbar{position:fixed;inset:0 0 auto;z-index:1001;min-height:56px;display:flex;align-items:center;gap:10px;padding:6px 12px;background:#102a43;color:#fff;box-shadow:0 2px 6px #081c2c33}.mobile-logo{flex:none;width:40px;height:40px;object-fit:contain;border-radius:4px}.mobile-topbar-title{flex:1;min-width:0;font-size:11px;line-height:1.2}.menu-toggle{flex:none;width:40px;height:40px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0;border:1px solid #ffffff66;border-radius:5px;background:transparent;color:#fff}.menu-toggle span{display:block;width:19px;height:2px;background:currentColor}header{display:none}.app-layout{grid-template-columns:1fr;gap:12px}.tabs{display:none;position:fixed;top:56px;left:0;right:0;z-index:1000;flex-direction:column;flex-wrap:nowrap;gap:4px;border-radius:0 0 8px 8px}.tabs.is-open{display:flex}.content{grid-column:1}.tabs button{width:100%;flex:none;text-align:left;padding:11px 12px}.stats,.stats.statistics-grid{grid-template-columns:repeat(2,1fr)}.data-check-lists{grid-template-columns:1fr}.rulegrid{grid-template-columns:1fr}}
 @media(max-width:720px){body{padding-bottom:66px}.summary-footer-inner{min-height:58px;padding-inline:9px;gap:8px}.footer-metric{min-width:68px}.footer-year{gap:5px;padding-left:7px}.footer-birthday{min-width:34px}}
 @media(max-width:600px){.member-detail-overlay{padding:8px}.member-detail-dialog{grid-template-columns:34px minmax(0,1fr) 34px;gap:4px}.member-detail-main{max-height:calc(100vh - 16px);padding:14px}.member-detail-nav{width:34px;height:50px;font-size:25px}.member-detail-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.milestone-options{grid-template-columns:repeat(3,minmax(0,1fr))}.birthday-settings-actions{align-items:flex-start;flex-direction:column}.birthday-settings-actions>div{width:100%}.birthday-settings-actions button{flex:1}}
 @media(min-width:721px){header{position:sticky;top:0;z-index:1001}}
 </style>
 </head>
@@ -488,6 +509,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
   <button type="button" data-tab="medals" data-requires-data disabled>Vyznamenání</button>
   <button type="button" data-tab="birthdays" data-requires-data disabled>Narozeniny</button>
   <button type="button" data-tab="available-awards" data-requires-data disabled>Dostupné vyznamenání</button>
+  <button type="button" data-tab="statistics" data-requires-data disabled>Statistiky</button>
   <button type="button" data-tab="rules">Seznam vyznamenání</button>
   <button type="button" data-tab="award-tree">Strom vyznamenání</button>
   <button class="active" type="button" data-tab="import">Import</button>
@@ -496,7 +518,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
  </nav>
  <div class="content">
 <section id="tab-import" class="panel">
- <div class="upload"><div><b>1. Načíst export členů</b><div class="muted upload-description">Soubor z evidence SDH (.xls - XML Spreadsheet 2003 nebo .csv). Data zůstávají v tomto prohlížeči a po načtení se uloží pro další otevření.</div></div><input id="file" type="file" accept=".xls,.xml,.csv,.txt"><button id="sampleBtn" class="secondary" type="button">Načíst ukázková data</button></div>
+ <div class="upload"><div><b>1. Načíst export členů</b><div class="muted upload-description">Soubor z evidence SDH (.xls - XML Spreadsheet 2003 nebo .csv). Údaje zůstávají ve vašem zařízení; ukládání pro další otevření můžete vypnout.</div></div><input id="file" type="file" accept=".xls,.xml,.csv,.txt"><label class="save-import-option"><input id="saveImportToStorage" type="checkbox" checked> Uložit importované údaje do tohoto prohlížeče</label><button id="sampleBtn" class="secondary" type="button">Načíst ukázková data</button></div>
  <div id="loadMsg" class="notice">Vyberte export členů. Aplikace očekává sloupce jako „Jméno“, „Příjmení“, „Členem od“, „Datum narození“ a sloupce s daty vyznamenání.</div>
  <div id="importStats" class="panel hidden">
   <h2 class="section-title">Statistika vyznamenání</h2>
@@ -528,8 +550,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
   <h2 class="section-title">Narozeniny</h2>
   <div class="controls"><input id="birthdaySearch" type="search" placeholder="Hledat člena…" aria-label="Hledat podle čísla, jména, příjmení nebo data narození"></div>
   <div class="panel birthday-settings">
-   <b>Věková výročí</b>
-   <div id="birthdayMilestones" class="milestone-options"></div>
+   <div><b>Věková výročí</b><div id="birthdayMilestoneSummary" class="muted birthday-summary"></div></div>
+   <button id="birthdaySettingsOpen" class="secondary" type="button" aria-haspopup="dialog">Nastavit výročí</button>
   </div>
   <div id="birthdaySummary" class="muted birthday-summary"></div>
   <div class="tablewrap w3-responsive birthday-tablewrap"><table class="birthday-table"><thead><tr>
@@ -542,6 +564,16 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
    <th role="columnheader"><button class="sort-button" type="button" data-birthday-sort="anniversaryDate">Datum příštího výročí <span aria-hidden="true">↕</span></button></th>
   </tr></thead><tbody id="birthdayRows"></tbody></table></div>
  </section>
+ <dialog id="birthdaySettingsDialog" class="birthday-settings-dialog" aria-labelledby="birthdaySettingsTitle">
+  <h3 id="birthdaySettingsTitle">Nastavení věkových výročí</h3>
+  <p>Vyberte libovolnou kombinaci věků od 1 do 120 let. Tabulka zobrazí každému členovi nejbližší vybrané výročí.</p>
+  <div id="birthdayMilestones" class="milestone-options"></div>
+  <p id="birthdaySettingsError" class="birthday-settings-error" role="alert" hidden></p>
+  <div class="birthday-settings-actions">
+   <div><button id="birthdaySelectAll" class="secondary" type="button">Vybrat vše</button><button id="birthdaySelectNone" class="secondary" type="button">Zrušit výběr</button></div>
+   <div><button id="birthdaySettingsCancel" class="secondary" type="button">Zrušit</button><button id="birthdaySettingsSave" type="button">Uložit</button></div>
+  </div>
+ </dialog>
  <section id="tab-available-awards" class="panel hidden">
   <h2 class="section-title">Dostupné vyznamenání</h2>
   <div class="controls">
@@ -552,6 +584,35 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
   <div class="tablewrap w3-responsive"><table><thead><tr>
    <th>Evidenční číslo</th><th>Jméno</th><th>Příjmení</th><th>Nárok</th>
   </tr></thead><tbody id="availableAwardRows"></tbody></table></div>
+ </section>
+ <section id="tab-statistics" class="panel hidden">
+  <h2 class="section-title">Statistiky</h2>
+  <div class="statistics-tabs" role="tablist" aria-label="Záložky statistik">
+   <button type="button" class="statistics-tab active" role="tab" aria-selected="true" aria-controls="statistics-general" id="statistics-tab-general" data-statistics-tab="general">Obecné</button>
+   <button type="button" class="statistics-tab" role="tab" aria-selected="false" aria-controls="statistics-age" id="statistics-tab-age" data-statistics-tab="age">Věk</button>
+   <button type="button" class="statistics-tab" role="tab" aria-selected="false" aria-controls="statistics-membership" id="statistics-tab-membership" data-statistics-tab="membership">Členství</button>
+   <button type="button" class="statistics-tab" role="tab" aria-selected="false" aria-controls="statistics-awards" id="statistics-tab-awards" data-statistics-tab="awards">Ocenění</button>
+  </div>
+  <div id="statistics-general" class="statistics-tab-panel" role="tabpanel" aria-labelledby="statistics-tab-general">
+   <div class="stats statistics-grid">
+    <div class="stat"><b id="statisticsMemberCount">0</b><span>Počet členů</span></div>
+    <div class="stat"><b id="statisticsAverageAge">—</b><span>Průměrný věk</span></div>
+    <div class="stat"><b id="statisticsAverageMembership">—</b><span>Průměrná délka členství</span></div>
+    <div class="stat"><b id="statisticsAverageAwards">—</b><span>Průměrný počet ocenění</span></div>
+   </div>
+  </div>
+  <div id="statistics-age" class="statistics-tab-panel hidden" role="tabpanel" aria-labelledby="statistics-tab-age">
+   <p class="muted">Rozdělení členů podle věku po 10 letech. Členové s chybějícím datem narození nejsou zahrnuti.</p>
+   <div id="statisticsAgeHistogram" class="histogram"></div>
+  </div>
+  <div id="statistics-membership" class="statistics-tab-panel hidden" role="tabpanel" aria-labelledby="statistics-tab-membership">
+   <p class="muted">Rozdělení členů podle délky členství po 10 letech. Členové s chybějícím datem vstupu nejsou zahrnuti.</p>
+   <div id="statisticsMembershipHistogram" class="histogram"></div>
+  </div>
+  <div id="statistics-awards" class="statistics-tab-panel hidden" role="tabpanel" aria-labelledby="statistics-tab-awards">
+   <p class="muted">Rozdělení členů podle počtu udělených ocenění.</p>
+   <div id="statisticsAwardsHistogram" class="histogram"></div>
+  </div>
  </section>
  <section id="tab-rules" class="panel hidden"><h2 class="section-title">Vyznamenání a předpoklady</h2><p class="muted rules-introduction">Pravidla jsou přepsána z dodaného statutu. Kde statut vyžaduje zásluhy, aktivní práci, mimořádný čin nebo rozhodnutí orgánu. Pokud nelze nárok určit pouze z exportu tak aplikace označí případ k ručnímu posouzení.</p><div id="rulesList" class="rulegrid"></div></section>
  <section id="tab-award-tree" class="panel hidden"><h2 class="section-title">Strom vyznamenání</h2><p class="award-tree-intro">Vyznamenání jsou zařazena podle úrovně udělování. Kliknutím na položku rozbalíte její popis a podmínky přímo ve stromu.</p><div class="award-tree-viewport"><svg id="awardTree" viewBox="0 0 940 1346" role="group" aria-label="Strom vyznamenání podle úrovně udělování"></svg></div></section>
@@ -607,7 +668,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
     </li>
   </ul>
  <h3>Ochrana osobních údajů</h3>
- <p><b>Údaje zůstávají v tomto prohlížeči.</b> Aplikace je zpracovává přímo na vašem zařízení a neodesílá importovaný soubor na server. Po načtení se data ukládají do úložiště prohlížeče (Local Storage), aby byla dostupná i při příštím otevření na stejném zařízení a ve stejném profilu prohlížeče.</p>
+ <p><b>Údaje zůstávají v tomto prohlížeči.</b> Aplikace je zpracovává přímo na vašem zařízení a neodesílá importovaný soubor na server. Volba „Uložit importované údaje do tohoto prohlížeče“ určuje, zda se import uloží do úložiště prohlížeče (Local Storage) a bude dostupný i při příštím otevření. Volba je při načtení stránky standardně zapnutá.</p>
  <p>Export může obsahovat citlivé osobní údaje. Používejte pouze soubory, k jejichž zpracování máte oprávnění. Na sdíleném nebo veřejném počítači data nenačítejte; lidé s přístupem k vašemu profilu prohlížeče mohou mít přístup i k uloženým údajům. Při smazání dat webu v prohlížeči se uložený export odstraní.</p>
  <h3>Funguje i offline</h3>
  <p>Aplikace nepotřebuje internetové připojení ani server. Pokud máte staženou aplikaci a soubor s exportem členů, můžete ji používat i bez připojení k internetu.</p>
@@ -625,7 +686,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 </section>
 <section id="tab-clear-data" class="panel hidden">
  <h2 class="section-title">Vymazat údaje</h2>
- <p>Importované údaje jsou uložené v Local Storage tohoto prohlížeče, aby byly dostupné i při příštím otevření aplikace. Jejich smazáním se odstraní uložený export z tohoto zařízení a aplikace ho přestane zobrazovat. Původní soubor exportu se nemění; pro další práci bude potřeba ho znovu importovat.</p>
+ <p>Pokud při importu ponecháte zapnutou volbu ukládání, importované údaje se uloží v Local Storage tohoto prohlížeče, aby byly dostupné i při příštím otevření aplikace. Jejich smazáním se odstraní uložený export z tohoto zařízení a aplikace ho přestane zobrazovat. Původní soubor exportu se nemění; pro další práci bude potřeba ho znovu importovat.</p>
  <p class="notice">Smazání se týká pouze údajů této aplikace v tomto prohlížeči. Ostatní uložená data prohlížeče zůstanou beze změny.</p>
  <button id="clearDataBtn" class="secondary" type="button" disabled>Smazat uložené údaje</button>
 </section>
@@ -663,6 +724,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
  *   { type:'waitingPeriod', awardId:'zpp', years:5 }        - předchozí ocenění + čekací doba
  *   { type:'age', years:28 }                                - minimální věk
  *   { type:'membershipYears', years:10 }                    - minimální délka členství
+ *   { type:'loyaltyMilestone' }                             - vyšší ocenění za věrnost nesmí být uděleno
  *   { type:'manualReview', reason:'...' }                   - položka bez exportních dat k ručnímu posouzení
  *
  * Podmínky lze libovolně kombinovat. Při chybě předpokladu je stav blocked,
@@ -800,6 +862,7 @@ const AWARD_DEFINITIONS = [
   },
   {
     id: 'loyal10',
+    loyaltyYears: 10,
     name: 'Medaile Za věrnost (první udělení)',
     cat: 'Medaile',
     col: ['Medaile Za věrnost 10 let'],
@@ -812,11 +875,13 @@ const AWARD_DEFINITIONS = [
     icon: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFoAAAAfCAYAAABnPdrdAAAABmJLR0QA/wD/AP+gvaeTAAAEYklEQVRogc3au27bVhjA8b/IQ1IiZVEX25FjO24Np0GGwF2KokOBPkafolP7CN36CkWBPkTnAh26ZDHSuI0Tp5Xku3WxJEq8iJcOaYachCi3wz+g5Zt+EoRDkZ8qP/9+lB3acLKI+favKWXt899+4euffnhn9senX/DjN98rEv1/3+3X+bJl0Q8SxP2DT3jSscAHZ001Lb/NwSkPpdmsuY7z2VcqOIX6eAeeuFALQdycDTgZpfQCiM5U0/KbjK7pSbOrpUfUO1HiKdJ5ACdr0I9AdO512WsZzH0wEtW0/BrNDlvS7KpqY2ztKfEUaXMb9lyIQxDT8YjLIGMYQDxUTctvMZ8i8+6igHh4qcRTpLGAyyXcRiCcRoOOK3B90GeqaflVbQdXmtWFie52lHiK1GhDpwHTEEToB3g6+AGkS9W0/FZRiMwLk5h06SnxFMlfgKfBMgKh6RqGoSMSqBiqaflpmo7M0zWNilFetBBgGCAyEJqmoWkaFQ2oqKblV6lU3uNVgDfwclbRQPvvJVZRhO9DGEAaqqblF8crZF6UpqShr8RTpCgA34AgAlFzHJpNgzUf9BLfsFhVG5lnC4G+1lTiKZLjQrMBjRDEbDLhOswYBRCPVNPyW3ozZN4sColH10o8Rboz4NqHYQSivXmP3ZbB1AdjpZqWX91t0ZVmF1YNo7urxFOkjW3YdSEKQdyen3E6ThmU/BZ8Nr5lIM1ugiXR4FSJp0iXEZy+vQXv7n3E445F7INlqqbl19rYYl+aTew61v5jJZ4i7e7AYxeMEMT561ccncW8DCEo8Td6eDXghTTrezOCF0dKPEV6fQdHdRhEILb3DzjsWGg+VB3VtPzWnz/lkTTz6g2qjw6VeIq0vwOHLjghiMve3xxfp5wGEJb4Gz2+vUA+jc8Xc8LTYyWeIvU9OH57Rm9u7/KwbRL6YOqqafk12/eQH4iObAdzT14HlKf72/DQBS0EMb65pjdPuQhgdaGalt98OkLmDQOf1YW8DihPNyn07uA8AtFot9lqGox9EIFqWn523WVDmjXNKmJDXgeUp3YXthrghyCW8znjFKYBJOXdzRL6C2TeIo5IpmMlniLNbRjHcBeBsKpVHEenpoNWU03LT5gWMs/SBFqtvD+VqjY4DtgCRBLHxHFGEkNW4p1hlqbIvCRLyZJYiadISQxxDHECIk0zkiQhSeC9d1Ki0g980CkZb+DlLE3e8NIEhFm1sG1BTSv30WEY5geODh2tZivxFMmywbahqoNYeh6TNGNW8othEHzoYrgimU6UeIrk2TBJYBaBaLRadFsmQx9EiZezTt1lXZq5ZhWxLj88LU+tTei6sAhBTG5u6M9TrgJYlfcvEsynY2TeKPBZXfaVeIp0m0F/ChcRiI3tHQ7aJr4PZomXs257kwfSbFizMR8cKPEU6f4OHLhACOLs1cvsmU3lZBln3p+TVDUur+E/J5WXmv7Oyrs/m2Te019La+6NG9rztlUZBEn2L75VvO6JJLuIAAAAAElFTkSuQmCC',
     conditions: [
       { type: 'age', years: 15 },
-      { type: 'membershipYears', years: 10 }
+      { type: 'membershipYears', years: 10 },
+      { type: 'loyaltyMilestone' }
     ]
   },
   {
     id: 'loyal20',
+    loyaltyYears: 20,
     name: 'Stužka Za věrnost - 20 let',
     cat: 'Stužky a prapory',
     col: ['Stužka za věrnost 20 let'],
@@ -828,11 +893,13 @@ const AWARD_DEFINITIONS = [
     ],
     icon: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFoAAAAfCAYAAABnPdrdAAAABmJLR0QA/wD/AP+gvaeTAAAFaklEQVRogc2aS2/bVgJGD8lLURQtUY/YsWO7nnqcBkFbZDXLAgN0VaB/opi/MF1N/0Q7uy67aReznnVWU7TIYoLMJI1TJ5Efsi1Zb0p8iI9ZsAFKXgyaTXF1AG8OzuITIFyapLRvvn+cPajB8SLmrz9NWQc+/ud3fPqPrwvux48+4dvPPi+4D/79L/7y1RcF9/qP7/Pl3/7+u298Gz4/3OCjlsVpkCDuHL3Hhx0LfHDqqqfl3H7yA3dL7vzWDs6f/lxwHW8mddlGQ+pU8e4efOiCHYLon59xPEzpBhCdq56WMxzf0C25gTcl6h4X3GzQk7pe6EudKi4COK7DaQSic3ubg5bJ3AczUT0tx6232Cm5lr2BuXNQcE5rU+oWFUvqVLG1CwcuxCGI6WjIZZBxE0B8o3pajreYUZ4yC5fEN5cF58/GUjdaraROFSMBl0sYRCCcRoOOK3B9MGaqp+XYtoNbck6liuF2Cs5y6lJXN4TUqaLRhk4DpiGI0A/wDPADSJeqp+WsopDylDBekS69YhcGUhekidSpwl+Ap8MyAqEbOqZpIBLQTNXTcnTDoDzF0HQ00/zNTmia1KlCCDBNEBkIXdfRdR1NBzTV03I0TZOmaJpGPvLXTpc75E4Vmg76L39iFUX4PoQBpKHqaTlxvKI8ZZXEpKFfcMkqkrooS6VOFVEAvglBBMJ2HJpNk7oPxprcsFiWTXmKbVYw6s2Cq9iO1DmGIXWqcFxoNqARgpiNx1yHGcMA4qHqaTmLxZzylHkYEA+vC86fT6RuEq+kThUTE659uIlAtLdus98ymfpgrlRPy2nUm2yXXMt2MLf3C85p3ZK6uWlJnSo2d2HfhSgEMbg452SUcrZGt+CT6ZCzkhssZkRnJwU3H1xJ3VUYSJ0qLiM4eXMLvn3wB+53LGIfrIrqaTmd9haHJdetN7EO7xec230hdXHVljpV7O/BfRfMEMTFy595fB7zIoRgTb7R/cElz0vuYjoieP644MYXr6Su6y+kThUvJ/B4A84iELuHRzzoWOg+VB3V03K2Nne4V3I9t0313oOCa/W6UqfZjtSp4nAPHrjghCAuu694ep1yEkC4Jt/om2Gf8il7NZ8QnjwtuOnVmdSdBb7UqeLUg6dvzuit3X3utiuEPlQM1dNy2q0O5Qedr5wGlYPiY/76q+dSF1lVqVPFnV2464Ieghj1r+nOU3oBrHqqp+VMZxPKU0a+x6pXfMy/GPWlrh+FUqeKfgrdCVxEIBrtNjtNk5EPIlA9LWfDqbNZcm61htgsPua33ZbUTcyK1KmivQ07DfBDEMv5nFEK0wCS9Xg3ix/4lKcsopBkOiq4cOFJnZfEUqeKeQ1GMUwiEFa1iuMY2AbotuppOaZpUp5iGQLdLv5bJKyq1FV1XepUUa2B40BNgEjimDjOSGLI1uSdYZamlKckWUaWxMUuSd6qU0USQxxDnIBI04wkSUgSkFYrIs0yaUqWpeQji67cpVkmdapIk3xKmoCoVC1qNYGtr9HRIeSjwzQEul0rOMO05CNGN6ROFVYNajWoGiCWnsc4zZit0cUwCOWLob+KSKbjgov8/3cxHLMOeDUYJzCLQDRaLbZbFW58EGvyctap1blVcnXLRtwqPhS1602pm5im1KmitQXbLixCEON+n9N5ylUAq/X4OQSz+YTylLHvsbo8LbjF+EbqBlEkdaoYZHA6hV4EYnN3j6N2Bd+Hypq8nG01O7xTci+dBpV3jgqu/vKZ1IVWVepUcWcPjlwgBHH+84vsSQ3teBln3rNxqnocwHXvtfZCNwqvss/Hg9R79DD7tRue/EfqXi/nmffo4Vp8ju6oof+3bWlnQZL9D9iWZjH+pf80AAAAAElFTkSuQmCC',
     conditions: [
-        { type: 'membershipYears', years: 20 }
+        { type: 'membershipYears', years: 20 },
+        { type: 'loyaltyMilestone' }
     ]
   },
   {
     id: 'loyal30',
+    loyaltyYears: 30,
     name: 'Stužka Za věrnost - 30 let',
     cat: 'Stužky a prapory',
     col: ['Stužka za věrnost 30 let'],
@@ -844,11 +911,13 @@ const AWARD_DEFINITIONS = [
     ],
     icon: 'data:image/png;base64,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',
     conditions: [
-        { type: 'membershipYears', years: 30 }
+        { type: 'membershipYears', years: 30 },
+        { type: 'loyaltyMilestone' }
     ]
   },
   {
     id: 'loyal40',
+    loyaltyYears: 40,
     name: 'Stužka Za věrnost - 40 let',
     cat: 'Stužky a prapory',
     col: ['Stužka za věrnost 40 let'],
@@ -860,11 +929,13 @@ const AWARD_DEFINITIONS = [
     ],
     icon: 'data:image/png;base64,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',
     conditions: [
-        { type: 'membershipYears', years: 40 }
+        { type: 'membershipYears', years: 40 },
+        { type: 'loyaltyMilestone' }
     ]
   },
   {
     id: 'loyal50',
+    loyaltyYears: 50,
     name: 'Stužka Za věrnost - 50 let',
     cat: 'Stužky a prapory',
     col: ['Stužka za věrnost 50 let'],
@@ -876,11 +947,13 @@ const AWARD_DEFINITIONS = [
     ],
     icon: 'data:image/png;base64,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',
     conditions: [
-        { type: 'membershipYears', years: 50 }
+        { type: 'membershipYears', years: 50 },
+        { type: 'loyaltyMilestone' }
     ]
   },
   {
     id: 'loyal60',
+    loyaltyYears: 60,
     name: 'Stužka Za věrnost - 60 let',
     cat: 'Stužky a prapory',
     col: ['Stužka za věrnost 60 let'],
@@ -892,11 +965,13 @@ const AWARD_DEFINITIONS = [
     ],
     icon: 'data:image/png;base64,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',
     conditions: [
-        { type: 'membershipYears', years: 60 }
+        { type: 'membershipYears', years: 60 },
+        { type: 'loyaltyMilestone' }
     ]
   },
   {
     id: 'loyal70',
+    loyaltyYears: 70,
     name: 'Stužka Za věrnost - 70 let',
     cat: 'Stužky a prapory',
     col: ['Stužka za věrnost 70 let'],
@@ -908,11 +983,13 @@ const AWARD_DEFINITIONS = [
     ],
     icon: 'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2227%22%20r%3D%2215%22%20fill%3D%22%23fff%22%20stroke%3D%22%23b7791f%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22m32%2017%203%207h7l-6%205%202%207-6-4-6%204%202-7-6-5h7z%22%20fill%3D%22%23b7791f%22%2F%3E%3Cpath%20d%3D%22m22%2039-4%2017%2014-7%2014%207-4-17%22%20fill%3D%22%23b7791f%22%2F%3E%3C%2Fsvg%3E',
     conditions: [
-        { type: 'membershipYears', years: 70 }
+        { type: 'membershipYears', years: 70 },
+        { type: 'loyaltyMilestone' }
     ]
   },
   {
     id: 'loyal80',
+    loyaltyYears: 80,
     name: 'Stužka Za věrnost - 80 let',
     cat: 'Stužky a prapory',
     col: ['Stužka za věrnost 80 let'],
@@ -924,7 +1001,8 @@ const AWARD_DEFINITIONS = [
     ],
     icon: 'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2227%22%20r%3D%2215%22%20fill%3D%22%23fff%22%20stroke%3D%22%23b7791f%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22m32%2017%203%207h7l-6%205%202%207-6-4-6%204%202-7-6-5h7z%22%20fill%3D%22%23b7791f%22%2F%3E%3Cpath%20d%3D%22m22%2039-4%2017%2014-7%2014%207-4-17%22%20fill%3D%22%23b7791f%22%2F%3E%3C%2Fsvg%3E',
     conditions: [
-        { type: 'membershipYears', years: 80 }
+        { type: 'membershipYears', years: 80 },
+        { type: 'loyaltyMilestone' }
     ]
   },
   {
@@ -1127,10 +1205,11 @@ const AWARD_DEFINITIONS = [
 
 // Backward-compatible short name used by the page's existing rendering and export code.
 const AWARDS = AWARD_DEFINITIONS;
-const BIRTHDAY_MILESTONE_OPTIONS = [40,45,50,55,60,65,70,75,80,85,90,95,100];
 const DEFAULT_BIRTHDAY_MILESTONES = [50,60,70,80,90,100];
+const BIRTHDAY_MILESTONE_STORAGE_KEY='sdh-vyznamenani-birthday-milestones';
 let members=[],headers=[],rawRows=[],sourceName='';
 const MEMBER_STORAGE_KEY='sdh-vyznamenani-member-data';
+let birthdayMilestones=[...DEFAULT_BIRTHDAY_MILESTONES];
 let memberSort={key:null,direction:'asc'};
 let medalSort={key:null,direction:'asc'};
 let birthdaySort={key:'anniversaryDate',direction:'asc'};
@@ -1222,6 +1301,18 @@ const AWARD_CONDITION_TYPES = {
   evaluate(m, c, ctx){
    return ctx.checkService(c.years);
   }
+ },
+ loyaltyMilestone: {
+  label: 'Vyšší ocenění za věrnost',
+  evaluate(m, c, ctx){
+   const higherAwards=AWARDS.filter(a=>a.loyaltyYears>ctx.award.loyaltyYears&&already(m,a));
+   if(!higherAwards.length)return true;
+   const highestAward=higherAwards.reduce((highest,award)=>award.loyaltyYears>highest.loyaltyYears?award:highest);
+   const year=awardYear(m,highestAward);
+   ctx.missingCount++;
+   ctx.reasons.push('Vyšší ocenění za '+highestAward.loyaltyYears+' let členství už bylo uděleno'+(year?' v roce '+year:'')+'.');
+   return false;
+  }
  }
 };
 
@@ -1264,16 +1355,22 @@ function result(m,a,includeConditions=false){
  if(awarded)return {status:'awarded',label:'Již uděleno',reasons:['V exportu je zaznamenán rok '+awardedYear+'.'],conditions:conditionResults};
  return {status,label:{eligible:'Možný nárok',near:'Příští rok',blocked:'Chybí předpoklad',review:'Ruční posouzení',awarded:'Již uděleno'}[status],reasons,...(includeConditions?{conditions:conditionResults}:{})}
 }
+function availableAwardsForMember(m){
+ const available=AWARDS.flatMap(award=>{
+  if(already(m,award))return [];
+  const status=result(m,award).status;
+  return status==='eligible'||status==='near'?[{award,status}]:[];
+ });
+ const loyaltyAwards=available.filter(({award})=>award.loyaltyYears);
+ const highestLoyaltyYears=loyaltyAwards.reduce((highest,{award})=>Math.max(highest,award.loyaltyYears),0);
+ return available.filter(({award})=>!award.loyaltyYears||award.loyaltyYears===highestLoyaltyYears);
+}
 function buildMedalData(){
  return members.map((m,index)=>{
-  let counts={awarded:0,eligible:0,near:0};
-  AWARDS.forEach(a=>{
-   if(already(m,a))counts.awarded++;
-   else{
-    const status=result(m,a).status;
-    if(status==='eligible')counts.eligible++;
-    else if(status==='near')counts.near++;
-   }
+  let counts={awarded:AWARDS.filter(a=>already(m,a)).length,eligible:0,near:0};
+  availableAwardsForMember(m).forEach(({status})=>{
+   if(status==='eligible')counts.eligible++;
+   else counts.near++;
   });
   return {m,index,counts,searchText:norm([m.evidenceNumber,m.lastName,m.firstName,m.name].join(' '))};
  });
@@ -1302,7 +1399,9 @@ function load(h,rows,name,saveToStorage=true){
  renderAll();$('dataReportPanel').classList.remove('hidden');
  setMsg(storageError
   ?'Načteno '+members.length+' členů ze souboru '+name+', ale data se nepodařilo uložit do Local Storage: '+storageError.message
-  :'Načteno '+members.length+' členů ze souboru '+name+'. Výpočty používají ročníky ocenění a aktuální rok v počítači.',
+  :!saveToStorage
+   ?'Načteno '+members.length+' členů ze souboru '+name+'. Data nebyla uložena do Local Storage; po zavření stránky nebudou dostupná. Výpočty používají ročníky ocenění a aktuální rok v počítači.'
+   :'Načteno '+members.length+' členů ze souboru '+name+'. Výpočty používají ročníky ocenění a aktuální rok v počítači.',
   !!storageError);
  updateClearDataAvailability();
  setActiveTab('import');
@@ -1330,8 +1429,62 @@ function loadSavedData(){
   setMsg('Chyba při načítání uložených dat: '+err.message,true);
  }
 }
-$('file').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let t=await f.text();let parsed;if(/^\s*<\?xml|<Workbook/i.test(t))parsed=parseSpreadsheet(t);else parsed=parseCSV(t);load(parsed.headers,parsed.rows,f.name)}catch(err){setMsg('Chyba při načítání: '+err.message,true)}});
-function renderAll(){renderMembers();renderMedals();renderBirthdays();renderAvailableAwards();renderRules();renderData();renderSummaryFooter()}
+$('file').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let t=await f.text();let parsed;if(/^\s*<\?xml|<Workbook/i.test(t))parsed=parseSpreadsheet(t);else parsed=parseCSV(t);load(parsed.headers,parsed.rows,f.name,$('saveImportToStorage').checked)}catch(err){setMsg('Chyba při načítání: '+err.message,true)}});
+function average(values){
+ const valid=values.filter(value=>typeof value==='number'&&Number.isFinite(value));
+ return valid.length?valid.reduce((sum,value)=>sum+value,0)/valid.length:null;
+}
+function formatOneDecimal(value){return value===null?'—':value.toFixed(1).replace('.',',')}
+function groupedHistogram(values,binSize,labelFormatter){
+ if(!values.length)return [];
+ const bins=new Map();
+ values.forEach(value=>{
+  const start=Math.floor(value/binSize)*binSize;
+  bins.set(start,(bins.get(start)||0)+1);
+ });
+ return [...bins.entries()].sort((a,b)=>a[0]-b[0]).map(([start,count])=>({
+  label:labelFormatter(start,binSize),
+  count
+ }));
+}
+function exactHistogram(values){
+ if(!values.length)return [];
+ const bins=new Map();
+ values.forEach(value=>bins.set(value,(bins.get(value)||0)+1));
+ return [...bins.entries()].sort((a,b)=>a[0]-b[0]).map(([value,count])=>({
+  label:String(value),
+  count
+ }));
+}
+function renderHistogram(containerId,bins){
+ const container=$(containerId);
+ if(!bins.length){
+  container.innerHTML='<p class="histogram-empty">Pro histogram nejsou k dispozici žádná data.</p>';
+  return;
+ }
+ const maxCount=Math.max(...bins.map(bin=>bin.count),1);
+ container.innerHTML=bins.map(bin=>{
+  const height=Math.round((bin.count/maxCount)*180);
+  return `<div class="histogram-column" title="${esc(bin.label)}: ${bin.count}">
+   <span class="histogram-count">${bin.count}</span>
+   <div class="histogram-bar" style="height:${height}px" aria-hidden="true"></div>
+   <span class="histogram-label">${esc(bin.label)}</span>
+  </div>`;
+ }).join('');
+}
+function renderStatistics(){
+ const ages=members.map(member=>ageAt(member)).filter(value=>value!==null&&value>=0);
+ const membershipLengths=members.map(member=>completedMembershipYears(member)).filter(value=>value!==null&&value>=0);
+ const awardCounts=members.map(member=>AWARDS.filter(award=>already(member,award)).length);
+ $('statisticsMemberCount').textContent=String(members.length);
+ $('statisticsAverageAge').textContent=formatOneDecimal(average(ages));
+ $('statisticsAverageMembership').textContent=formatOneDecimal(average(membershipLengths));
+ $('statisticsAverageAwards').textContent=formatOneDecimal(average(awardCounts));
+ renderHistogram('statisticsAgeHistogram',groupedHistogram(ages,10,(start,size)=>`${start}–${start+size-1}`));
+ renderHistogram('statisticsMembershipHistogram',groupedHistogram(membershipLengths,10,(start,size)=>`${start}–${start+size-1}`));
+ renderHistogram('statisticsAwardsHistogram',exactHistogram(awardCounts));
+}
+function renderAll(){renderMembers();renderMedals();renderBirthdays();renderAvailableAwards();renderStatistics();renderRules();renderData();renderSummaryFooter()}
 function renderSummaryFooter(){
  const year=new Date().getFullYear();
  const membersEligible=medalData.filter(({counts})=>counts.eligible>0).length;
@@ -1342,10 +1495,11 @@ function renderSummaryFooter(){
  const calendarIcon='<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 2 2 4-4"/></svg>';
  const cakeIcon='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 13h16v7H4zM3 13a3 3 0 0 1 6 0 3 3 0 0 1 6 0 3 3 0 0 1 6 0M8 9V6m8 3V6M7 20v1m5-1v1m5-1v1"/></svg>';
  const metric=(icon,count,label)=>`<span class="footer-metric" role="img" aria-label="${esc(label)}" title="${esc(label)}">${icon}<b aria-hidden="true">${count}</b></span>`;
+ const selectedAges=birthdayMilestones.length?[...birthdayMilestones].sort((a,b)=>a-b).join(', '):'žádná';
  const birthdayYears=[year,nextYear].map(targetYear=>{
-  const milestoneBirthYears=DEFAULT_BIRTHDAY_MILESTONES.map(age=>targetYear-age);
+  const milestoneBirthYears=birthdayMilestones.map(age=>targetYear-age);
   const total=members.filter(({birth})=>birth&&!birth.year&&milestoneBirthYears.includes(birth.getFullYear())).length;
-  const label=`Součet členů s výročími 50, 60, 70, 80, 90 a 100 let v roce ${targetYear}: ${total}`;
+  const label=`Součet členů s výročími ${selectedAges} let v roce ${targetYear}: ${total}`;
   return `<span class="footer-year" role="img" aria-label="${esc(label)}" title="${esc(label)}"><span class="footer-year-label" aria-hidden="true">${targetYear}</span><span class="footer-birthday" aria-hidden="true">${cakeIcon}<b>${total}</b></span></span>`;
  }).join('');
  $('summaryFooterStats').innerHTML=
@@ -1355,7 +1509,7 @@ function renderSummaryFooter(){
   birthdayYears;
 }
 function renderBirthdays(){
- const milestones=[...document.querySelectorAll('#birthdayMilestones input:checked')].map(input=>Number(input.value));
+ const milestones=birthdayMilestones;
  const q=norm($('birthdaySearch').value);
  let rows=members.map((m,index)=>{
   const milestone=nextBirthdayMilestone(m,milestones);
@@ -1392,10 +1546,28 @@ function renderBirthdays(){
   button.querySelector('span').textContent=active?(birthdaySort.direction==='asc'?'▲':'▼'):'↕';
  });
  $('birthdayRows').innerHTML=rows.map(({m,milestone,age})=>`<tr><td>${memberLink(m,m.evidenceNumber||'—','birthdays')}</td><td>${esc(m.firstName||'—')}</td><td>${esc(m.lastName||'—')}</td><td>${esc(fmtDate(m.birth))}</td><td>${age??'—'}</td><td>${milestone?.age??'—'}</td><td>${milestone?esc(fmtDate(milestone.date)):'—'}</td></tr>`).join('')||'<tr><td colspan="7">Žádní členové neodpovídají hledání.</td></tr>';
- $('birthdaySummary').textContent=rows.length+' členů ve filtru · vybraná výročí: '+(milestones.length?milestones.sort((a,b)=>a-b).join(', '):'žádná');
+ $('birthdaySummary').textContent=rows.length+' členů ve filtru · vybraná výročí: '+(milestones.length?[...milestones].sort((a,b)=>a-b).join(', '):'žádná');
+ $('birthdayMilestoneSummary').textContent=milestones.length+' '+(milestones.length===1?'výročí vybráno':'výročí vybrána');
 }
 function renderBirthdayMilestoneOptions(){
- $('birthdayMilestones').innerHTML=BIRTHDAY_MILESTONE_OPTIONS.map(years=>`<label><input type="checkbox" value="${years}"${DEFAULT_BIRTHDAY_MILESTONES.includes(years)?' checked':''}> ${years} let</label>`).join('');
+ $('birthdayMilestones').innerHTML=Array.from({length:120},(_,index)=>{
+  const years=index+1;
+  return `<label><input type="checkbox" value="${years}"${birthdayMilestones.includes(years)?' checked':''}> ${years} let</label>`;
+ }).join('');
+}
+function loadBirthdayMilestones(){
+ try{
+  const stored=localStorage.getItem(BIRTHDAY_MILESTONE_STORAGE_KEY);
+  if(stored===null)return;
+  const saved=JSON.parse(stored);
+  if(!Array.isArray(saved)||!saved.every(years=>Number.isInteger(years)&&years>=1&&years<=150)){
+   setMsg('Uložené nastavení věkových výročí má neplatný formát. Používají se výchozí hodnoty.',true);
+   return;
+  }
+  birthdayMilestones=[...new Set(saved.filter(years=>years<=120))].sort((a,b)=>a-b);
+ }catch(err){
+  setMsg('Chyba při načítání nastavení věkových výročí: '+err.message,true);
+ }
 }
 function renderMembers(){
  let q=norm($('memberSearch').value);
@@ -1453,14 +1625,14 @@ function renderMedals(){
  $('medalRows').innerHTML=rows.map(({m,counts})=>`<tr><td>${memberLink(m,m.evidenceNumber||'—','medals')}</td><td>${esc(m.lastName||'—')}</td><td>${esc(m.firstName||'—')}</td><td>${counts.awarded}</td><td>${counts.eligible}</td><td>${counts.near}</td></tr>`).join('')||'<tr><td colspan="6">Žádní členové neodpovídají hledání.</td></tr>';
 }
 function availableAwards(){
- return AWARDS.map(award=>{
-  const membersWithEntitlement=members.flatMap((m,index)=>{
-   if(already(m,award))return [];
-   const status=result(m,award).status;
-   return status==='eligible'||status==='near'?[{m,index,status}]:[];
+ const membersByAward=new Map(AWARDS.map(award=>[award.id,[]]));
+ members.forEach((m,index)=>{
+  availableAwardsForMember(m).forEach(({award,status})=>{
+   membersByAward.get(award.id).push({m,index,status});
   });
-  return {award,members:membersWithEntitlement};
- }).filter(({members:awardMembers})=>awardMembers.length>0);
+ });
+ return AWARDS.map(award=>({award,members:membersByAward.get(award.id)}))
+  .filter(({members:awardMembers})=>awardMembers.length>0);
 }
 function renderAvailableAwards(){
  const groups=availableAwards();
@@ -1501,10 +1673,11 @@ function memberAwardCard(m,a){
  return `<article class="member-award"><div class="award-icon-holder"><img class="award-icon" src="${esc(awardIcon(a))}" alt="" loading="lazy" decoding="async">${iconLabel?`<span class="award-icon-label">${esc(iconLabel)}</span>`:''}</div><h4>${esc(a.name)}</h4>${details}</article>`;
 }
 function renderMemberDetails(m){
+ const available=availableAwardsForMember(m);
  const groups=[
   {id:'awarded',title:'Udělená vyznamenání',awards:AWARDS.filter(a=>already(m,a))},
-  {id:'eligible',title:'Dostupná vyznamenání',awards:AWARDS.filter(a=>!already(m,a)&&result(m,a).status==='eligible')},
-  {id:'near',title:'Vyznamenání dostupná příští rok',awards:AWARDS.filter(a=>!already(m,a)&&result(m,a).status==='near')},
+  {id:'eligible',title:'Dostupná vyznamenání',awards:available.filter(({status})=>status==='eligible').map(({award})=>award)},
+  {id:'near',title:'Vyznamenání dostupná příští rok',awards:available.filter(({status})=>status==='near').map(({award})=>award)},
   {id:'unavailable',title:'Nedostupná vyznamenání',awards:AWARDS.filter(a=>!already(m,a)&&['blocked','review'].includes(result(m,a).status))}
  ];
  const field=(label,value)=>`<div><dt>${label}</dt><dd>${esc(value||'—')}</dd></div>`;
@@ -1580,6 +1753,7 @@ document.addEventListener('keydown',event=>{
 function conditionText(c){
  if(c.type==='membershipYears')return 'Členem sboru minimálně '+c.years+' '+yearWord(c.years);
  if(c.type==='age')return 'Věk minimálně '+c.years+' '+yearWord(c.years);
+ if(c.type==='loyaltyMilestone')return 'Nesmí být uděleno vyšší ocenění za věrnost';
  if(c.type==='manualReview')return c.reason||'Ruční posouzení podmínek příslušným orgánem';
  return AWARD_CONDITION_TYPES[c.type]?.label||'Ruční kontrola';
 }
@@ -1830,9 +2004,35 @@ function renderData(){
 function fmtDate(d){return !d?'—':d.year?String(d.year):d.toLocaleDateString('cs-CZ')}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('memberSearch').addEventListener('input',renderMembers);$('medalSearch').addEventListener('input',renderMedals);
+loadBirthdayMilestones();
 renderBirthdayMilestoneOptions();
 $('birthdaySearch').addEventListener('input',renderBirthdays);
-$('birthdayMilestones').addEventListener('change',renderBirthdays);
+$('birthdaySettingsOpen').addEventListener('click',()=>{
+ $('birthdaySettingsError').hidden=true;
+ renderBirthdayMilestoneOptions();
+ $('birthdaySettingsDialog').showModal();
+});
+$('birthdaySelectAll').addEventListener('click',()=>{
+ document.querySelectorAll('#birthdayMilestones input').forEach(input=>input.checked=true);
+});
+$('birthdaySelectNone').addEventListener('click',()=>{
+ document.querySelectorAll('#birthdayMilestones input').forEach(input=>input.checked=false);
+});
+$('birthdaySettingsCancel').addEventListener('click',()=>$('birthdaySettingsDialog').close());
+$('birthdaySettingsSave').addEventListener('click',()=>{
+ const selected=[...document.querySelectorAll('#birthdayMilestones input:checked')].map(input=>Number(input.value));
+ try{
+  localStorage.setItem(BIRTHDAY_MILESTONE_STORAGE_KEY,JSON.stringify(selected));
+ }catch(err){
+  $('birthdaySettingsError').textContent='Nastavení se nepodařilo uložit: '+err.message;
+  $('birthdaySettingsError').hidden=false;
+  return;
+ }
+ birthdayMilestones=selected;
+ $('birthdaySettingsDialog').close();
+ renderBirthdays();
+ renderSummaryFooter();
+});
 $('availableAwardFilter').addEventListener('change',()=>{
  availableAwardFilter=$('availableAwardFilter').value;
  renderAvailableAwards();
@@ -1864,6 +2064,17 @@ document.querySelectorAll('[data-medal-sort]').forEach(button=>button.addEventLi
  let key=button.dataset.medalSort;
  medalSort={key,direction:medalSort.key===key&&medalSort.direction==='asc'?'desc':'asc'};
  renderMedals();
+}));
+document.querySelectorAll('[data-statistics-tab]').forEach(button=>button.addEventListener('click',()=>{
+ const tab=button.dataset.statisticsTab;
+ document.querySelectorAll('[data-statistics-tab]').forEach(tabButton=>{
+  const active=tabButton.dataset.statisticsTab===tab;
+  tabButton.classList.toggle('active',active);
+  tabButton.setAttribute('aria-selected',String(active));
+  tabButton.tabIndex=active?0:-1;
+ });
+ document.querySelectorAll('.statistics-tab-panel').forEach(panel=>panel.classList.add('hidden'));
+ $(`statistics-${tab}`).classList.remove('hidden');
 }));
 function setActiveTab(tab){document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('[id^="tab-"]').forEach(section=>section.classList.toggle('hidden',section.id!=='tab-'+tab));$('workspace').classList.toggle('hidden',tab==='import')}
 function closeMenu(){
