@@ -385,6 +385,17 @@ button,.btn{border:0;border-radius:5px;padding:10px 14px;background:var(--blue);
 button.secondary{background:#e8eef5;color:#23384d;border:1px solid #d5e0e9}button:disabled{opacity:.45;cursor:not-allowed}
 small,.muted{color:var(--muted)}.notice{padding:11px 13px;border-radius:9px;background:#fff8e6;border:1px solid #f4d28b;color:#71420a;font-size:13px;margin-top:12px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.stats.statistics-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.statistics-tabs{display:flex;gap:6px;margin:14px 0 12px;border-bottom:1px solid var(--line)}
+.statistics-tab{border:1px solid transparent;border-bottom:0;border-radius:6px 6px 0 0;background:transparent!important;color:#31485c!important}
+.statistics-tab.active{border-color:var(--line);background:#fff!important;color:#102a43!important}
+.statistics-tab-panel.hidden{display:none!important}
+.histogram{display:flex;align-items:flex-end;gap:8px;min-height:250px;padding:18px 12px 0;border:1px solid var(--line);border-radius:8px;background:#fff;overflow-x:auto}
+.histogram-column{flex:1;min-width:42px;height:210px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center}
+.histogram-bar{width:min(54px,70%);min-height:2px;border-radius:5px 5px 0 0;background:var(--blue);transition:height .2s ease}
+.histogram-count{margin-bottom:5px;font-size:12px;font-weight:700;color:#23384d}
+.histogram-label{width:100%;min-height:36px;padding-top:7px;border-top:1px solid #cfd9e2;font-size:11px;color:var(--muted);line-height:1.25}
+.histogram-empty{align-self:center;margin:auto;color:var(--muted)}
 .stat{background:#fff;border:1px solid var(--line);border-top:3px solid #102a43;border-radius:8px;padding:13px 15px;box-shadow:0 2px 6px #122b440b}.stat:nth-child(2){border-top-color:var(--green)}.stat:nth-child(3){border-top-color:var(--amber)}.stat:nth-child(4){border-top-color:#667482}.stat b{font-size:27px;display:block}.stat span{font-size:12px;color:var(--muted)}
 .tabs{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;box-shadow:0 2px 6px #122b440b}.tabs button{width:100%;text-align:left;background:transparent;color:#31485c;padding:11px 12px}.tabs button:hover{background:#e8eef5;color:#23384d}.tabs button.active{background:#102a43;color:#fff}.tabs button:disabled{opacity:.55;cursor:not-allowed}
 @media(min-width:721px){.tabs{position:fixed;top:116px;left:max(18px,calc(50vw - 582px));width:190px}}
@@ -460,7 +471,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 .footer-birthday svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .footer-birthday-age{font-size:10px;color:#d8e4ef}
 .footer-birthday b{font-size:13px}
-@media(max-width:720px){body{padding-top:56px}.mobile-topbar{position:fixed;inset:0 0 auto;z-index:1001;min-height:56px;display:flex;align-items:center;gap:10px;padding:6px 12px;background:#102a43;color:#fff;box-shadow:0 2px 6px #081c2c33}.mobile-logo{flex:none;width:40px;height:40px;object-fit:contain;border-radius:4px}.mobile-topbar-title{flex:1;min-width:0;font-size:11px;line-height:1.2}.menu-toggle{flex:none;width:40px;height:40px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0;border:1px solid #ffffff66;border-radius:5px;background:transparent;color:#fff}.menu-toggle span{display:block;width:19px;height:2px;background:currentColor}header{display:none}.app-layout{grid-template-columns:1fr;gap:12px}.tabs{display:none;position:fixed;top:56px;left:0;right:0;z-index:1000;flex-direction:column;flex-wrap:nowrap;gap:4px;border-radius:0 0 8px 8px}.tabs.is-open{display:flex}.content{grid-column:1}.tabs button{width:100%;flex:none;text-align:left;padding:11px 12px}.stats{grid-template-columns:repeat(2,1fr)}.data-check-lists{grid-template-columns:1fr}.rulegrid{grid-template-columns:1fr}}
+@media(max-width:720px){body{padding-top:56px}.mobile-topbar{position:fixed;inset:0 0 auto;z-index:1001;min-height:56px;display:flex;align-items:center;gap:10px;padding:6px 12px;background:#102a43;color:#fff;box-shadow:0 2px 6px #081c2c33}.mobile-logo{flex:none;width:40px;height:40px;object-fit:contain;border-radius:4px}.mobile-topbar-title{flex:1;min-width:0;font-size:11px;line-height:1.2}.menu-toggle{flex:none;width:40px;height:40px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0;border:1px solid #ffffff66;border-radius:5px;background:transparent;color:#fff}.menu-toggle span{display:block;width:19px;height:2px;background:currentColor}header{display:none}.app-layout{grid-template-columns:1fr;gap:12px}.tabs{display:none;position:fixed;top:56px;left:0;right:0;z-index:1000;flex-direction:column;flex-wrap:nowrap;gap:4px;border-radius:0 0 8px 8px}.tabs.is-open{display:flex}.content{grid-column:1}.tabs button{width:100%;flex:none;text-align:left;padding:11px 12px}.stats,.stats.statistics-grid{grid-template-columns:repeat(2,1fr)}.data-check-lists{grid-template-columns:1fr}.rulegrid{grid-template-columns:1fr}}
 @media(max-width:720px){body{padding-bottom:66px}.summary-footer-inner{min-height:58px;padding-inline:9px;gap:8px}.footer-metric{min-width:68px}.footer-year{gap:5px;padding-left:7px}.footer-birthday{min-width:34px}}
 @media(max-width:600px){.member-detail-overlay{padding:8px}.member-detail-dialog{grid-template-columns:34px minmax(0,1fr) 34px;gap:4px}.member-detail-main{max-height:calc(100vh - 16px);padding:14px}.member-detail-nav{width:34px;height:50px;font-size:25px}.member-detail-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.milestone-options{grid-template-columns:repeat(3,minmax(0,1fr))}.birthday-settings-actions{align-items:flex-start;flex-direction:column}.birthday-settings-actions>div{width:100%}.birthday-settings-actions button{flex:1}}
@@ -498,6 +509,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
   <button type="button" data-tab="medals" data-requires-data disabled>Vyznamenání</button>
   <button type="button" data-tab="birthdays" data-requires-data disabled>Narozeniny</button>
   <button type="button" data-tab="available-awards" data-requires-data disabled>Dostupné vyznamenání</button>
+  <button type="button" data-tab="statistics" data-requires-data disabled>Statistiky</button>
   <button type="button" data-tab="rules">Seznam vyznamenání</button>
   <button type="button" data-tab="award-tree">Strom vyznamenání</button>
   <button class="active" type="button" data-tab="import">Import</button>
@@ -572,6 +584,35 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
   <div class="tablewrap w3-responsive"><table><thead><tr>
    <th>Evidenční číslo</th><th>Jméno</th><th>Příjmení</th><th>Nárok</th>
   </tr></thead><tbody id="availableAwardRows"></tbody></table></div>
+ </section>
+ <section id="tab-statistics" class="panel hidden">
+  <h2 class="section-title">Statistiky</h2>
+  <div class="statistics-tabs" role="tablist" aria-label="Záložky statistik">
+   <button type="button" class="statistics-tab active" role="tab" aria-selected="true" aria-controls="statistics-general" id="statistics-tab-general" data-statistics-tab="general">Obecné</button>
+   <button type="button" class="statistics-tab" role="tab" aria-selected="false" aria-controls="statistics-age" id="statistics-tab-age" data-statistics-tab="age">Věk</button>
+   <button type="button" class="statistics-tab" role="tab" aria-selected="false" aria-controls="statistics-membership" id="statistics-tab-membership" data-statistics-tab="membership">Členství</button>
+   <button type="button" class="statistics-tab" role="tab" aria-selected="false" aria-controls="statistics-awards" id="statistics-tab-awards" data-statistics-tab="awards">Ocenění</button>
+  </div>
+  <div id="statistics-general" class="statistics-tab-panel" role="tabpanel" aria-labelledby="statistics-tab-general">
+   <div class="stats statistics-grid">
+    <div class="stat"><b id="statisticsMemberCount">0</b><span>Počet členů</span></div>
+    <div class="stat"><b id="statisticsAverageAge">—</b><span>Průměrný věk</span></div>
+    <div class="stat"><b id="statisticsAverageMembership">—</b><span>Průměrná délka členství</span></div>
+    <div class="stat"><b id="statisticsAverageAwards">—</b><span>Průměrný počet ocenění</span></div>
+   </div>
+  </div>
+  <div id="statistics-age" class="statistics-tab-panel hidden" role="tabpanel" aria-labelledby="statistics-tab-age">
+   <p class="muted">Rozdělení členů podle věku po 10 letech. Členové s chybějícím datem narození nejsou zahrnuti.</p>
+   <div id="statisticsAgeHistogram" class="histogram"></div>
+  </div>
+  <div id="statistics-membership" class="statistics-tab-panel hidden" role="tabpanel" aria-labelledby="statistics-tab-membership">
+   <p class="muted">Rozdělení členů podle délky členství po 10 letech. Členové s chybějícím datem vstupu nejsou zahrnuti.</p>
+   <div id="statisticsMembershipHistogram" class="histogram"></div>
+  </div>
+  <div id="statistics-awards" class="statistics-tab-panel hidden" role="tabpanel" aria-labelledby="statistics-tab-awards">
+   <p class="muted">Rozdělení členů podle počtu udělených ocenění.</p>
+   <div id="statisticsAwardsHistogram" class="histogram"></div>
+  </div>
  </section>
  <section id="tab-rules" class="panel hidden"><h2 class="section-title">Vyznamenání a předpoklady</h2><p class="muted rules-introduction">Pravidla jsou přepsána z dodaného statutu. Kde statut vyžaduje zásluhy, aktivní práci, mimořádný čin nebo rozhodnutí orgánu. Pokud nelze nárok určit pouze z exportu tak aplikace označí případ k ručnímu posouzení.</p><div id="rulesList" class="rulegrid"></div></section>
  <section id="tab-award-tree" class="panel hidden"><h2 class="section-title">Strom vyznamenání</h2><p class="award-tree-intro">Vyznamenání jsou zařazena podle úrovně udělování. Kliknutím na položku rozbalíte její popis a podmínky přímo ve stromu.</p><div class="award-tree-viewport"><svg id="awardTree" viewBox="0 0 940 1346" role="group" aria-label="Strom vyznamenání podle úrovně udělování"></svg></div></section>
@@ -1389,7 +1430,61 @@ function loadSavedData(){
  }
 }
 $('file').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let t=await f.text();let parsed;if(/^\s*<\?xml|<Workbook/i.test(t))parsed=parseSpreadsheet(t);else parsed=parseCSV(t);load(parsed.headers,parsed.rows,f.name,$('saveImportToStorage').checked)}catch(err){setMsg('Chyba při načítání: '+err.message,true)}});
-function renderAll(){renderMembers();renderMedals();renderBirthdays();renderAvailableAwards();renderRules();renderData();renderSummaryFooter()}
+function average(values){
+ const valid=values.filter(value=>typeof value==='number'&&Number.isFinite(value));
+ return valid.length?valid.reduce((sum,value)=>sum+value,0)/valid.length:null;
+}
+function formatOneDecimal(value){return value===null?'—':value.toFixed(1).replace('.',',')}
+function groupedHistogram(values,binSize,labelFormatter){
+ if(!values.length)return [];
+ const bins=new Map();
+ values.forEach(value=>{
+  const start=Math.floor(value/binSize)*binSize;
+  bins.set(start,(bins.get(start)||0)+1);
+ });
+ return [...bins.entries()].sort((a,b)=>a[0]-b[0]).map(([start,count])=>({
+  label:labelFormatter(start,binSize),
+  count
+ }));
+}
+function exactHistogram(values){
+ if(!values.length)return [];
+ const bins=new Map();
+ values.forEach(value=>bins.set(value,(bins.get(value)||0)+1));
+ return [...bins.entries()].sort((a,b)=>a[0]-b[0]).map(([value,count])=>({
+  label:String(value),
+  count
+ }));
+}
+function renderHistogram(containerId,bins){
+ const container=$(containerId);
+ if(!bins.length){
+  container.innerHTML='<p class="histogram-empty">Pro histogram nejsou k dispozici žádná data.</p>';
+  return;
+ }
+ const maxCount=Math.max(...bins.map(bin=>bin.count),1);
+ container.innerHTML=bins.map(bin=>{
+  const height=Math.round((bin.count/maxCount)*180);
+  return `<div class="histogram-column" title="${esc(bin.label)}: ${bin.count}">
+   <span class="histogram-count">${bin.count}</span>
+   <div class="histogram-bar" style="height:${height}px" aria-hidden="true"></div>
+   <span class="histogram-label">${esc(bin.label)}</span>
+  </div>`;
+ }).join('');
+}
+function renderStatistics(){
+ const ages=members.map(member=>ageAt(member)).filter(value=>value!==null&&value>=0);
+ const membershipLengths=members.map(member=>completedMembershipYears(member)).filter(value=>value!==null&&value>=0);
+ const awardCounts=members.map(member=>AWARDS.filter(award=>already(member,award)).length);
+ $('statisticsMemberCount').textContent=String(members.length);
+ $('statisticsAverageAge').textContent=formatOneDecimal(average(ages));
+ $('statisticsAverageMembership').textContent=formatOneDecimal(average(membershipLengths));
+ $('statisticsAverageAwards').textContent=formatOneDecimal(average(awardCounts));
+ renderHistogram('statisticsAgeHistogram',groupedHistogram(ages,10,(start,size)=>`${start}–${start+size-1}`));
+ renderHistogram('statisticsMembershipHistogram',groupedHistogram(membershipLengths,10,(start,size)=>`${start}–${start+size-1}`));
+ renderHistogram('statisticsAwardsHistogram',exactHistogram(awardCounts));
+}
+function renderAll(){renderMembers();renderMedals();renderBirthdays();renderAvailableAwards();renderStatistics();renderRules();renderData();renderSummaryFooter()}
 function renderSummaryFooter(){
  const year=new Date().getFullYear();
  const membersEligible=medalData.filter(({counts})=>counts.eligible>0).length;
@@ -1969,6 +2064,17 @@ document.querySelectorAll('[data-medal-sort]').forEach(button=>button.addEventLi
  let key=button.dataset.medalSort;
  medalSort={key,direction:medalSort.key===key&&medalSort.direction==='asc'?'desc':'asc'};
  renderMedals();
+}));
+document.querySelectorAll('[data-statistics-tab]').forEach(button=>button.addEventListener('click',()=>{
+ const tab=button.dataset.statisticsTab;
+ document.querySelectorAll('[data-statistics-tab]').forEach(tabButton=>{
+  const active=tabButton.dataset.statisticsTab===tab;
+  tabButton.classList.toggle('active',active);
+  tabButton.setAttribute('aria-selected',String(active));
+  tabButton.tabIndex=active?0:-1;
+ });
+ document.querySelectorAll('.statistics-tab-panel').forEach(panel=>panel.classList.add('hidden'));
+ $(`statistics-${tab}`).classList.remove('hidden');
 }));
 function setActiveTab(tab){document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('[id^="tab-"]').forEach(section=>section.classList.toggle('hidden',section.id!=='tab-'+tab));$('workspace').classList.toggle('hidden',tab==='import')}
 function closeMenu(){
